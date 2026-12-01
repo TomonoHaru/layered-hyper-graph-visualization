@@ -1,0 +1,26 @@
+[
+  {
+    "id": "visnotes_agenda_a_01",
+    "title": "公開3入力の層割当の再監査",
+    "draft": "results/experiments/visnotes_agenda_a_01/figure-01/esa-draft.md",
+    "images": [{"key": "fig3", "path": "results/experiments/visnotes_agenda_a_01/figure-01/figure-3.png", "alt": "柱長と探索時間、二乗目的値、投影交差の比較", "caption": "**Fig. 3**"}]
+  },
+  {
+    "id": "visnotes_agenda_b_01",
+    "title": "元の彩色を保つ局所整形と39色の検証",
+    "draft": "results/experiments/visnotes_agenda_b_01/run-02/esa-draft.md",
+    "images": [
+      {"key": "fig2", "path": "results/experiments/visnotes_agenda_b_01/run-02/fig2-shape-and-coloring.png", "alt": "元の彩色と局所整形の定量比較", "caption": "**Fig. 2**"},
+      {"key": "containment", "path": "results/experiments/visnotes_agenda_b_01/run-02/nonmember-containment-examples.png", "alt": "局所整形で新たに面内に入る非所属点の実例", "caption": "**非所属点の包含例**"}
+    ]
+  },
+  {
+    "id": "visnotes_agenda_d_01",
+    "title": "共有判定と柱を起点にした追跡の実装",
+    "draft": "results/experiments/visnotes_agenda_d_01/internal/esa-draft.md",
+    "images": [
+      {"key": "sharing", "path": "results/experiments/visnotes_agenda_d_01/browser-check-05/dblp-sharing.png", "alt": "共有判定の画面", "caption": "**共有判定**"},
+      {"key": "tracing", "path": "results/experiments/visnotes_agenda_d_01/browser-check-05/dblp-tracing.png", "alt": "柱から所属面を追う課題の画面", "caption": "**追跡**"}
+    ]
+  }
+]

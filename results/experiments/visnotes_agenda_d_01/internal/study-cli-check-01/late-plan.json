@@ -1,0 +1,10 @@
+{
+  "mode": "study",
+  "analysis": "paired-mean-participant-bootstrap-10000-seed-9287",
+  "dataset": "dblp",
+  "itemsSha256": "17a5c6bb448e9db2467b3cdc3ac713acd401ae4904d2f2bb0b5c8f10235719ed",
+  "frozenAt": "2026-11-29T09:34:26.972Z",
+  "targetN": 2,
+  "minAccuracyGain": 0,
+  "maxFalsePositiveIncrease": 0.05
+}

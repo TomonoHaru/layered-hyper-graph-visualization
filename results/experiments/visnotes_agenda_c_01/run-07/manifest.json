@@ -1,0 +1,72 @@
+{
+  "experiment": "visnotes_agenda_c_01",
+  "command": [
+    "C:\\Users\\shink\\evico\\layered-hyper-graph-visualization\\.venv\\Scripts\\python.exe",
+    "-B",
+    "experiments/visnotes_agenda_c_01/run_experiment.py",
+    "--output",
+    "results/experiments/visnotes_agenda_c_01/run-07"
+  ],
+  "git_commit": "23ec9902f25f1de7ddb2a3dfe46f62c5a1597e00",
+  "source_sha256": {
+    "experiments/visnotes_agenda_c_01/comparison.js": "35d4d22e7bb9cbe8dd4cfa91eb63bdf23d1dc7a949aa0266235ae435596ca6ff",
+    "experiments/visnotes_agenda_c_01/figure_render.js": "af972866b41d2528c6aa9ef1076875994fd23eac437ec29ac3244fa306c25c9e",
+    "experiments/visnotes_agenda_c_01/trace_render.js": "0512509b96c2bd3bec4a8d774263a68c2a21a425c150574543868ae361cd4f74",
+    "experiments/visnotes_agenda_c_01/visibility.js": "9d0cd1e28a21ca5c558bb1f2c7f702b8c62672d0fb8b64ffaa67c8c71562d9b5",
+    "experiments/visnotes_agenda_c_01/browser.mjs": "50275f62beee5795663b82a745753d9427f921cdc572fbf24a1d9052fe04a3fa",
+    "experiments/visnotes_agenda_c_01/capture.mjs": "b3c14f38af5b743c5448d02ed8fa8963a2c61ee54f339c7d5d5967148a3d07a0",
+    "experiments/visnotes_agenda_c_01/technical_audit.mjs": "ae9db98bebd140fdcd7dfb7f385e7f971070c2a3f5a156a0735e9475806ef715",
+    "experiments/visnotes_agenda_c_01/audit_fixture.json": "d69a0ac14233f2f6532293513c34023bf31b8228d274dea14c44bdaa620aff3f",
+    "experiments/visnotes_agenda_c_01/cases.json": "be48210abea7b2e7a1f183532c762b02e35c95c4e37325703e611def0f993e83",
+    "experiments/visnotes_agenda_c_01/comparison.html": "fbcf1062bcfb6d0d8a39db0a81f2cf8adc62c2a3ebdd8d6ea22f59c2b63e86ae",
+    "experiments/visnotes_agenda_c_01/comparison.css": "3123e577abfa082a35522a4d80e917495f29a21a8436aedc75f2e2de9966252e",
+    "experiments/visnotes_agenda_c_01/run_experiment.py": "5b1ea9b7e976d525dcbfa72e98afb0bb6731372095361aa403cb9a4431d680bc",
+    "polygon_trace_render.js": "8bce5da6752549c876beff6dfd44c00212203d7ed7113a4914c1f305ac8f6c2f",
+    "viewer_visnotes.html": "52089116fb14ef77d02e86ef7fb5f4315ecf9db0c2b5b3326da7409d2d5a4f4f",
+    "viewer_visnotes.js": "d1bbd23a8914e7ded6f5193c917943bdb48461a8fe94ff8675ce464932607193"
+  },
+  "input_sha256": {
+    "results/experiments/visnotes_polygon_trace_01/dblp.json": "f78de845d123834f36c73f04d808436d2e6a35ecdbee3eda867fba2be6bb08bd",
+    "results/experiments/visnotes_polygon_trace_01/original.json": "eccf8bf2018bdb1db495576c6f8910c0c9c7567af15ed536ae7903330d80afac"
+  },
+  "python": "3.11.5",
+  "shapely": "2.1.2",
+  "layout_seed": 0,
+  "optimization_trials": 0,
+  "budget_seconds": {
+    "fixed_browser": 120,
+    "technical_browser": 120,
+    "total": 300
+  },
+  "capture": {
+    "fixed": {
+      "command": [
+        "node",
+        "--experimental-websocket",
+        "experiments\\visnotes_agenda_c_01\\capture.mjs",
+        "fixed",
+        "C:\\Users\\shink\\evico\\layered-hyper-graph-visualization\\results\\experiments\\visnotes_agenda_c_01\\run-07"
+      ],
+      "seconds": 21.526350900006946,
+      "budget_seconds": 120,
+      "stop_reason": "completed",
+      "returncode": 0
+    },
+    "technical": {
+      "command": [
+        "node",
+        "--experimental-websocket",
+        "experiments\\visnotes_agenda_c_01\\capture.mjs",
+        "technical",
+        "C:\\Users\\shink\\evico\\layered-hyper-graph-visualization\\results\\experiments\\visnotes_agenda_c_01\\run-07"
+      ],
+      "seconds": 6.093560000008438,
+      "budget_seconds": 120,
+      "stop_reason": "completed",
+      "returncode": 0
+    }
+  },
+  "independently_checked_panels": 43,
+  "stop_reason": "completed",
+  "seconds": 29.33863620000193
+}

@@ -1,0 +1,25 @@
+{
+  "id": "visnotes_agenda_b_01",
+  "url": "https://vdslab.esa.io/posts/9289",
+  "category": "ゼミ/大学院/dan",
+  "captionsVerified": 2,
+  "expectedCaptions": 2,
+  "renderedImages": [
+    "https://img.esa.io/uploads/production/attachments/8704/2026/11/29/164589/8b5e4ec8-4cf4-4b75-a5b6-82a8b8f40bd0.png",
+    "https://img.esa.io/uploads/production/attachments/8704/2026/11/29/164589/eb9197d9-02e9-482a-80b5-d16e825d7557.png"
+  ],
+  "retrievableImages": [
+    "https://img.esa.io/uploads/production/attachments/8704/2026/11/29/164589/8b5e4ec8-4cf4-4b75-a5b6-82a8b8f40bd0.png",
+    "https://img.esa.io/uploads/production/attachments/8704/2026/11/29/164589/eb9197d9-02e9-482a-80b5-d16e825d7557.png"
+  ],
+  "attached": {
+    "fig2": {
+      "url": "https://img.esa.io/uploads/production/attachments/8704/2026/11/29/164589/8b5e4ec8-4cf4-4b75-a5b6-82a8b8f40bd0.png",
+      "sha256": "bb83914dd2c92005fbbba4f25c994ef14959b4d563ec66bb6435646bf2ad91b3"
+    },
+    "containment": {
+      "url": "https://img.esa.io/uploads/production/attachments/8704/2026/11/29/164589/eb9197d9-02e9-482a-80b5-d16e825d7557.png",
+      "sha256": "baa77d20bed1c447008e15bb8387264310812e4a7c4fae1a9479547ff42d49db"
+    }
+  }
+}

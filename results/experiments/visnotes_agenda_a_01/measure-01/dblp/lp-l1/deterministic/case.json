@@ -1,0 +1,29 @@
+{
+  "input": "dblp",
+  "condition": "lp-l1",
+  "seed": null,
+  "phase": "measurement",
+  "status": "timeout",
+  "termination_reason": "case_wall_budget",
+  "solver_wall_seconds": 35.01600000000326,
+  "trial_budget": 20000,
+  "solver_internal_budget": null,
+  "subprocess_wall_budget": 35.0,
+  "command": [
+    "C:\\Users\\shink\\evico\\layered-hyper-graph-visualization\\.venv\\Scripts\\python.exe",
+    "-B",
+    "C:\\Users\\shink\\evico\\layered-hyper-graph-visualization\\experiments\\visnotes_agenda_a_01\\single_thread_lp.py",
+    "C:\\Users\\shink\\.codex\\worktrees\\0746\\layered-hyper-graph-visualization\\results\\experiments\\visnotes_public_validation_01\\inputs\\dblp.json",
+    "C:\\Users\\shink\\evico\\layered-hyper-graph-visualization\\results\\experiments\\visnotes_agenda_a_01\\measure-01\\dblp\\lp-l1\\deterministic\\layout.json",
+    "--reg",
+    "1e-05"
+  ],
+  "input_sha256": "01ae9296276fb8bd103aaa15dde63d0a45b08d087acd9088ef2d4b1942226fcf",
+  "started_at_utc": "2026-11-29T09:25:21.878081+00:00",
+  "finished_at_utc": "2026-11-29T09:25:56.891719+00:00",
+  "case_directory": "results/experiments/visnotes_agenda_a_01/measure-01/dblp/lp-l1/deterministic",
+  "artifacts": {
+    "execution.json": "320a5e5e8a52c2df9b589ecd5ba31ab38dd441558608ee942265bebda96a799c",
+    "run.log": "6491e1a11808ac28aa03f5eb0eff630d3c314e76febdbe1d2e106954a1e16b7a"
+  }
+}

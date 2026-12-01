@@ -1,0 +1,30 @@
+Reading hypergraph data from C:\Users\shink\.codex\worktrees\0746\layered-hyper-graph-visualization\results\experiments\visnotes_public_validation_01\inputs\dblp.json...
+Loaded 1008 nodes and 429 hyperedges.
+Computing polygons from node order using Shapely...
+Computing overlap set C...
+Found 973 overlapping pairs (C set).
+Computing weight matrix W...
+Applying regularization (reg = 1e-05) to ensure connectivity...
+Phase 1: Computing a virtual-root BFS tree on overlap graph C and repairing conflicts...
+Objective scale factor: 2.499733e-02
+Tree initialization and repair completed. Total layers used: 15
+Initial objective value (solve_layers.py): 1135.797067
+Phase 2: Optimizing tree layers using anneal...
+Improved objective value (solve_layers.py): 1127.561180; layers=18; height=17
+Improved objective value (solve_layers.py): 851.540819; layers=17; height=16
+Improved objective value (solve_layers.py): 548.009798; layers=15; height=14
+Improved objective value (solve_layers.py): 453.165093; layers=15; height=14
+Improved objective value (solve_layers.py): 396.284588; layers=15; height=14
+Optimization finished after 3692 attempts (32.203 s). Stop reason: time_budget_exhausted
+Best objective value: 366.058344
+Objective value (solve_layers.py): 366.058344
+Unscaled squared objective value: 7321.950240
+All overlap constraints successfully satisfied (|x_i - x_j| >= 1).
+Coordinate x_0 (first hyperedge): 5.000000
+Anchor coordinate x_0 for solve_layers.py objective evaluation: 0.000000
+Coordinate range: min=0.0000, max=13.0000
+Preparing output JSON...
+Writing output to C:\Users\shink\evico\layered-hyper-graph-visualization\results\experiments\visnotes_agenda_a_01\measure-01\dblp\tree-sa\seed-3\layout.json...
+Initial -> best objective: 1135.797067 -> 366.058344 (67.77% improvement)
+Report: C:\Users\shink\evico\layered-hyper-graph-visualization\results\experiments\visnotes_agenda_a_01\measure-01\dblp\tree-sa\seed-3\report.json
+Layer assignment complete!

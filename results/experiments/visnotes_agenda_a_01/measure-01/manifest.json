@@ -1,0 +1,827 @@
+{
+  "experiment": "visnotes_agenda_a_01",
+  "mode": "measure",
+  "smoke": false,
+  "created_at_utc": "2026-11-29T09:22:08.051860+00:00",
+  "regularization": 1e-05,
+  "overlap_area_threshold": 1e-09,
+  "archive": "C:\\Users\\shink\\.codex\\worktrees\\0746\\layered-hyper-graph-visualization\\results\\experiments\\visnotes_public_validation_01",
+  "inputs": {
+    "dblp": {
+      "path": "C:\\Users\\shink\\.codex\\worktrees\\0746\\layered-hyper-graph-visualization\\results\\experiments\\visnotes_public_validation_01\\inputs\\dblp.json",
+      "sha256": "01ae9296276fb8bd103aaa15dde63d0a45b08d087acd9088ef2d4b1942226fcf",
+      "source_manifest": {
+        "dataset_id": "dblp",
+        "source_url": "https://raw.githubusercontent.com/peterdanieloliver/HGPolyVis/ba8868b1b002be5c32fb1e83548778fd7feed186/Data/PaperAuthor_DBLP/publishing_TVCG_2015_2017.er",
+        "source_sha256": "45bf87634f5ba0cb0b57bfa2ed5866b1c86459a4fa3ca5f79fcb1fafe846ea29",
+        "source_documentation": "https://github.com/peterdanieloliver/HGPolyVis/tree/ba8868b1b002be5c32fb1e83548778fd7feed186/Data/PaperAuthor_DBLP",
+        "source_license": "CC0 1.0 (DBLP bibliography; see HGPolyVis data README)",
+        "source_commit": "ba8868b1b002be5c32fb1e83548778fd7feed186",
+        "selection": "Entire ER file.",
+        "coordinate_rule": "Upstream XY and relationship member order retained; presentation colors omitted.",
+        "vertex_count": 1008,
+        "hyperedge_count": 429,
+        "maximum_cardinality": 17,
+        "layout_input_sha256": "01ae9296276fb8bd103aaa15dde63d0a45b08d087acd9088ef2d4b1942226fcf"
+      },
+      "source_manifest_sha256": "0ca7228133ffab089c6f38355cee6c133300455429ec053a137ee5df8aa8a5d9"
+    },
+    "dblp-medium": {
+      "path": "C:\\Users\\shink\\.codex\\worktrees\\0746\\layered-hyper-graph-visualization\\results\\experiments\\visnotes_public_validation_01\\inputs\\dblp-medium.json",
+      "sha256": "54b13b28b6dd9eb6ff4e343e5d06307d8c0fda36bd0ebf86f2adf85515fd8a11",
+      "source_manifest": {
+        "dataset_id": "dblp-medium",
+        "source_url": "https://raw.githubusercontent.com/peterdanieloliver/HGPolyVis/ba8868b1b002be5c32fb1e83548778fd7feed186/Data/PaperAuthor_DBLP/publishing_TPAMI_2013_2015.er",
+        "source_sha256": "8d208af874305c62cc578efa7969f7c97000f48695eeabed4a7eab86816c8032",
+        "source_documentation": "https://github.com/peterdanieloliver/HGPolyVis/tree/ba8868b1b002be5c32fb1e83548778fd7feed186/Data/PaperAuthor_DBLP",
+        "source_license": "CC0 1.0 (DBLP bibliography; see HGPolyVis data README)",
+        "source_commit": "ba8868b1b002be5c32fb1e83548778fd7feed186",
+        "selection": "Entire ER file.",
+        "coordinate_rule": "Upstream XY and relationship member order retained; presentation colors omitted.",
+        "vertex_count": 314,
+        "hyperedge_count": 126,
+        "maximum_cardinality": 11,
+        "layout_input_sha256": "54b13b28b6dd9eb6ff4e343e5d06307d8c0fda36bd0ebf86f2adf85515fd8a11"
+      },
+      "source_manifest_sha256": "3f405966366db6e2f3a2744db792562c35a04982fb9813147df5af16fbc9967d"
+    },
+    "marseille": {
+      "path": "C:\\Users\\shink\\.codex\\worktrees\\0746\\layered-hyper-graph-visualization\\results\\experiments\\visnotes_public_validation_01\\inputs\\marseille.json",
+      "sha256": "926ea6c76e7ee6dbb774560e46227f5b945c7c4445080234b4ff7a7dc9bf2179",
+      "source_manifest": {
+        "dataset_id": "marseille",
+        "source_url": "https://sociopatterns.org/assets/data/HighSchool2013_proximity_net.csv.gz",
+        "source_sha256": "ecf4a90312c8d72057f72e936c366b470e63876da7db846300044795f045e2ea",
+        "source_documentation": "https://sociopatterns.org/datasets/high-school-contact-and-friendship-networks/",
+        "source_license": "CC BY-NC-SA 3.0 (SocioPatterns)",
+        "selection": "First 126 distinct maximal cliques of at least 3 vertices, ordered by onset timestamp and then ascending vertex ID tuple; first occurrence retained.",
+        "coordinate_rule": "Disjoint unit circles per connected component of the selected groups, ordered by smallest vertex ID. Ascending vertex ID gives angular and polygon boundary order. Coordinates are synthesized.",
+        "selection_first_timestamp": 1385982020,
+        "selection_last_timestamp": 1385984860,
+        "source_time_bin_seconds": 20,
+        "source_citation": "Mastrandrea, Fournet & Barrat (2015), DOI 10.1371/journal.pone.0136497; SocioPatterns collaboration.",
+        "vertex_count": 137,
+        "hyperedge_count": 126,
+        "maximum_cardinality": 4,
+        "layout_input_sha256": "926ea6c76e7ee6dbb774560e46227f5b945c7c4445080234b4ff7a7dc9bf2179"
+      },
+      "source_manifest_sha256": "3b5dc142bd182e50b7e13b8a70c518d5db84fddc08ee54638ecc482fd179cd49"
+    }
+  },
+  "conditions": {
+    "tree-sa": {
+      "solver": "solve_layers_tree.py",
+      "method": "anneal",
+      "objective": "squared",
+      "alpha": 0.25,
+      "beta": 0.005,
+      "warm_start": 0,
+      "moves": [
+        "move",
+        "kempe",
+        "swap",
+        "shift"
+      ],
+      "optimize_free_edges": null
+    },
+    "squared": {
+      "solver": "solve_layers_compact.py",
+      "method": "anneal",
+      "objective": "squared",
+      "alpha": 0.25,
+      "beta": 0.005,
+      "warm_start": 0,
+      "moves": [
+        "move",
+        "kempe",
+        "swap",
+        "shift"
+      ],
+      "optimize_free_edges": null
+    },
+    "full": {
+      "solver": "solve_layers_compact.py",
+      "method": "anneal",
+      "objective": "hybrid",
+      "alpha": 0.25,
+      "beta": 0.005,
+      "warm_start": 0,
+      "moves": [
+        "move",
+        "kempe",
+        "swap",
+        "shift"
+      ],
+      "optimize_free_edges": null
+    },
+    "qp-l2": {
+      "solver": "solve_layers.py",
+      "method": "anneal",
+      "objective": "squared",
+      "alpha": 0.25,
+      "beta": 0.005,
+      "warm_start": 0,
+      "moves": [
+        "move",
+        "kempe",
+        "swap",
+        "shift"
+      ],
+      "optimize_free_edges": null
+    },
+    "lp-l1": {
+      "solver": "solve_layers_dsatur_l1.py",
+      "method": "anneal",
+      "objective": "weighted-l1",
+      "alpha": 0.25,
+      "beta": 0.005,
+      "warm_start": 0,
+      "moves": [
+        "move",
+        "kempe",
+        "swap",
+        "shift"
+      ],
+      "optimize_free_edges": null
+    },
+    "no-move": {
+      "solver": "solve_layers_compact.py",
+      "method": "anneal",
+      "objective": "hybrid",
+      "alpha": 0.25,
+      "beta": 0.005,
+      "warm_start": 0,
+      "moves": [
+        "kempe",
+        "swap",
+        "shift"
+      ],
+      "optimize_free_edges": null
+    },
+    "no-kempe": {
+      "solver": "solve_layers_compact.py",
+      "method": "anneal",
+      "objective": "hybrid",
+      "alpha": 0.25,
+      "beta": 0.005,
+      "warm_start": 0,
+      "moves": [
+        "move",
+        "swap",
+        "shift"
+      ],
+      "optimize_free_edges": null
+    },
+    "no-swap": {
+      "solver": "solve_layers_compact.py",
+      "method": "anneal",
+      "objective": "hybrid",
+      "alpha": 0.25,
+      "beta": 0.005,
+      "warm_start": 0,
+      "moves": [
+        "move",
+        "kempe",
+        "shift"
+      ],
+      "optimize_free_edges": null
+    },
+    "no-shift": {
+      "solver": "solve_layers_compact.py",
+      "method": "anneal",
+      "objective": "hybrid",
+      "alpha": 0.25,
+      "beta": 0.005,
+      "warm_start": 0,
+      "moves": [
+        "move",
+        "kempe",
+        "swap"
+      ],
+      "optimize_free_edges": null
+    }
+  },
+  "cases": [
+    {
+      "input": "dblp",
+      "condition": "tree-sa",
+      "seed": 0
+    },
+    {
+      "input": "dblp",
+      "condition": "tree-sa",
+      "seed": 1
+    },
+    {
+      "input": "dblp",
+      "condition": "tree-sa",
+      "seed": 2
+    },
+    {
+      "input": "dblp",
+      "condition": "tree-sa",
+      "seed": 3
+    },
+    {
+      "input": "dblp",
+      "condition": "tree-sa",
+      "seed": 4
+    },
+    {
+      "input": "dblp",
+      "condition": "squared",
+      "seed": 0
+    },
+    {
+      "input": "dblp",
+      "condition": "squared",
+      "seed": 1
+    },
+    {
+      "input": "dblp",
+      "condition": "squared",
+      "seed": 2
+    },
+    {
+      "input": "dblp",
+      "condition": "squared",
+      "seed": 3
+    },
+    {
+      "input": "dblp",
+      "condition": "squared",
+      "seed": 4
+    },
+    {
+      "input": "dblp",
+      "condition": "full",
+      "seed": 0
+    },
+    {
+      "input": "dblp",
+      "condition": "full",
+      "seed": 1
+    },
+    {
+      "input": "dblp",
+      "condition": "full",
+      "seed": 2
+    },
+    {
+      "input": "dblp",
+      "condition": "full",
+      "seed": 3
+    },
+    {
+      "input": "dblp",
+      "condition": "full",
+      "seed": 4
+    },
+    {
+      "input": "dblp",
+      "condition": "qp-l2",
+      "seed": null
+    },
+    {
+      "input": "dblp",
+      "condition": "lp-l1",
+      "seed": null
+    },
+    {
+      "input": "dblp",
+      "condition": "no-move",
+      "seed": 0
+    },
+    {
+      "input": "dblp",
+      "condition": "no-move",
+      "seed": 1
+    },
+    {
+      "input": "dblp",
+      "condition": "no-move",
+      "seed": 2
+    },
+    {
+      "input": "dblp",
+      "condition": "no-move",
+      "seed": 3
+    },
+    {
+      "input": "dblp",
+      "condition": "no-move",
+      "seed": 4
+    },
+    {
+      "input": "dblp",
+      "condition": "no-kempe",
+      "seed": 0
+    },
+    {
+      "input": "dblp",
+      "condition": "no-kempe",
+      "seed": 1
+    },
+    {
+      "input": "dblp",
+      "condition": "no-kempe",
+      "seed": 2
+    },
+    {
+      "input": "dblp",
+      "condition": "no-kempe",
+      "seed": 3
+    },
+    {
+      "input": "dblp",
+      "condition": "no-kempe",
+      "seed": 4
+    },
+    {
+      "input": "dblp",
+      "condition": "no-swap",
+      "seed": 0
+    },
+    {
+      "input": "dblp",
+      "condition": "no-swap",
+      "seed": 1
+    },
+    {
+      "input": "dblp",
+      "condition": "no-swap",
+      "seed": 2
+    },
+    {
+      "input": "dblp",
+      "condition": "no-swap",
+      "seed": 3
+    },
+    {
+      "input": "dblp",
+      "condition": "no-swap",
+      "seed": 4
+    },
+    {
+      "input": "dblp",
+      "condition": "no-shift",
+      "seed": 0
+    },
+    {
+      "input": "dblp",
+      "condition": "no-shift",
+      "seed": 1
+    },
+    {
+      "input": "dblp",
+      "condition": "no-shift",
+      "seed": 2
+    },
+    {
+      "input": "dblp",
+      "condition": "no-shift",
+      "seed": 3
+    },
+    {
+      "input": "dblp",
+      "condition": "no-shift",
+      "seed": 4
+    },
+    {
+      "input": "dblp-medium",
+      "condition": "tree-sa",
+      "seed": 0
+    },
+    {
+      "input": "dblp-medium",
+      "condition": "tree-sa",
+      "seed": 1
+    },
+    {
+      "input": "dblp-medium",
+      "condition": "tree-sa",
+      "seed": 2
+    },
+    {
+      "input": "dblp-medium",
+      "condition": "tree-sa",
+      "seed": 3
+    },
+    {
+      "input": "dblp-medium",
+      "condition": "tree-sa",
+      "seed": 4
+    },
+    {
+      "input": "dblp-medium",
+      "condition": "squared",
+      "seed": 0
+    },
+    {
+      "input": "dblp-medium",
+      "condition": "squared",
+      "seed": 1
+    },
+    {
+      "input": "dblp-medium",
+      "condition": "squared",
+      "seed": 2
+    },
+    {
+      "input": "dblp-medium",
+      "condition": "squared",
+      "seed": 3
+    },
+    {
+      "input": "dblp-medium",
+      "condition": "squared",
+      "seed": 4
+    },
+    {
+      "input": "dblp-medium",
+      "condition": "full",
+      "seed": 0
+    },
+    {
+      "input": "dblp-medium",
+      "condition": "full",
+      "seed": 1
+    },
+    {
+      "input": "dblp-medium",
+      "condition": "full",
+      "seed": 2
+    },
+    {
+      "input": "dblp-medium",
+      "condition": "full",
+      "seed": 3
+    },
+    {
+      "input": "dblp-medium",
+      "condition": "full",
+      "seed": 4
+    },
+    {
+      "input": "dblp-medium",
+      "condition": "qp-l2",
+      "seed": null
+    },
+    {
+      "input": "dblp-medium",
+      "condition": "lp-l1",
+      "seed": null
+    },
+    {
+      "input": "dblp-medium",
+      "condition": "no-move",
+      "seed": 0
+    },
+    {
+      "input": "dblp-medium",
+      "condition": "no-move",
+      "seed": 1
+    },
+    {
+      "input": "dblp-medium",
+      "condition": "no-move",
+      "seed": 2
+    },
+    {
+      "input": "dblp-medium",
+      "condition": "no-move",
+      "seed": 3
+    },
+    {
+      "input": "dblp-medium",
+      "condition": "no-move",
+      "seed": 4
+    },
+    {
+      "input": "dblp-medium",
+      "condition": "no-kempe",
+      "seed": 0
+    },
+    {
+      "input": "dblp-medium",
+      "condition": "no-kempe",
+      "seed": 1
+    },
+    {
+      "input": "dblp-medium",
+      "condition": "no-kempe",
+      "seed": 2
+    },
+    {
+      "input": "dblp-medium",
+      "condition": "no-kempe",
+      "seed": 3
+    },
+    {
+      "input": "dblp-medium",
+      "condition": "no-kempe",
+      "seed": 4
+    },
+    {
+      "input": "dblp-medium",
+      "condition": "no-swap",
+      "seed": 0
+    },
+    {
+      "input": "dblp-medium",
+      "condition": "no-swap",
+      "seed": 1
+    },
+    {
+      "input": "dblp-medium",
+      "condition": "no-swap",
+      "seed": 2
+    },
+    {
+      "input": "dblp-medium",
+      "condition": "no-swap",
+      "seed": 3
+    },
+    {
+      "input": "dblp-medium",
+      "condition": "no-swap",
+      "seed": 4
+    },
+    {
+      "input": "dblp-medium",
+      "condition": "no-shift",
+      "seed": 0
+    },
+    {
+      "input": "dblp-medium",
+      "condition": "no-shift",
+      "seed": 1
+    },
+    {
+      "input": "dblp-medium",
+      "condition": "no-shift",
+      "seed": 2
+    },
+    {
+      "input": "dblp-medium",
+      "condition": "no-shift",
+      "seed": 3
+    },
+    {
+      "input": "dblp-medium",
+      "condition": "no-shift",
+      "seed": 4
+    },
+    {
+      "input": "marseille",
+      "condition": "tree-sa",
+      "seed": 0
+    },
+    {
+      "input": "marseille",
+      "condition": "tree-sa",
+      "seed": 1
+    },
+    {
+      "input": "marseille",
+      "condition": "tree-sa",
+      "seed": 2
+    },
+    {
+      "input": "marseille",
+      "condition": "tree-sa",
+      "seed": 3
+    },
+    {
+      "input": "marseille",
+      "condition": "tree-sa",
+      "seed": 4
+    },
+    {
+      "input": "marseille",
+      "condition": "squared",
+      "seed": 0
+    },
+    {
+      "input": "marseille",
+      "condition": "squared",
+      "seed": 1
+    },
+    {
+      "input": "marseille",
+      "condition": "squared",
+      "seed": 2
+    },
+    {
+      "input": "marseille",
+      "condition": "squared",
+      "seed": 3
+    },
+    {
+      "input": "marseille",
+      "condition": "squared",
+      "seed": 4
+    },
+    {
+      "input": "marseille",
+      "condition": "full",
+      "seed": 0
+    },
+    {
+      "input": "marseille",
+      "condition": "full",
+      "seed": 1
+    },
+    {
+      "input": "marseille",
+      "condition": "full",
+      "seed": 2
+    },
+    {
+      "input": "marseille",
+      "condition": "full",
+      "seed": 3
+    },
+    {
+      "input": "marseille",
+      "condition": "full",
+      "seed": 4
+    },
+    {
+      "input": "marseille",
+      "condition": "qp-l2",
+      "seed": null
+    },
+    {
+      "input": "marseille",
+      "condition": "lp-l1",
+      "seed": null
+    },
+    {
+      "input": "marseille",
+      "condition": "no-move",
+      "seed": 0
+    },
+    {
+      "input": "marseille",
+      "condition": "no-move",
+      "seed": 1
+    },
+    {
+      "input": "marseille",
+      "condition": "no-move",
+      "seed": 2
+    },
+    {
+      "input": "marseille",
+      "condition": "no-move",
+      "seed": 3
+    },
+    {
+      "input": "marseille",
+      "condition": "no-move",
+      "seed": 4
+    },
+    {
+      "input": "marseille",
+      "condition": "no-kempe",
+      "seed": 0
+    },
+    {
+      "input": "marseille",
+      "condition": "no-kempe",
+      "seed": 1
+    },
+    {
+      "input": "marseille",
+      "condition": "no-kempe",
+      "seed": 2
+    },
+    {
+      "input": "marseille",
+      "condition": "no-kempe",
+      "seed": 3
+    },
+    {
+      "input": "marseille",
+      "condition": "no-kempe",
+      "seed": 4
+    },
+    {
+      "input": "marseille",
+      "condition": "no-swap",
+      "seed": 0
+    },
+    {
+      "input": "marseille",
+      "condition": "no-swap",
+      "seed": 1
+    },
+    {
+      "input": "marseille",
+      "condition": "no-swap",
+      "seed": 2
+    },
+    {
+      "input": "marseille",
+      "condition": "no-swap",
+      "seed": 3
+    },
+    {
+      "input": "marseille",
+      "condition": "no-swap",
+      "seed": 4
+    },
+    {
+      "input": "marseille",
+      "condition": "no-shift",
+      "seed": 0
+    },
+    {
+      "input": "marseille",
+      "condition": "no-shift",
+      "seed": 1
+    },
+    {
+      "input": "marseille",
+      "condition": "no-shift",
+      "seed": 2
+    },
+    {
+      "input": "marseille",
+      "condition": "no-shift",
+      "seed": 3
+    },
+    {
+      "input": "marseille",
+      "condition": "no-shift",
+      "seed": 4
+    }
+  ],
+  "trial_limit": 20000,
+  "case_wall_limit_seconds": 35.0,
+  "internal_search_limit_seconds": 32.2,
+  "total_budget_seconds": 4200.0,
+  "native_library": "C:\\Users\\shink\\.codex\\worktrees\\0746\\layered-hyper-graph-visualization\\native\\build\\compact_search.dll",
+  "provenance": {
+    "git_commit": "23ec9902f25f1de7ddb2a3dfe46f62c5a1597e00",
+    "relevant_git_status": [
+      "?? experiments/visnotes_agenda_a_01/figures.py",
+      "?? experiments/visnotes_agenda_a_01/run_experiment.py",
+      "?? experiments/visnotes_agenda_a_01/single_thread_lp.py",
+      "?? experiments/visnotes_agenda_a_01/verify.py"
+    ],
+    "source_sha256": {
+      "experiments/visnotes_common.py": "3a5953f7b39df0dea3cd1e912b78fe15f9e2e961e3fba44eddb0ce98e7e841b0",
+      "experiments/visnotes_metrics.py": "1a862bd1a82ac2068bcfcf7886bab6402efc8da9fdf2ff4c67090efb7fbbf318",
+      "experiments/visnotes_exact.py": "be441fb58c547baee8adab568de517820e629256ea0614e80aec201c68d57107",
+      "experiments/exp04_solver_benchmark/run_experiment.py": "c8daa3a830b1c58284910c8effc9870506e161e9bd2857a75d6aada7025e7484",
+      "experiments/tree_optimization_comparison_01/review_results.py": "82b6264e19c081a1f4dab48fc9bbac0dcd6ef3847386b68d37f0afabb937ff37",
+      "solve_layers.py": "8909d5eb5b2fe8301f5893b5d960f666ec50f267fa6ca34c2f38482648f1a985",
+      "solve_layers_dsatur_l1.py": "4ff99edf40e396f6039cc4d01d347cfde82e61a81bfb923435ab9a9caad1b5b1",
+      "solve_layers_tree.py": "25c5fc0317e2cac8d8522118337a69fe656751e0092fafc8f8d14dcd64de3c97",
+      "solve_layers_compact.py": "ea8e2be96692c1284b394d6b515d032fed5a9bb383c308b01720370b10b73cfc",
+      "solve_layers_dummy.py": "f3f2031637b67c810bee903c4aa534ba420cd7c27dba4eb9326d3e14f12ddd75",
+      "experiments/visnotes_agenda_a_01/figures.py": "58885f4db5e5de3c78563a237be8515dc1da37994cafc1ed75e67d559ce52618",
+      "experiments/visnotes_agenda_a_01/run_experiment.py": "32bf9c9c2079ef4c66c6d39c1259869f81899b9f7003ca4e90b4bb20bf007f06",
+      "experiments/visnotes_agenda_a_01/single_thread_lp.py": "faa821d269f6061026a78c7aec2fbfc489854aea3c31c7464ea716f22f01d618",
+      "experiments/visnotes_agenda_a_01/verify.py": "382fa1e70f320adcd232e4053b60ec2883104f756bef0c65497335871a661245",
+      "experiments/visnotes_remaining_01/review_results.py": "818042e8f065f56552d5e08151670d3034b6ac91f5b0fdd700c29353980a2727",
+      "native/compact_search.py": "c0be065dfd840a7d678c3caf92ec8c09086f43fe83843a5d60983a1dd4c9ae6c",
+      "native/compact_search.cpp": "3e50717b9d7b27a7b41521ea7c91d3660a5b0a0f1bcd35b71aa4ad01c645d505",
+      "native/compact_search.h": "d23c854d45aa2643fb9976d36aa3a1505628c343b4450b130522b20c5277625b",
+      "C:\\Users\\shink\\.codex\\worktrees\\0746\\layered-hyper-graph-visualization\\native\\build\\compact_search.dll": "8d4d02928d235366a307b66afc95326cafecd47573dddf52d90191c949deeeb9"
+    },
+    "environment": {
+      "python": "C:\\Users\\shink\\evico\\layered-hyper-graph-visualization\\.venv\\Scripts\\python.exe",
+      "python_version": "3.11.5",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "shapely": "2.1.2",
+      "geos": "3.13.1",
+      "thread_limits": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "BLIS_NUM_THREADS": "1"
+      },
+      "platform": "Windows-10-10.0.26200-SP0",
+      "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+      "highs_threads": 1,
+      "highs_parallel": false
+    },
+    "command": [
+      "C:\\Users\\shink\\evico\\layered-hyper-graph-visualization\\.venv\\Scripts\\python.exe",
+      "-B",
+      "experiments/visnotes_agenda_a_01/run_experiment.py",
+      "measure",
+      "--archive",
+      "C:/Users/shink/.codex/worktrees/0746/layered-hyper-graph-visualization/results/experiments/visnotes_public_validation_01",
+      "--native-library",
+      "C:/Users/shink/.codex/worktrees/0746/layered-hyper-graph-visualization/native/build/compact_search.dll",
+      "--output",
+      "results/experiments/visnotes_agenda_a_01/measure-01"
+    ],
+    "working_directory": "C:\\Users\\shink\\evico\\layered-hyper-graph-visualization"
+  }
+}

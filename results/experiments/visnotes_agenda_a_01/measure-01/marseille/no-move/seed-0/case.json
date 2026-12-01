@@ -1,0 +1,704 @@
+{
+  "input": "marseille",
+  "condition": "no-move",
+  "seed": 0,
+  "phase": "measurement",
+  "status": "verified",
+  "termination_reason": "iteration_budget",
+  "solver_wall_seconds": 1.6410000000032596,
+  "trial_budget": 20000,
+  "solver_internal_budget": 32.2,
+  "subprocess_wall_budget": 35.0,
+  "command": [
+    "C:\\Users\\shink\\evico\\layered-hyper-graph-visualization\\.venv\\Scripts\\python.exe",
+    "-B",
+    "C:\\Users\\shink\\evico\\layered-hyper-graph-visualization\\solve_layers_compact.py",
+    "C:\\Users\\shink\\.codex\\worktrees\\0746\\layered-hyper-graph-visualization\\results\\experiments\\visnotes_public_validation_01\\inputs\\marseille.json",
+    "C:\\Users\\shink\\evico\\layered-hyper-graph-visualization\\results\\experiments\\visnotes_agenda_a_01\\measure-01\\marseille\\no-move\\seed-0\\layout.json",
+    "--reg",
+    "1e-05",
+    "--report",
+    "C:\\Users\\shink\\evico\\layered-hyper-graph-visualization\\results\\experiments\\visnotes_agenda_a_01\\measure-01\\marseille\\no-move\\seed-0\\report.json",
+    "--method",
+    "anneal",
+    "--objective",
+    "hybrid",
+    "--alpha",
+    "0.25",
+    "--beta",
+    "0.005",
+    "--seed",
+    "0",
+    "--max-iterations",
+    "20000",
+    "--time-budget",
+    "32.2",
+    "--warm-start-extra-layers",
+    "0",
+    "--moves",
+    "kempe",
+    "swap",
+    "shift",
+    "--backend",
+    "native",
+    "--native-library",
+    "C:\\Users\\shink\\.codex\\worktrees\\0746\\layered-hyper-graph-visualization\\native\\build\\compact_search.dll"
+  ],
+  "input_sha256": "926ea6c76e7ee6dbb774560e46227f5b945c7c4445080234b4ff7a7dc9bf2179",
+  "started_at_utc": "2026-11-29T09:32:18.264425+00:00",
+  "finished_at_utc": "2026-11-29T09:32:19.893258+00:00",
+  "exit_code": 0,
+  "case_directory": "results/experiments/visnotes_agenda_a_01/measure-01/marseille/no-move/seed-0",
+  "artifacts": {
+    "execution.json": "a7f2ab28410a9381dffd26f4ab255f1a53a5cbe20076174666b102df9aba034d",
+    "layout.json": "76cecdb9edd3842a252c95ebcedfc0b5a199bd402e804c82eacfffd88296b602",
+    "report.json": "274404f660bf85f2655d75bd178fc87fd27088363dd21c32990569d27e8ef3cb",
+    "run.log": "1bb936796d5bb22a8ff27d8eb75f2904f0a1099d9b24c640565e130cae8f4fbc"
+  },
+  "backend": "native",
+  "iterations": 20000,
+  "metrics": {
+    "l1_regularized": 2144.86608,
+    "l1_shared_vertices": 2144,
+    "l2_regularized": 11530.3648,
+    "l2_shared_vertices": 11516,
+    "l2_scaled_qp": 698.7835188061058,
+    "height_min": 0,
+    "height_max": 33,
+    "height_range": 33,
+    "pillar_length": 346,
+    "overlap_violation_count": 0,
+    "order_violation_count": 0,
+    "max_order_violation": 0,
+    "used_layer_count": 34,
+    "pillar_square_sum": 2520,
+    "degree_span_square_sum": 14131,
+    "top5_constrained_hub_mean_span": 8.8,
+    "constrained_hubs": [
+      {
+        "node_id": 117,
+        "degree": 13,
+        "constrained_degree": 13,
+        "span": 13
+      },
+      {
+        "node_id": 210,
+        "degree": 13,
+        "constrained_degree": 13,
+        "span": 8
+      },
+      {
+        "node_id": 285,
+        "degree": 10,
+        "constrained_degree": 10,
+        "span": 10
+      },
+      {
+        "node_id": 89,
+        "degree": 7,
+        "constrained_degree": 7,
+        "span": 6
+      },
+      {
+        "node_id": 120,
+        "degree": 7,
+        "constrained_degree": 7,
+        "span": 7
+      }
+    ],
+    "worst_vertex_span": 15,
+    "worst_vertex_ids": [
+      106
+    ]
+  },
+  "projection": {
+    "35": {
+      "azimuth_degrees": 45,
+      "elevation_degrees": 35,
+      "pixels_per_xy_span": 384,
+      "polygons_measured": 126,
+      "covered_pixel_count": 39,
+      "overdraw_pixel_count": 0,
+      "overdraw_sample_count": 0,
+      "max_face_depth": 1,
+      "positive_area_overlap_pairs": 0,
+      "projected_pillar_length_px": 1088.358172124126
+    },
+    "75": {
+      "azimuth_degrees": 45,
+      "elevation_degrees": 75,
+      "pixels_per_xy_span": 384,
+      "polygons_measured": 126,
+      "covered_pixel_count": 44,
+      "overdraw_pixel_count": 3,
+      "overdraw_sample_count": 3,
+      "max_face_depth": 2,
+      "positive_area_overlap_pairs": 81,
+      "projected_pillar_length_px": 343.87733608501316
+    },
+    "90": {
+      "azimuth_degrees": 45,
+      "elevation_degrees": 90,
+      "pixels_per_xy_span": 384,
+      "polygons_measured": 126,
+      "covered_pixel_count": 23,
+      "overdraw_pixel_count": 8,
+      "overdraw_sample_count": 58,
+      "max_face_depth": 25,
+      "positive_area_overlap_pairs": 2243,
+      "projected_pillar_length_px": 0
+    }
+  },
+  "wall_over_budget": false,
+  "within_search_budget": true,
+  "vertex_spans": [
+    [
+      1,
+      8
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      9,
+      2
+    ],
+    [
+      14,
+      0
+    ],
+    [
+      20,
+      2
+    ],
+    [
+      27,
+      7
+    ],
+    [
+      28,
+      12
+    ],
+    [
+      38,
+      0
+    ],
+    [
+      39,
+      0
+    ],
+    [
+      41,
+      1
+    ],
+    [
+      45,
+      2
+    ],
+    [
+      54,
+      0
+    ],
+    [
+      55,
+      6
+    ],
+    [
+      58,
+      0
+    ],
+    [
+      61,
+      6
+    ],
+    [
+      71,
+      0
+    ],
+    [
+      79,
+      0
+    ],
+    [
+      89,
+      6
+    ],
+    [
+      92,
+      0
+    ],
+    [
+      101,
+      6
+    ],
+    [
+      106,
+      15
+    ],
+    [
+      116,
+      0
+    ],
+    [
+      117,
+      13
+    ],
+    [
+      119,
+      0
+    ],
+    [
+      120,
+      7
+    ],
+    [
+      122,
+      12
+    ],
+    [
+      147,
+      3
+    ],
+    [
+      151,
+      1
+    ],
+    [
+      160,
+      6
+    ],
+    [
+      170,
+      13
+    ],
+    [
+      176,
+      0
+    ],
+    [
+      177,
+      1
+    ],
+    [
+      185,
+      0
+    ],
+    [
+      190,
+      0
+    ],
+    [
+      196,
+      8
+    ],
+    [
+      201,
+      0
+    ],
+    [
+      202,
+      1
+    ],
+    [
+      205,
+      0
+    ],
+    [
+      209,
+      0
+    ],
+    [
+      210,
+      8
+    ],
+    [
+      222,
+      0
+    ],
+    [
+      226,
+      7
+    ],
+    [
+      240,
+      0
+    ],
+    [
+      243,
+      6
+    ],
+    [
+      245,
+      1
+    ],
+    [
+      252,
+      4
+    ],
+    [
+      254,
+      0
+    ],
+    [
+      258,
+      0
+    ],
+    [
+      265,
+      7
+    ],
+    [
+      268,
+      0
+    ],
+    [
+      272,
+      5
+    ],
+    [
+      275,
+      0
+    ],
+    [
+      276,
+      0
+    ],
+    [
+      280,
+      1
+    ],
+    [
+      285,
+      10
+    ],
+    [
+      290,
+      0
+    ],
+    [
+      295,
+      3
+    ],
+    [
+      311,
+      8
+    ],
+    [
+      327,
+      3
+    ],
+    [
+      339,
+      1
+    ],
+    [
+      346,
+      2
+    ],
+    [
+      353,
+      3
+    ],
+    [
+      356,
+      0
+    ],
+    [
+      364,
+      4
+    ],
+    [
+      372,
+      3
+    ],
+    [
+      374,
+      0
+    ],
+    [
+      376,
+      0
+    ],
+    [
+      387,
+      0
+    ],
+    [
+      390,
+      0
+    ],
+    [
+      400,
+      0
+    ],
+    [
+      407,
+      1
+    ],
+    [
+      420,
+      0
+    ],
+    [
+      425,
+      6
+    ],
+    [
+      429,
+      3
+    ],
+    [
+      438,
+      0
+    ],
+    [
+      441,
+      1
+    ],
+    [
+      443,
+      0
+    ],
+    [
+      453,
+      9
+    ],
+    [
+      464,
+      1
+    ],
+    [
+      487,
+      0
+    ],
+    [
+      488,
+      7
+    ],
+    [
+      492,
+      1
+    ],
+    [
+      494,
+      10
+    ],
+    [
+      504,
+      0
+    ],
+    [
+      510,
+      0
+    ],
+    [
+      513,
+      9
+    ],
+    [
+      533,
+      0
+    ],
+    [
+      544,
+      7
+    ],
+    [
+      545,
+      0
+    ],
+    [
+      564,
+      4
+    ],
+    [
+      577,
+      4
+    ],
+    [
+      582,
+      2
+    ],
+    [
+      587,
+      0
+    ],
+    [
+      605,
+      1
+    ],
+    [
+      634,
+      6
+    ],
+    [
+      637,
+      0
+    ],
+    [
+      638,
+      0
+    ],
+    [
+      640,
+      0
+    ],
+    [
+      642,
+      1
+    ],
+    [
+      655,
+      0
+    ],
+    [
+      674,
+      0
+    ],
+    [
+      687,
+      3
+    ],
+    [
+      691,
+      6
+    ],
+    [
+      694,
+      7
+    ],
+    [
+      720,
+      0
+    ],
+    [
+      744,
+      0
+    ],
+    [
+      753,
+      2
+    ],
+    [
+      778,
+      3
+    ],
+    [
+      779,
+      8
+    ],
+    [
+      797,
+      3
+    ],
+    [
+      843,
+      1
+    ],
+    [
+      845,
+      0
+    ],
+    [
+      866,
+      1
+    ],
+    [
+      869,
+      5
+    ],
+    [
+      871,
+      8
+    ],
+    [
+      884,
+      2
+    ],
+    [
+      894,
+      1
+    ],
+    [
+      923,
+      0
+    ],
+    [
+      939,
+      0
+    ],
+    [
+      958,
+      3
+    ],
+    [
+      984,
+      0
+    ],
+    [
+      1201,
+      0
+    ],
+    [
+      1212,
+      0
+    ],
+    [
+      1216,
+      1
+    ],
+    [
+      1228,
+      0
+    ],
+    [
+      1232,
+      0
+    ],
+    [
+      1238,
+      0
+    ],
+    [
+      1295,
+      1
+    ],
+    [
+      1320,
+      0
+    ],
+    [
+      1332,
+      0
+    ],
+    [
+      1342,
+      0
+    ],
+    [
+      1359,
+      0
+    ],
+    [
+      1401,
+      1
+    ],
+    [
+      1423,
+      1
+    ],
+    [
+      1512,
+      2
+    ],
+    [
+      1518,
+      0
+    ],
+    [
+      1805,
+      0
+    ]
+  ]
+}

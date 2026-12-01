@@ -1,0 +1,140 @@
+{
+  "mode": "study",
+  "byDataset": {
+    "dblp": {
+      "sessions": 2,
+      "completeSessions": 2,
+      "groups": {
+        "0": 1,
+        "1": 1,
+        "2": 0,
+        "3": 0
+      },
+      "paired": {
+        "sharing": {
+          "accuracy": {
+            "n": 2,
+            "mean": 0,
+            "median": 0,
+            "interval95": [
+              0,
+              0
+            ]
+          },
+          "falsePositiveRate": {
+            "n": 2,
+            "mean": 0,
+            "median": 0,
+            "interval95": [
+              0,
+              0
+            ]
+          },
+          "correctDecisionMedianMs": {
+            "n": 2,
+            "mean": 14.5,
+            "median": 14.5,
+            "interval95": [
+              1,
+              28
+            ]
+          }
+        },
+        "tracing": {
+          "accuracy": {
+            "n": 2,
+            "mean": 0,
+            "median": 0,
+            "interval95": [
+              0,
+              0
+            ]
+          },
+          "correctMedianMs": {
+            "n": 2,
+            "mean": 2.5,
+            "median": 2.5,
+            "interval95": [
+              2,
+              3
+            ]
+          }
+        }
+      },
+      "byTreatment": {
+        "outline": {
+          "sharing": {
+            "presented": 16,
+            "negatives": 8,
+            "correct": 14,
+            "falsePositives": 0,
+            "unknown": 1,
+            "decisionTimeouts": 1,
+            "positionTimeouts": 1,
+            "accuracy": 0.875,
+            "falsePositiveRate": 0,
+            "correctDecisionMedianMs": 8.5,
+            "correctDecisionTimeN": 14,
+            "positionCorrect": 1,
+            "correctPositionTimeN": 1,
+            "correctPositionMedianMs": 4
+          },
+          "tracing": {
+            "presented": 8,
+            "correct": 6,
+            "unknown": 1,
+            "timeouts": 1,
+            "accuracy": 0.75,
+            "correctTimeN": 6,
+            "correctMedianMs": 10
+          }
+        },
+        "dim": {
+          "sharing": {
+            "presented": 16,
+            "negatives": 8,
+            "correct": 14,
+            "falsePositives": 0,
+            "unknown": 1,
+            "decisionTimeouts": 1,
+            "positionTimeouts": 1,
+            "accuracy": 0.875,
+            "falsePositiveRate": 0,
+            "correctDecisionMedianMs": 29.5,
+            "correctDecisionTimeN": 14,
+            "positionCorrect": 1,
+            "correctPositionTimeN": 1,
+            "correctPositionMedianMs": 39
+          },
+          "tracing": {
+            "presented": 8,
+            "correct": 6,
+            "unknown": 1,
+            "timeouts": 1,
+            "accuracy": 0.75,
+            "correctTimeN": 6,
+            "correctMedianMs": 18.5
+          }
+        }
+      }
+    }
+  },
+  "itemsSha256": {
+    "dblp": "17a5c6bb448e9db2467b3cdc3ac713acd401ae4904d2f2bb0b5c8f10235719ed"
+  },
+  "frozenPlan": {
+    "mode": "study",
+    "analysis": "paired-mean-participant-bootstrap-10000-seed-9287",
+    "dataset": "dblp",
+    "itemsSha256": "17a5c6bb448e9db2467b3cdc3ac713acd401ae4904d2f2bb0b5c8f10235719ed",
+    "frozenAt": "2026-11-29T09:32:23.543Z",
+    "targetN": 2,
+    "minAccuracyGain": 0,
+    "maxFalsePositiveIncrease": 0.05
+  },
+  "sharingCriteria": {
+    "status": "evaluated",
+    "accuracy": false,
+    "falsePositiveRate": true
+  }
+}

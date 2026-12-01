@@ -1,0 +1,12 @@
+[
+  {
+    "id": "visnotes_agenda_c_01",
+    "title": "接点と所属面の輪郭を追う誌面比較",
+    "draft": "results/experiments/visnotes_agenda_c_01/run-07/esa-draft.md",
+    "images": [
+      {"key": "fig1", "path": "results/experiments/visnotes_agenda_c_01/run-07/figure-1.png", "alt": "同じ二面を平面、first-fit、提案配置で比べる Fig. 1", "caption": "**Fig. 1**"},
+      {"key": "dense", "path": "results/experiments/visnotes_agenda_c_01/run-07/internal-three-styles.png", "alt": "密集場面における同一点と二面の塗り・輪郭・背景減光", "caption": "**密集時の例**"},
+      {"key": "reversal", "path": "results/experiments/visnotes_agenda_c_01/run-07/webgl-depth-reversal.png", "alt": "面を前後から見た Three.js の実画面2枚", "caption": "**奥行きの実画面**"}
+    ]
+  }
+]

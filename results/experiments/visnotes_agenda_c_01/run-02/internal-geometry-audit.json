@@ -1,0 +1,1412 @@
+[
+  {
+    "code": "dense-shared-35-outline",
+    "pair": [
+      49,
+      169
+    ],
+    "elevation": 35,
+    "targets": [
+      {
+        "background_boundaries_touching_or_crossing": 35,
+        "geometry_pixels_in_css_viewbox": 1101.7864916318017,
+        "geometry_fraction_covered_by_foreground_or_background_fills": 0.9953653158647418
+      },
+      {
+        "background_boundaries_touching_or_crossing": 29,
+        "geometry_pixels_in_css_viewbox": 371.1865078754383,
+        "geometry_fraction_covered_by_foreground_or_background_fills": 1.0
+      }
+    ],
+    "pillar_nonmember_boundary_crossings": [
+      {
+        "edge": 120,
+        "point_distance_from_nearest_true_contact_viewbox_px": 83.51030875806737
+      },
+      {
+        "edge": 242,
+        "point_distance_from_nearest_true_contact_viewbox_px": 31.19452879500639
+      },
+      {
+        "edge": 20,
+        "point_distance_from_nearest_true_contact_viewbox_px": 9.541052117679286
+      },
+      {
+        "edge": 0,
+        "point_distance_from_nearest_true_contact_viewbox_px": 13.230543899285465
+      },
+      {
+        "edge": 157,
+        "point_distance_from_nearest_true_contact_viewbox_px": 110.36749155233252
+      },
+      {
+        "edge": 95,
+        "point_distance_from_nearest_true_contact_viewbox_px": 125.40915088646352
+      },
+      {
+        "edge": 346,
+        "point_distance_from_nearest_true_contact_viewbox_px": 133.0931798941467
+      },
+      {
+        "edge": 22,
+        "point_distance_from_nearest_true_contact_viewbox_px": 128.6734490867266
+      },
+      {
+        "edge": 361,
+        "point_distance_from_nearest_true_contact_viewbox_px": 112.8775570739632
+      },
+      {
+        "edge": 56,
+        "point_distance_from_nearest_true_contact_viewbox_px": 1.4912400213662096
+      },
+      {
+        "edge": 326,
+        "point_distance_from_nearest_true_contact_viewbox_px": 66.35047610348082
+      },
+      {
+        "edge": 165,
+        "point_distance_from_nearest_true_contact_viewbox_px": 38.38722843802259
+      },
+      {
+        "edge": 39,
+        "point_distance_from_nearest_true_contact_viewbox_px": 25.968548860501812
+      },
+      {
+        "edge": 322,
+        "point_distance_from_nearest_true_contact_viewbox_px": 89.04536090421587
+      },
+      {
+        "edge": 304,
+        "point_distance_from_nearest_true_contact_viewbox_px": 48.36254246715387
+      },
+      {
+        "edge": 173,
+        "point_distance_from_nearest_true_contact_viewbox_px": 42.31199715129651
+      },
+      {
+        "edge": 11,
+        "point_distance_from_nearest_true_contact_viewbox_px": 87.72686020594352
+      },
+      {
+        "edge": 238,
+        "point_distance_from_nearest_true_contact_viewbox_px": 102.04471196244577
+      },
+      {
+        "edge": 60,
+        "point_distance_from_nearest_true_contact_viewbox_px": 82.30054311817327
+      },
+      {
+        "edge": 46,
+        "point_distance_from_nearest_true_contact_viewbox_px": 96.40246008529584
+      },
+      {
+        "edge": 64,
+        "point_distance_from_nearest_true_contact_viewbox_px": 101.48102613288427
+      },
+      {
+        "edge": 234,
+        "point_distance_from_nearest_true_contact_viewbox_px": 122.5612965283429
+      },
+      {
+        "edge": 270,
+        "point_distance_from_nearest_true_contact_viewbox_px": 121.62969106013617
+      },
+      {
+        "edge": 61,
+        "point_distance_from_nearest_true_contact_viewbox_px": 99.59464529380938
+      },
+      {
+        "edge": 70,
+        "point_distance_from_nearest_true_contact_viewbox_px": 54.87297595840005
+      },
+      {
+        "edge": 230,
+        "point_distance_from_nearest_true_contact_viewbox_px": 32.49660742132187
+      },
+      {
+        "edge": 148,
+        "point_distance_from_nearest_true_contact_viewbox_px": 138.21854828505496
+      },
+      {
+        "edge": 89,
+        "point_distance_from_nearest_true_contact_viewbox_px": 65.56408074572448
+      },
+      {
+        "edge": 12,
+        "point_distance_from_nearest_true_contact_viewbox_px": 77.17944316798162
+      },
+      {
+        "edge": 25,
+        "point_distance_from_nearest_true_contact_viewbox_px": 69.93294822693224
+      },
+      {
+        "edge": 192,
+        "point_distance_from_nearest_true_contact_viewbox_px": 48.72937726260943
+      },
+      {
+        "edge": 35,
+        "point_distance_from_nearest_true_contact_viewbox_px": 32.90897988968982
+      },
+      {
+        "edge": 44,
+        "point_distance_from_nearest_true_contact_viewbox_px": 93.92038842137467
+      },
+      {
+        "edge": 13,
+        "point_distance_from_nearest_true_contact_viewbox_px": 61.15152419527402
+      },
+      {
+        "edge": 8,
+        "point_distance_from_nearest_true_contact_viewbox_px": 71.07597309239713
+      },
+      {
+        "edge": 24,
+        "point_distance_from_nearest_true_contact_viewbox_px": 18.72677780829315
+      },
+      {
+        "edge": 103,
+        "point_distance_from_nearest_true_contact_viewbox_px": 39.44352287794561
+      },
+      {
+        "edge": 84,
+        "point_distance_from_nearest_true_contact_viewbox_px": 57.795113826161526
+      },
+      {
+        "edge": 235,
+        "point_distance_from_nearest_true_contact_viewbox_px": 19.48709052729481
+      },
+      {
+        "edge": 40,
+        "point_distance_from_nearest_true_contact_viewbox_px": 3.122622281232168
+      },
+      {
+        "edge": 144,
+        "point_distance_from_nearest_true_contact_viewbox_px": 20.428824578785793
+      },
+      {
+        "edge": 172,
+        "point_distance_from_nearest_true_contact_viewbox_px": 1.3453952010112857
+      }
+    ],
+    "pillar_nonmember_fill_intersections": 32,
+    "only_true_contacts": true,
+    "visible_annotated_contacts": 2,
+    "hub_span_layers": 33,
+    "label_collisions": 0,
+    "clipped_labels": 0,
+    "label_contact_collisions": 0
+  },
+  {
+    "code": "dense-shared-35-fill",
+    "pair": [
+      49,
+      169
+    ],
+    "elevation": 35,
+    "targets": [
+      {
+        "background_boundaries_touching_or_crossing": 35,
+        "geometry_pixels_in_css_viewbox": 1101.7864916318017,
+        "geometry_fraction_covered_by_foreground_or_background_fills": 0.9953653158647418
+      },
+      {
+        "background_boundaries_touching_or_crossing": 29,
+        "geometry_pixels_in_css_viewbox": 371.1865078754383,
+        "geometry_fraction_covered_by_foreground_or_background_fills": 1.0
+      }
+    ],
+    "pillar_nonmember_boundary_crossings": [
+      {
+        "edge": 120,
+        "point_distance_from_nearest_true_contact_viewbox_px": 83.51030875806737
+      },
+      {
+        "edge": 242,
+        "point_distance_from_nearest_true_contact_viewbox_px": 31.19452879500639
+      },
+      {
+        "edge": 20,
+        "point_distance_from_nearest_true_contact_viewbox_px": 9.541052117679286
+      },
+      {
+        "edge": 0,
+        "point_distance_from_nearest_true_contact_viewbox_px": 13.230543899285465
+      },
+      {
+        "edge": 157,
+        "point_distance_from_nearest_true_contact_viewbox_px": 110.36749155233252
+      },
+      {
+        "edge": 95,
+        "point_distance_from_nearest_true_contact_viewbox_px": 125.40915088646352
+      },
+      {
+        "edge": 346,
+        "point_distance_from_nearest_true_contact_viewbox_px": 133.0931798941467
+      },
+      {
+        "edge": 22,
+        "point_distance_from_nearest_true_contact_viewbox_px": 128.6734490867266
+      },
+      {
+        "edge": 361,
+        "point_distance_from_nearest_true_contact_viewbox_px": 112.8775570739632
+      },
+      {
+        "edge": 56,
+        "point_distance_from_nearest_true_contact_viewbox_px": 1.4912400213662096
+      },
+      {
+        "edge": 326,
+        "point_distance_from_nearest_true_contact_viewbox_px": 66.35047610348082
+      },
+      {
+        "edge": 165,
+        "point_distance_from_nearest_true_contact_viewbox_px": 38.38722843802259
+      },
+      {
+        "edge": 39,
+        "point_distance_from_nearest_true_contact_viewbox_px": 25.968548860501812
+      },
+      {
+        "edge": 322,
+        "point_distance_from_nearest_true_contact_viewbox_px": 89.04536090421587
+      },
+      {
+        "edge": 304,
+        "point_distance_from_nearest_true_contact_viewbox_px": 48.36254246715387
+      },
+      {
+        "edge": 173,
+        "point_distance_from_nearest_true_contact_viewbox_px": 42.31199715129651
+      },
+      {
+        "edge": 11,
+        "point_distance_from_nearest_true_contact_viewbox_px": 87.72686020594352
+      },
+      {
+        "edge": 238,
+        "point_distance_from_nearest_true_contact_viewbox_px": 102.04471196244577
+      },
+      {
+        "edge": 60,
+        "point_distance_from_nearest_true_contact_viewbox_px": 82.30054311817327
+      },
+      {
+        "edge": 46,
+        "point_distance_from_nearest_true_contact_viewbox_px": 96.40246008529584
+      },
+      {
+        "edge": 64,
+        "point_distance_from_nearest_true_contact_viewbox_px": 101.48102613288427
+      },
+      {
+        "edge": 234,
+        "point_distance_from_nearest_true_contact_viewbox_px": 122.5612965283429
+      },
+      {
+        "edge": 270,
+        "point_distance_from_nearest_true_contact_viewbox_px": 121.62969106013617
+      },
+      {
+        "edge": 61,
+        "point_distance_from_nearest_true_contact_viewbox_px": 99.59464529380938
+      },
+      {
+        "edge": 70,
+        "point_distance_from_nearest_true_contact_viewbox_px": 54.87297595840005
+      },
+      {
+        "edge": 230,
+        "point_distance_from_nearest_true_contact_viewbox_px": 32.49660742132187
+      },
+      {
+        "edge": 148,
+        "point_distance_from_nearest_true_contact_viewbox_px": 138.21854828505496
+      },
+      {
+        "edge": 89,
+        "point_distance_from_nearest_true_contact_viewbox_px": 65.56408074572448
+      },
+      {
+        "edge": 12,
+        "point_distance_from_nearest_true_contact_viewbox_px": 77.17944316798162
+      },
+      {
+        "edge": 25,
+        "point_distance_from_nearest_true_contact_viewbox_px": 69.93294822693224
+      },
+      {
+        "edge": 192,
+        "point_distance_from_nearest_true_contact_viewbox_px": 48.72937726260943
+      },
+      {
+        "edge": 35,
+        "point_distance_from_nearest_true_contact_viewbox_px": 32.90897988968982
+      },
+      {
+        "edge": 44,
+        "point_distance_from_nearest_true_contact_viewbox_px": 93.92038842137467
+      },
+      {
+        "edge": 13,
+        "point_distance_from_nearest_true_contact_viewbox_px": 61.15152419527402
+      },
+      {
+        "edge": 8,
+        "point_distance_from_nearest_true_contact_viewbox_px": 71.07597309239713
+      },
+      {
+        "edge": 24,
+        "point_distance_from_nearest_true_contact_viewbox_px": 18.72677780829315
+      },
+      {
+        "edge": 103,
+        "point_distance_from_nearest_true_contact_viewbox_px": 39.44352287794561
+      },
+      {
+        "edge": 84,
+        "point_distance_from_nearest_true_contact_viewbox_px": 57.795113826161526
+      },
+      {
+        "edge": 235,
+        "point_distance_from_nearest_true_contact_viewbox_px": 19.48709052729481
+      },
+      {
+        "edge": 40,
+        "point_distance_from_nearest_true_contact_viewbox_px": 3.122622281232168
+      },
+      {
+        "edge": 144,
+        "point_distance_from_nearest_true_contact_viewbox_px": 20.428824578785793
+      },
+      {
+        "edge": 172,
+        "point_distance_from_nearest_true_contact_viewbox_px": 1.3453952010112857
+      }
+    ],
+    "pillar_nonmember_fill_intersections": 32,
+    "only_true_contacts": true,
+    "visible_annotated_contacts": 2,
+    "hub_span_layers": 33,
+    "label_collisions": 0,
+    "clipped_labels": 0,
+    "label_contact_collisions": 0
+  },
+  {
+    "code": "dense-shared-35-dim",
+    "pair": [
+      49,
+      169
+    ],
+    "elevation": 35,
+    "targets": [
+      {
+        "background_boundaries_touching_or_crossing": 35,
+        "geometry_pixels_in_css_viewbox": 1101.7864916318017,
+        "geometry_fraction_covered_by_foreground_or_background_fills": 0.9953653158647418
+      },
+      {
+        "background_boundaries_touching_or_crossing": 29,
+        "geometry_pixels_in_css_viewbox": 371.1865078754383,
+        "geometry_fraction_covered_by_foreground_or_background_fills": 1.0
+      }
+    ],
+    "pillar_nonmember_boundary_crossings": [
+      {
+        "edge": 120,
+        "point_distance_from_nearest_true_contact_viewbox_px": 83.51030875806737
+      },
+      {
+        "edge": 242,
+        "point_distance_from_nearest_true_contact_viewbox_px": 31.19452879500639
+      },
+      {
+        "edge": 20,
+        "point_distance_from_nearest_true_contact_viewbox_px": 9.541052117679286
+      },
+      {
+        "edge": 0,
+        "point_distance_from_nearest_true_contact_viewbox_px": 13.230543899285465
+      },
+      {
+        "edge": 157,
+        "point_distance_from_nearest_true_contact_viewbox_px": 110.36749155233252
+      },
+      {
+        "edge": 95,
+        "point_distance_from_nearest_true_contact_viewbox_px": 125.40915088646352
+      },
+      {
+        "edge": 346,
+        "point_distance_from_nearest_true_contact_viewbox_px": 133.0931798941467
+      },
+      {
+        "edge": 22,
+        "point_distance_from_nearest_true_contact_viewbox_px": 128.6734490867266
+      },
+      {
+        "edge": 361,
+        "point_distance_from_nearest_true_contact_viewbox_px": 112.8775570739632
+      },
+      {
+        "edge": 56,
+        "point_distance_from_nearest_true_contact_viewbox_px": 1.4912400213662096
+      },
+      {
+        "edge": 326,
+        "point_distance_from_nearest_true_contact_viewbox_px": 66.35047610348082
+      },
+      {
+        "edge": 165,
+        "point_distance_from_nearest_true_contact_viewbox_px": 38.38722843802259
+      },
+      {
+        "edge": 39,
+        "point_distance_from_nearest_true_contact_viewbox_px": 25.968548860501812
+      },
+      {
+        "edge": 322,
+        "point_distance_from_nearest_true_contact_viewbox_px": 89.04536090421587
+      },
+      {
+        "edge": 304,
+        "point_distance_from_nearest_true_contact_viewbox_px": 48.36254246715387
+      },
+      {
+        "edge": 173,
+        "point_distance_from_nearest_true_contact_viewbox_px": 42.31199715129651
+      },
+      {
+        "edge": 11,
+        "point_distance_from_nearest_true_contact_viewbox_px": 87.72686020594352
+      },
+      {
+        "edge": 238,
+        "point_distance_from_nearest_true_contact_viewbox_px": 102.04471196244577
+      },
+      {
+        "edge": 60,
+        "point_distance_from_nearest_true_contact_viewbox_px": 82.30054311817327
+      },
+      {
+        "edge": 46,
+        "point_distance_from_nearest_true_contact_viewbox_px": 96.40246008529584
+      },
+      {
+        "edge": 64,
+        "point_distance_from_nearest_true_contact_viewbox_px": 101.48102613288427
+      },
+      {
+        "edge": 234,
+        "point_distance_from_nearest_true_contact_viewbox_px": 122.5612965283429
+      },
+      {
+        "edge": 270,
+        "point_distance_from_nearest_true_contact_viewbox_px": 121.62969106013617
+      },
+      {
+        "edge": 61,
+        "point_distance_from_nearest_true_contact_viewbox_px": 99.59464529380938
+      },
+      {
+        "edge": 70,
+        "point_distance_from_nearest_true_contact_viewbox_px": 54.87297595840005
+      },
+      {
+        "edge": 230,
+        "point_distance_from_nearest_true_contact_viewbox_px": 32.49660742132187
+      },
+      {
+        "edge": 148,
+        "point_distance_from_nearest_true_contact_viewbox_px": 138.21854828505496
+      },
+      {
+        "edge": 89,
+        "point_distance_from_nearest_true_contact_viewbox_px": 65.56408074572448
+      },
+      {
+        "edge": 12,
+        "point_distance_from_nearest_true_contact_viewbox_px": 77.17944316798162
+      },
+      {
+        "edge": 25,
+        "point_distance_from_nearest_true_contact_viewbox_px": 69.93294822693224
+      },
+      {
+        "edge": 192,
+        "point_distance_from_nearest_true_contact_viewbox_px": 48.72937726260943
+      },
+      {
+        "edge": 35,
+        "point_distance_from_nearest_true_contact_viewbox_px": 32.90897988968982
+      },
+      {
+        "edge": 44,
+        "point_distance_from_nearest_true_contact_viewbox_px": 93.92038842137467
+      },
+      {
+        "edge": 13,
+        "point_distance_from_nearest_true_contact_viewbox_px": 61.15152419527402
+      },
+      {
+        "edge": 8,
+        "point_distance_from_nearest_true_contact_viewbox_px": 71.07597309239713
+      },
+      {
+        "edge": 24,
+        "point_distance_from_nearest_true_contact_viewbox_px": 18.72677780829315
+      },
+      {
+        "edge": 103,
+        "point_distance_from_nearest_true_contact_viewbox_px": 39.44352287794561
+      },
+      {
+        "edge": 84,
+        "point_distance_from_nearest_true_contact_viewbox_px": 57.795113826161526
+      },
+      {
+        "edge": 235,
+        "point_distance_from_nearest_true_contact_viewbox_px": 19.48709052729481
+      },
+      {
+        "edge": 40,
+        "point_distance_from_nearest_true_contact_viewbox_px": 3.122622281232168
+      },
+      {
+        "edge": 144,
+        "point_distance_from_nearest_true_contact_viewbox_px": 20.428824578785793
+      },
+      {
+        "edge": 172,
+        "point_distance_from_nearest_true_contact_viewbox_px": 1.3453952010112857
+      }
+    ],
+    "pillar_nonmember_fill_intersections": 32,
+    "only_true_contacts": true,
+    "visible_annotated_contacts": 2,
+    "hub_span_layers": 33,
+    "label_collisions": 0,
+    "clipped_labels": 0,
+    "label_contact_collisions": 0
+  },
+  {
+    "code": "dense-shared-75-dim",
+    "pair": [
+      49,
+      169
+    ],
+    "elevation": 75,
+    "targets": [
+      {
+        "background_boundaries_touching_or_crossing": 97,
+        "geometry_pixels_in_css_viewbox": 1955.1201995766455,
+        "geometry_fraction_covered_by_foreground_or_background_fills": 1.0
+      },
+      {
+        "background_boundaries_touching_or_crossing": 86,
+        "geometry_pixels_in_css_viewbox": 709.6744231334245,
+        "geometry_fraction_covered_by_foreground_or_background_fills": 1.0
+      }
+    ],
+    "pillar_nonmember_boundary_crossings": [
+      {
+        "edge": 94,
+        "point_distance_from_nearest_true_contact_viewbox_px": 0.4447640147750178
+      },
+      {
+        "edge": 55,
+        "point_distance_from_nearest_true_contact_viewbox_px": 21.75376235532255
+      },
+      {
+        "edge": 173,
+        "point_distance_from_nearest_true_contact_viewbox_px": 1.6934736038223832
+      },
+      {
+        "edge": 56,
+        "point_distance_from_nearest_true_contact_viewbox_px": 27.08101194045946
+      },
+      {
+        "edge": 39,
+        "point_distance_from_nearest_true_contact_viewbox_px": 18.57314100550562
+      },
+      {
+        "edge": 64,
+        "point_distance_from_nearest_true_contact_viewbox_px": 32.64211116799339
+      },
+      {
+        "edge": 46,
+        "point_distance_from_nearest_true_contact_viewbox_px": 11.33311282744586
+      },
+      {
+        "edge": 61,
+        "point_distance_from_nearest_true_contact_viewbox_px": 14.12474281551107
+      },
+      {
+        "edge": 234,
+        "point_distance_from_nearest_true_contact_viewbox_px": 4.315450177594471
+      },
+      {
+        "edge": 326,
+        "point_distance_from_nearest_true_contact_viewbox_px": 34.41888120940837
+      },
+      {
+        "edge": 230,
+        "point_distance_from_nearest_true_contact_viewbox_px": 3.9446610974361818
+      },
+      {
+        "edge": 70,
+        "point_distance_from_nearest_true_contact_viewbox_px": 32.38610077699991
+      },
+      {
+        "edge": 235,
+        "point_distance_from_nearest_true_contact_viewbox_px": 35.344323640250195
+      },
+      {
+        "edge": 51,
+        "point_distance_from_nearest_true_contact_viewbox_px": 37.683544523533925
+      },
+      {
+        "edge": 192,
+        "point_distance_from_nearest_true_contact_viewbox_px": 61.98057156593461
+      },
+      {
+        "edge": 22,
+        "point_distance_from_nearest_true_contact_viewbox_px": 0.39248605276330295
+      },
+      {
+        "edge": 157,
+        "point_distance_from_nearest_true_contact_viewbox_px": 20.31225753971279
+      },
+      {
+        "edge": 148,
+        "point_distance_from_nearest_true_contact_viewbox_px": 26.088049069694648
+      },
+      {
+        "edge": 25,
+        "point_distance_from_nearest_true_contact_viewbox_px": 11.33311282744586
+      },
+      {
+        "edge": 111,
+        "point_distance_from_nearest_true_contact_viewbox_px": 60.432952394235826
+      },
+      {
+        "edge": 12,
+        "point_distance_from_nearest_true_contact_viewbox_px": 44.394766722509985
+      },
+      {
+        "edge": 20,
+        "point_distance_from_nearest_true_contact_viewbox_px": 0.5210688011760567
+      },
+      {
+        "edge": 0,
+        "point_distance_from_nearest_true_contact_viewbox_px": 46.07879720180688
+      },
+      {
+        "edge": 238,
+        "point_distance_from_nearest_true_contact_viewbox_px": 44.04033775207347
+      },
+      {
+        "edge": 35,
+        "point_distance_from_nearest_true_contact_viewbox_px": 42.45837275411259
+      },
+      {
+        "edge": 346,
+        "point_distance_from_nearest_true_contact_viewbox_px": 62.34555688576222
+      },
+      {
+        "edge": 95,
+        "point_distance_from_nearest_true_contact_viewbox_px": 36.89794966838235
+      },
+      {
+        "edge": 172,
+        "point_distance_from_nearest_true_contact_viewbox_px": 36.17042535213517
+      },
+      {
+        "edge": 11,
+        "point_distance_from_nearest_true_contact_viewbox_px": 0.6786136571720931
+      },
+      {
+        "edge": 13,
+        "point_distance_from_nearest_true_contact_viewbox_px": 48.3678495324105
+      },
+      {
+        "edge": 103,
+        "point_distance_from_nearest_true_contact_viewbox_px": 13.916330388856181
+      },
+      {
+        "edge": 8,
+        "point_distance_from_nearest_true_contact_viewbox_px": 6.23267739941582
+      },
+      {
+        "edge": 68,
+        "point_distance_from_nearest_true_contact_viewbox_px": 24.68982446997643
+      }
+    ],
+    "pillar_nonmember_fill_intersections": 28,
+    "only_true_contacts": true,
+    "visible_annotated_contacts": 2,
+    "hub_span_layers": 33,
+    "label_collisions": 0,
+    "clipped_labels": 0,
+    "label_contact_collisions": 0
+  },
+  {
+    "code": "dense-shared-75-outline",
+    "pair": [
+      49,
+      169
+    ],
+    "elevation": 75,
+    "targets": [
+      {
+        "background_boundaries_touching_or_crossing": 97,
+        "geometry_pixels_in_css_viewbox": 1955.1201995766455,
+        "geometry_fraction_covered_by_foreground_or_background_fills": 1.0
+      },
+      {
+        "background_boundaries_touching_or_crossing": 86,
+        "geometry_pixels_in_css_viewbox": 709.6744231334245,
+        "geometry_fraction_covered_by_foreground_or_background_fills": 1.0
+      }
+    ],
+    "pillar_nonmember_boundary_crossings": [
+      {
+        "edge": 94,
+        "point_distance_from_nearest_true_contact_viewbox_px": 0.4447640147750178
+      },
+      {
+        "edge": 55,
+        "point_distance_from_nearest_true_contact_viewbox_px": 21.75376235532255
+      },
+      {
+        "edge": 173,
+        "point_distance_from_nearest_true_contact_viewbox_px": 1.6934736038223832
+      },
+      {
+        "edge": 56,
+        "point_distance_from_nearest_true_contact_viewbox_px": 27.08101194045946
+      },
+      {
+        "edge": 39,
+        "point_distance_from_nearest_true_contact_viewbox_px": 18.57314100550562
+      },
+      {
+        "edge": 64,
+        "point_distance_from_nearest_true_contact_viewbox_px": 32.64211116799339
+      },
+      {
+        "edge": 46,
+        "point_distance_from_nearest_true_contact_viewbox_px": 11.33311282744586
+      },
+      {
+        "edge": 61,
+        "point_distance_from_nearest_true_contact_viewbox_px": 14.12474281551107
+      },
+      {
+        "edge": 234,
+        "point_distance_from_nearest_true_contact_viewbox_px": 4.315450177594471
+      },
+      {
+        "edge": 326,
+        "point_distance_from_nearest_true_contact_viewbox_px": 34.41888120940837
+      },
+      {
+        "edge": 230,
+        "point_distance_from_nearest_true_contact_viewbox_px": 3.9446610974361818
+      },
+      {
+        "edge": 70,
+        "point_distance_from_nearest_true_contact_viewbox_px": 32.38610077699991
+      },
+      {
+        "edge": 235,
+        "point_distance_from_nearest_true_contact_viewbox_px": 35.344323640250195
+      },
+      {
+        "edge": 51,
+        "point_distance_from_nearest_true_contact_viewbox_px": 37.683544523533925
+      },
+      {
+        "edge": 192,
+        "point_distance_from_nearest_true_contact_viewbox_px": 61.98057156593461
+      },
+      {
+        "edge": 22,
+        "point_distance_from_nearest_true_contact_viewbox_px": 0.39248605276330295
+      },
+      {
+        "edge": 157,
+        "point_distance_from_nearest_true_contact_viewbox_px": 20.31225753971279
+      },
+      {
+        "edge": 148,
+        "point_distance_from_nearest_true_contact_viewbox_px": 26.088049069694648
+      },
+      {
+        "edge": 25,
+        "point_distance_from_nearest_true_contact_viewbox_px": 11.33311282744586
+      },
+      {
+        "edge": 111,
+        "point_distance_from_nearest_true_contact_viewbox_px": 60.432952394235826
+      },
+      {
+        "edge": 12,
+        "point_distance_from_nearest_true_contact_viewbox_px": 44.394766722509985
+      },
+      {
+        "edge": 20,
+        "point_distance_from_nearest_true_contact_viewbox_px": 0.5210688011760567
+      },
+      {
+        "edge": 0,
+        "point_distance_from_nearest_true_contact_viewbox_px": 46.07879720180688
+      },
+      {
+        "edge": 238,
+        "point_distance_from_nearest_true_contact_viewbox_px": 44.04033775207347
+      },
+      {
+        "edge": 35,
+        "point_distance_from_nearest_true_contact_viewbox_px": 42.45837275411259
+      },
+      {
+        "edge": 346,
+        "point_distance_from_nearest_true_contact_viewbox_px": 62.34555688576222
+      },
+      {
+        "edge": 95,
+        "point_distance_from_nearest_true_contact_viewbox_px": 36.89794966838235
+      },
+      {
+        "edge": 172,
+        "point_distance_from_nearest_true_contact_viewbox_px": 36.17042535213517
+      },
+      {
+        "edge": 11,
+        "point_distance_from_nearest_true_contact_viewbox_px": 0.6786136571720931
+      },
+      {
+        "edge": 13,
+        "point_distance_from_nearest_true_contact_viewbox_px": 48.3678495324105
+      },
+      {
+        "edge": 103,
+        "point_distance_from_nearest_true_contact_viewbox_px": 13.916330388856181
+      },
+      {
+        "edge": 8,
+        "point_distance_from_nearest_true_contact_viewbox_px": 6.23267739941582
+      },
+      {
+        "edge": 68,
+        "point_distance_from_nearest_true_contact_viewbox_px": 24.68982446997643
+      }
+    ],
+    "pillar_nonmember_fill_intersections": 28,
+    "only_true_contacts": true,
+    "visible_annotated_contacts": 2,
+    "hub_span_layers": 33,
+    "label_collisions": 0,
+    "clipped_labels": 0,
+    "label_contact_collisions": 0
+  },
+  {
+    "code": "dense-shared-75-fill",
+    "pair": [
+      49,
+      169
+    ],
+    "elevation": 75,
+    "targets": [
+      {
+        "background_boundaries_touching_or_crossing": 97,
+        "geometry_pixels_in_css_viewbox": 1955.1201995766455,
+        "geometry_fraction_covered_by_foreground_or_background_fills": 1.0
+      },
+      {
+        "background_boundaries_touching_or_crossing": 86,
+        "geometry_pixels_in_css_viewbox": 709.6744231334245,
+        "geometry_fraction_covered_by_foreground_or_background_fills": 1.0
+      }
+    ],
+    "pillar_nonmember_boundary_crossings": [
+      {
+        "edge": 94,
+        "point_distance_from_nearest_true_contact_viewbox_px": 0.4447640147750178
+      },
+      {
+        "edge": 55,
+        "point_distance_from_nearest_true_contact_viewbox_px": 21.75376235532255
+      },
+      {
+        "edge": 173,
+        "point_distance_from_nearest_true_contact_viewbox_px": 1.6934736038223832
+      },
+      {
+        "edge": 56,
+        "point_distance_from_nearest_true_contact_viewbox_px": 27.08101194045946
+      },
+      {
+        "edge": 39,
+        "point_distance_from_nearest_true_contact_viewbox_px": 18.57314100550562
+      },
+      {
+        "edge": 64,
+        "point_distance_from_nearest_true_contact_viewbox_px": 32.64211116799339
+      },
+      {
+        "edge": 46,
+        "point_distance_from_nearest_true_contact_viewbox_px": 11.33311282744586
+      },
+      {
+        "edge": 61,
+        "point_distance_from_nearest_true_contact_viewbox_px": 14.12474281551107
+      },
+      {
+        "edge": 234,
+        "point_distance_from_nearest_true_contact_viewbox_px": 4.315450177594471
+      },
+      {
+        "edge": 326,
+        "point_distance_from_nearest_true_contact_viewbox_px": 34.41888120940837
+      },
+      {
+        "edge": 230,
+        "point_distance_from_nearest_true_contact_viewbox_px": 3.9446610974361818
+      },
+      {
+        "edge": 70,
+        "point_distance_from_nearest_true_contact_viewbox_px": 32.38610077699991
+      },
+      {
+        "edge": 235,
+        "point_distance_from_nearest_true_contact_viewbox_px": 35.344323640250195
+      },
+      {
+        "edge": 51,
+        "point_distance_from_nearest_true_contact_viewbox_px": 37.683544523533925
+      },
+      {
+        "edge": 192,
+        "point_distance_from_nearest_true_contact_viewbox_px": 61.98057156593461
+      },
+      {
+        "edge": 22,
+        "point_distance_from_nearest_true_contact_viewbox_px": 0.39248605276330295
+      },
+      {
+        "edge": 157,
+        "point_distance_from_nearest_true_contact_viewbox_px": 20.31225753971279
+      },
+      {
+        "edge": 148,
+        "point_distance_from_nearest_true_contact_viewbox_px": 26.088049069694648
+      },
+      {
+        "edge": 25,
+        "point_distance_from_nearest_true_contact_viewbox_px": 11.33311282744586
+      },
+      {
+        "edge": 111,
+        "point_distance_from_nearest_true_contact_viewbox_px": 60.432952394235826
+      },
+      {
+        "edge": 12,
+        "point_distance_from_nearest_true_contact_viewbox_px": 44.394766722509985
+      },
+      {
+        "edge": 20,
+        "point_distance_from_nearest_true_contact_viewbox_px": 0.5210688011760567
+      },
+      {
+        "edge": 0,
+        "point_distance_from_nearest_true_contact_viewbox_px": 46.07879720180688
+      },
+      {
+        "edge": 238,
+        "point_distance_from_nearest_true_contact_viewbox_px": 44.04033775207347
+      },
+      {
+        "edge": 35,
+        "point_distance_from_nearest_true_contact_viewbox_px": 42.45837275411259
+      },
+      {
+        "edge": 346,
+        "point_distance_from_nearest_true_contact_viewbox_px": 62.34555688576222
+      },
+      {
+        "edge": 95,
+        "point_distance_from_nearest_true_contact_viewbox_px": 36.89794966838235
+      },
+      {
+        "edge": 172,
+        "point_distance_from_nearest_true_contact_viewbox_px": 36.17042535213517
+      },
+      {
+        "edge": 11,
+        "point_distance_from_nearest_true_contact_viewbox_px": 0.6786136571720931
+      },
+      {
+        "edge": 13,
+        "point_distance_from_nearest_true_contact_viewbox_px": 48.3678495324105
+      },
+      {
+        "edge": 103,
+        "point_distance_from_nearest_true_contact_viewbox_px": 13.916330388856181
+      },
+      {
+        "edge": 8,
+        "point_distance_from_nearest_true_contact_viewbox_px": 6.23267739941582
+      },
+      {
+        "edge": 68,
+        "point_distance_from_nearest_true_contact_viewbox_px": 24.68982446997643
+      }
+    ],
+    "pillar_nonmember_fill_intersections": 28,
+    "only_true_contacts": true,
+    "visible_annotated_contacts": 2,
+    "hub_span_layers": 33,
+    "label_collisions": 0,
+    "clipped_labels": 0,
+    "label_contact_collisions": 0
+  },
+  {
+    "code": "dense-shared-90-fill",
+    "pair": [
+      49,
+      169
+    ],
+    "elevation": 90,
+    "targets": [
+      {
+        "background_boundaries_touching_or_crossing": 126,
+        "geometry_pixels_in_css_viewbox": 2624.141781438455,
+        "geometry_fraction_covered_by_foreground_or_background_fills": 1.0
+      },
+      {
+        "background_boundaries_touching_or_crossing": 102,
+        "geometry_pixels_in_css_viewbox": 957.7623624252507,
+        "geometry_fraction_covered_by_foreground_or_background_fills": 1.0
+      }
+    ],
+    "pillar_nonmember_boundary_crossings": [],
+    "pillar_nonmember_fill_intersections": 0,
+    "only_true_contacts": true,
+    "visible_annotated_contacts": 1,
+    "hub_span_layers": 33,
+    "label_collisions": 0,
+    "clipped_labels": 0,
+    "label_contact_collisions": 0
+  },
+  {
+    "code": "dense-shared-90-dim",
+    "pair": [
+      49,
+      169
+    ],
+    "elevation": 90,
+    "targets": [
+      {
+        "background_boundaries_touching_or_crossing": 126,
+        "geometry_pixels_in_css_viewbox": 2624.141781438455,
+        "geometry_fraction_covered_by_foreground_or_background_fills": 1.0
+      },
+      {
+        "background_boundaries_touching_or_crossing": 102,
+        "geometry_pixels_in_css_viewbox": 957.7623624252507,
+        "geometry_fraction_covered_by_foreground_or_background_fills": 1.0
+      }
+    ],
+    "pillar_nonmember_boundary_crossings": [],
+    "pillar_nonmember_fill_intersections": 0,
+    "only_true_contacts": true,
+    "visible_annotated_contacts": 1,
+    "hub_span_layers": 33,
+    "label_collisions": 0,
+    "clipped_labels": 0,
+    "label_contact_collisions": 0
+  },
+  {
+    "code": "dense-shared-90-outline",
+    "pair": [
+      49,
+      169
+    ],
+    "elevation": 90,
+    "targets": [
+      {
+        "background_boundaries_touching_or_crossing": 126,
+        "geometry_pixels_in_css_viewbox": 2624.141781438455,
+        "geometry_fraction_covered_by_foreground_or_background_fills": 1.0
+      },
+      {
+        "background_boundaries_touching_or_crossing": 102,
+        "geometry_pixels_in_css_viewbox": 957.7623624252507,
+        "geometry_fraction_covered_by_foreground_or_background_fills": 1.0
+      }
+    ],
+    "pillar_nonmember_boundary_crossings": [],
+    "pillar_nonmember_fill_intersections": 0,
+    "only_true_contacts": true,
+    "visible_annotated_contacts": 1,
+    "hub_span_layers": 33,
+    "label_collisions": 0,
+    "clipped_labels": 0,
+    "label_contact_collisions": 0
+  },
+  {
+    "code": "dense-disjoint-35-dim",
+    "pair": [
+      46,
+      49
+    ],
+    "elevation": 35,
+    "targets": [
+      {
+        "background_boundaries_touching_or_crossing": 37,
+        "geometry_pixels_in_css_viewbox": 545.5851941688164,
+        "geometry_fraction_covered_by_foreground_or_background_fills": 1.0
+      },
+      {
+        "background_boundaries_touching_or_crossing": 35,
+        "geometry_pixels_in_css_viewbox": 1553.8258457893198,
+        "geometry_fraction_covered_by_foreground_or_background_fills": 0.9953653158647422
+      }
+    ],
+    "pillar_nonmember_boundary_crossings": [],
+    "pillar_nonmember_fill_intersections": 0,
+    "only_true_contacts": true,
+    "visible_annotated_contacts": 0,
+    "hub_span_layers": null,
+    "label_collisions": 0,
+    "clipped_labels": 0,
+    "label_contact_collisions": 0
+  },
+  {
+    "code": "dense-disjoint-35-outline",
+    "pair": [
+      46,
+      49
+    ],
+    "elevation": 35,
+    "targets": [
+      {
+        "background_boundaries_touching_or_crossing": 37,
+        "geometry_pixels_in_css_viewbox": 545.5851941688164,
+        "geometry_fraction_covered_by_foreground_or_background_fills": 1.0
+      },
+      {
+        "background_boundaries_touching_or_crossing": 35,
+        "geometry_pixels_in_css_viewbox": 1553.8258457893198,
+        "geometry_fraction_covered_by_foreground_or_background_fills": 0.9953653158647422
+      }
+    ],
+    "pillar_nonmember_boundary_crossings": [],
+    "pillar_nonmember_fill_intersections": 0,
+    "only_true_contacts": true,
+    "visible_annotated_contacts": 0,
+    "hub_span_layers": null,
+    "label_collisions": 0,
+    "clipped_labels": 0,
+    "label_contact_collisions": 0
+  },
+  {
+    "code": "dense-disjoint-35-fill",
+    "pair": [
+      46,
+      49
+    ],
+    "elevation": 35,
+    "targets": [
+      {
+        "background_boundaries_touching_or_crossing": 37,
+        "geometry_pixels_in_css_viewbox": 545.5851941688164,
+        "geometry_fraction_covered_by_foreground_or_background_fills": 1.0
+      },
+      {
+        "background_boundaries_touching_or_crossing": 35,
+        "geometry_pixels_in_css_viewbox": 1553.8258457893198,
+        "geometry_fraction_covered_by_foreground_or_background_fills": 0.9953653158647422
+      }
+    ],
+    "pillar_nonmember_boundary_crossings": [],
+    "pillar_nonmember_fill_intersections": 0,
+    "only_true_contacts": true,
+    "visible_annotated_contacts": 0,
+    "hub_span_layers": null,
+    "label_collisions": 0,
+    "clipped_labels": 0,
+    "label_contact_collisions": 0
+  },
+  {
+    "code": "dense-disjoint-75-fill",
+    "pair": [
+      46,
+      49
+    ],
+    "elevation": 75,
+    "targets": [
+      {
+        "background_boundaries_touching_or_crossing": 69,
+        "geometry_pixels_in_css_viewbox": 713.3395015431865,
+        "geometry_fraction_covered_by_foreground_or_background_fills": 1.0
+      },
+      {
+        "background_boundaries_touching_or_crossing": 98,
+        "geometry_pixels_in_css_viewbox": 1786.8362721738447,
+        "geometry_fraction_covered_by_foreground_or_background_fills": 1.0
+      }
+    ],
+    "pillar_nonmember_boundary_crossings": [],
+    "pillar_nonmember_fill_intersections": 0,
+    "only_true_contacts": true,
+    "visible_annotated_contacts": 0,
+    "hub_span_layers": null,
+    "label_collisions": 0,
+    "clipped_labels": 0,
+    "label_contact_collisions": 0
+  },
+  {
+    "code": "dense-disjoint-75-dim",
+    "pair": [
+      46,
+      49
+    ],
+    "elevation": 75,
+    "targets": [
+      {
+        "background_boundaries_touching_or_crossing": 69,
+        "geometry_pixels_in_css_viewbox": 713.3395015431865,
+        "geometry_fraction_covered_by_foreground_or_background_fills": 1.0
+      },
+      {
+        "background_boundaries_touching_or_crossing": 98,
+        "geometry_pixels_in_css_viewbox": 1786.8362721738447,
+        "geometry_fraction_covered_by_foreground_or_background_fills": 1.0
+      }
+    ],
+    "pillar_nonmember_boundary_crossings": [],
+    "pillar_nonmember_fill_intersections": 0,
+    "only_true_contacts": true,
+    "visible_annotated_contacts": 0,
+    "hub_span_layers": null,
+    "label_collisions": 0,
+    "clipped_labels": 0,
+    "label_contact_collisions": 0
+  },
+  {
+    "code": "dense-disjoint-75-outline",
+    "pair": [
+      46,
+      49
+    ],
+    "elevation": 75,
+    "targets": [
+      {
+        "background_boundaries_touching_or_crossing": 69,
+        "geometry_pixels_in_css_viewbox": 713.3395015431865,
+        "geometry_fraction_covered_by_foreground_or_background_fills": 1.0
+      },
+      {
+        "background_boundaries_touching_or_crossing": 98,
+        "geometry_pixels_in_css_viewbox": 1786.8362721738447,
+        "geometry_fraction_covered_by_foreground_or_background_fills": 1.0
+      }
+    ],
+    "pillar_nonmember_boundary_crossings": [],
+    "pillar_nonmember_fill_intersections": 0,
+    "only_true_contacts": true,
+    "visible_annotated_contacts": 0,
+    "hub_span_layers": null,
+    "label_collisions": 0,
+    "clipped_labels": 0,
+    "label_contact_collisions": 0
+  },
+  {
+    "code": "dense-disjoint-90-outline",
+    "pair": [
+      46,
+      49
+    ],
+    "elevation": 90,
+    "targets": [
+      {
+        "background_boundaries_touching_or_crossing": 84,
+        "geometry_pixels_in_css_viewbox": 847.9088582260212,
+        "geometry_fraction_covered_by_foreground_or_background_fills": 1.0
+      },
+      {
+        "background_boundaries_touching_or_crossing": 126,
+        "geometry_pixels_in_css_viewbox": 2104.1335187993377,
+        "geometry_fraction_covered_by_foreground_or_background_fills": 1.0
+      }
+    ],
+    "pillar_nonmember_boundary_crossings": [],
+    "pillar_nonmember_fill_intersections": 0,
+    "only_true_contacts": true,
+    "visible_annotated_contacts": 0,
+    "hub_span_layers": null,
+    "label_collisions": 0,
+    "clipped_labels": 0,
+    "label_contact_collisions": 0
+  },
+  {
+    "code": "dense-disjoint-90-fill",
+    "pair": [
+      46,
+      49
+    ],
+    "elevation": 90,
+    "targets": [
+      {
+        "background_boundaries_touching_or_crossing": 84,
+        "geometry_pixels_in_css_viewbox": 847.9088582260212,
+        "geometry_fraction_covered_by_foreground_or_background_fills": 1.0
+      },
+      {
+        "background_boundaries_touching_or_crossing": 126,
+        "geometry_pixels_in_css_viewbox": 2104.1335187993377,
+        "geometry_fraction_covered_by_foreground_or_background_fills": 1.0
+      }
+    ],
+    "pillar_nonmember_boundary_crossings": [],
+    "pillar_nonmember_fill_intersections": 0,
+    "only_true_contacts": true,
+    "visible_annotated_contacts": 0,
+    "hub_span_layers": null,
+    "label_collisions": 0,
+    "clipped_labels": 0,
+    "label_contact_collisions": 0
+  },
+  {
+    "code": "dense-disjoint-90-dim",
+    "pair": [
+      46,
+      49
+    ],
+    "elevation": 90,
+    "targets": [
+      {
+        "background_boundaries_touching_or_crossing": 84,
+        "geometry_pixels_in_css_viewbox": 847.9088582260212,
+        "geometry_fraction_covered_by_foreground_or_background_fills": 1.0
+      },
+      {
+        "background_boundaries_touching_or_crossing": 126,
+        "geometry_pixels_in_css_viewbox": 2104.1335187993377,
+        "geometry_fraction_covered_by_foreground_or_background_fills": 1.0
+      }
+    ],
+    "pillar_nonmember_boundary_crossings": [],
+    "pillar_nonmember_fill_intersections": 0,
+    "only_true_contacts": true,
+    "visible_annotated_contacts": 0,
+    "hub_span_layers": null,
+    "label_collisions": 0,
+    "clipped_labels": 0,
+    "label_contact_collisions": 0
+  }
+]

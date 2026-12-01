@@ -1,0 +1,474 @@
+{
+  "protocol": 2,
+  "seed": 17,
+  "sourceItemsSha256": "36eb41338b19f16603490a70aaf985b6ab064af0d12976a0c80976352a0a0c48",
+  "datasets": {
+    "original": {
+      "sha256": "eccf8bf2018bdb1db495576c6f8910c0c9c7567af15ed536ae7903330d80afac",
+      "sharing": [
+        {
+          "pair": [
+            167,
+            364
+          ],
+          "context": [
+            27,
+            34,
+            39,
+            43,
+            44,
+            45,
+            46,
+            52
+          ],
+          "maxDegree": 22,
+          "crowding": 21,
+          "oldContextSize": 29,
+          "overlapFraction": 0.20050907363532672
+        },
+        {
+          "pair": [
+            2,
+            254
+          ],
+          "context": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            8,
+            20,
+            30
+          ],
+          "maxDegree": 22,
+          "crowding": 16,
+          "oldContextSize": 24,
+          "overlapFraction": 0.8
+        },
+        {
+          "pair": [
+            23,
+            75
+          ],
+          "context": [
+            0,
+            1,
+            2,
+            12,
+            13,
+            17,
+            20,
+            21
+          ],
+          "maxDegree": 22,
+          "crowding": 21,
+          "oldContextSize": 29,
+          "overlapFraction": 0.3056181429601739
+        },
+        {
+          "pair": [
+            101,
+            167
+          ],
+          "context": [
+            0,
+            13,
+            20,
+            21,
+            29,
+            35,
+            37,
+            38
+          ],
+          "maxDegree": 22,
+          "crowding": 16,
+          "oldContextSize": 24,
+          "overlapFraction": 0.14214552045547263
+        },
+        {
+          "pair": [
+            14,
+            236
+          ],
+          "context": [
+            15,
+            52,
+            69,
+            80,
+            104,
+            122,
+            239,
+            163
+          ],
+          "maxDegree": 12,
+          "crowding": 7,
+          "oldContextSize": 15,
+          "overlapFraction": 0.15507409733515787
+        },
+        {
+          "pair": [
+            176,
+            225
+          ],
+          "context": [
+            0,
+            3,
+            4,
+            5,
+            13,
+            20,
+            21,
+            22
+          ],
+          "maxDegree": 22,
+          "crowding": 22,
+          "oldContextSize": 30,
+          "overlapFraction": 0.9999999999999999
+        },
+        {
+          "pair": [
+            106,
+            254
+          ],
+          "context": [
+            2,
+            3,
+            4,
+            5,
+            8,
+            20,
+            30,
+            36
+          ],
+          "maxDegree": 22,
+          "crowding": 14,
+          "oldContextSize": 22,
+          "overlapFraction": 0.574541126736653
+        },
+        {
+          "pair": [
+            50,
+            117
+          ],
+          "context": [
+            4,
+            13,
+            20,
+            21,
+            22,
+            23,
+            29,
+            35
+          ],
+          "maxDegree": 22,
+          "crowding": 16,
+          "oldContextSize": 24,
+          "overlapFraction": 0.527437974285609
+        },
+        {
+          "pair": [
+            81,
+            91
+          ],
+          "context": [
+            15,
+            80,
+            236,
+            127,
+            85,
+            83,
+            73,
+            14
+          ],
+          "maxDegree": 9,
+          "crowding": 2,
+          "oldContextSize": 10,
+          "overlapFraction": 0.49360978327898175
+        },
+        {
+          "pair": [
+            9,
+            23
+          ],
+          "context": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            8,
+            13
+          ],
+          "maxDegree": 14,
+          "crowding": 19,
+          "oldContextSize": 27,
+          "overlapFraction": 0.16274962151250813
+        },
+        {
+          "pair": [
+            37,
+            186
+          ],
+          "context": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            8,
+            9
+          ],
+          "maxDegree": 22,
+          "crowding": 21,
+          "oldContextSize": 29,
+          "overlapFraction": 0.6706580322279051
+        },
+        {
+          "pair": [
+            78,
+            80
+          ],
+          "context": [
+            14,
+            73,
+            82,
+            122,
+            127,
+            212,
+            75,
+            130
+          ],
+          "maxDegree": 19,
+          "crowding": 6,
+          "oldContextSize": 14,
+          "overlapFraction": 0.4450923055820049
+        },
+        {
+          "pair": [
+            1,
+            5
+          ],
+          "context": [
+            0,
+            2,
+            3,
+            4,
+            8,
+            9,
+            10,
+            17
+          ],
+          "maxDegree": 22,
+          "crowding": 20,
+          "oldContextSize": 28,
+          "overlapFraction": 0.44367124939551167
+        },
+        {
+          "pair": [
+            1,
+            9
+          ],
+          "context": [
+            0,
+            2,
+            3,
+            4,
+            5,
+            8,
+            10,
+            20
+          ],
+          "maxDegree": 18,
+          "crowding": 19,
+          "oldContextSize": 27,
+          "overlapFraction": 0.4548748028170151
+        },
+        {
+          "pair": [
+            234,
+            329
+          ],
+          "context": [
+            27,
+            31,
+            34,
+            38,
+            39,
+            43,
+            44,
+            45
+          ],
+          "maxDegree": 15,
+          "crowding": 24,
+          "oldContextSize": 32,
+          "overlapFraction": 0.7872946464349521
+        },
+        {
+          "pair": [
+            45,
+            318
+          ],
+          "context": [
+            16,
+            34,
+            52,
+            62,
+            90,
+            104,
+            107,
+            163
+          ],
+          "maxDegree": 22,
+          "crowding": 9,
+          "oldContextSize": 17,
+          "overlapFraction": 0.2094428045636317
+        }
+      ],
+      "tracing": [
+        {
+          "vertex": 547,
+          "candidates": [
+            172,
+            69,
+            111,
+            158
+          ],
+          "context": [
+            37,
+            49,
+            50,
+            35
+          ],
+          "crowding": 2,
+          "span": 2
+        },
+        {
+          "vertex": 508,
+          "candidates": [
+            52,
+            271,
+            45,
+            39
+          ],
+          "context": [
+            44,
+            33,
+            163,
+            43
+          ],
+          "crowding": 5,
+          "span": 4
+        },
+        {
+          "vertex": 117,
+          "candidates": [
+            110,
+            5,
+            7,
+            26
+          ],
+          "context": [
+            178,
+            10,
+            4,
+            353
+          ],
+          "crowding": 11,
+          "span": 6
+        },
+        {
+          "vertex": 455,
+          "candidates": [
+            34,
+            39,
+            45,
+            167
+          ],
+          "context": [
+            52,
+            62,
+            70,
+            90
+          ],
+          "crowding": 33,
+          "span": 20
+        },
+        {
+          "vertex": 450,
+          "candidates": [
+            43,
+            39,
+            34,
+            52
+          ],
+          "context": [
+            45,
+            44,
+            163,
+            29
+          ],
+          "crowding": 4,
+          "span": 2
+        },
+        {
+          "vertex": 153,
+          "candidates": [
+            25,
+            12,
+            11,
+            17
+          ],
+          "context": [
+            75,
+            26,
+            103,
+            35
+          ],
+          "crowding": 8,
+          "span": 2
+        },
+        {
+          "vertex": 54,
+          "candidates": [
+            137,
+            1,
+            24,
+            26
+          ],
+          "context": [
+            75,
+            11,
+            12,
+            25
+          ],
+          "crowding": 14,
+          "span": 6
+        },
+        {
+          "vertex": 383,
+          "candidates": [
+            158,
+            75,
+            24,
+            26
+          ],
+          "context": [
+            48,
+            12,
+            25,
+            7
+          ],
+          "crowding": 22,
+          "span": 18
+        }
+      ],
+      "eligibleTracing": {
+        "2": 35,
+        "3": 70
+      }
+    }
+  }
+}

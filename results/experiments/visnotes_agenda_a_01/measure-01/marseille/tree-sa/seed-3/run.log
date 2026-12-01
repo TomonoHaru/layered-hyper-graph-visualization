@@ -1,0 +1,29 @@
+Reading hypergraph data from C:\Users\shink\.codex\worktrees\0746\layered-hyper-graph-visualization\results\experiments\visnotes_public_validation_01\inputs\marseille.json...
+Loaded 137 nodes and 126 hyperedges.
+Computing polygons from node order using Shapely...
+Computing overlap set C...
+Found 2243 overlapping pairs (C set).
+Computing weight matrix W...
+Applying regularization (reg = 1e-05) to ensure connectivity...
+Phase 1: Computing a virtual-root BFS tree on overlap graph C and repairing conflicts...
+Objective scale factor: 3.030188e-02
+Tree initialization and repair completed. Total layers used: 37
+Initial objective value (solve_layers.py): 3172.464697
+Phase 2: Optimizing tree layers using anneal...
+Improved objective value (solve_layers.py): 1297.480977; layers=38; height=37
+Improved objective value (solve_layers.py): 924.043178; layers=36; height=35
+Improved objective value (solve_layers.py): 699.799126; layers=36; height=35
+Improved objective value (solve_layers.py): 585.662679; layers=37; height=36
+Optimization finished after 12025 attempts (32.203 s). Stop reason: time_budget_exhausted
+Best objective value: 580.117665
+Objective value (solve_layers.py): 580.117665
+Unscaled squared objective value: 9572.304040
+All overlap constraints successfully satisfied (|x_i - x_j| >= 1).
+Coordinate x_0 (first hyperedge): 13.000000
+Anchor coordinate x_0 for solve_layers.py objective evaluation: 0.000000
+Coordinate range: min=0.0000, max=34.0000
+Preparing output JSON...
+Writing output to C:\Users\shink\evico\layered-hyper-graph-visualization\results\experiments\visnotes_agenda_a_01\measure-01\marseille\tree-sa\seed-3\layout.json...
+Initial -> best objective: 3172.464697 -> 580.117665 (81.71% improvement)
+Report: C:\Users\shink\evico\layered-hyper-graph-visualization\results\experiments\visnotes_agenda_a_01\measure-01\marseille\tree-sa\seed-3\report.json
+Layer assignment complete!
