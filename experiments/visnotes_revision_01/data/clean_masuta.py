@@ -88,6 +88,21 @@ EDGE_LABEL_REPAIRS = {
         "excel_date_repair",
         "Restore Excel auto-formatted date '4-Oct' back to transcription factor 'OCT-4'",
     ),
+    "ki67": (
+        "Ki67",
+        "variant_merge",
+        "Merge lowercase edge label variant 'ki67' (row 80) into 'Ki67' (row 27)",
+    ),
+    "Pancytokerain": (
+        "Pancytokeratin",
+        "variant_merge",
+        "Fix typo 'Pancytokerain' (row 29) and merge with 'Pancytokeratin' (row 348)",
+    ),
+    "Neuroendocline markers": (
+        "Neuroendocrine markers",
+        "typo_repair",
+        "Fix spelling error 'Neuroendocline markers' -> 'Neuroendocrine markers' (row 52)",
+    ),
 }
 
 NODE_LABEL_REPAIRS = {
@@ -354,13 +369,18 @@ def clean_masuta_records(rows: list[list[str]]) -> tuple[list[dict], list[dict],
                 "before_members_target": before_members,
                 "added_members_from_row": entry["members"],
                 "after_members": combined,
-                "reason": "Merge duplicate PAX5 rows (rows 214-215) preserving unique membership order",
+                "reason": f"Merge duplicate '{lbl}' rows ({target['source_rows'][0]}, {entry['source_rows'][0]}) preserving unique membership order",
             })
         else:
             seen_edge_pos[lbl] = len(merged_edges)
             merged_edges.append(entry)
 
-    # Exhaustive post-cleaning audit: ensure no residual mojibake or Excel date strings remain.
+    # Exhaustive post-cleaning audit: ensure no residual mojibake, case duplicates, or Excel dates remain.
+    if len({entry["label"].lower() for entry in merged_edges}) != len(merged_edges):
+        raise ValueError("Case-insensitive duplicate edge label remains after cleaning")
+    all_cleaned_nodes = {m for entry in merged_edges for m in entry["members"]}
+    if len({m.lower() for m in all_cleaned_nodes}) != len(all_cleaned_nodes):
+        raise ValueError("Case-insensitive duplicate vertex label remains after cleaning")
     for entry in merged_edges:
         for txt in [entry["label"], *entry["members"]]:
             if "?" in txt or DATE_PATTERN.search(txt):

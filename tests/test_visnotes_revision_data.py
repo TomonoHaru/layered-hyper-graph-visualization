@@ -119,6 +119,11 @@ class VisNotesRevisionDataTests(unittest.TestCase):
             node_labels = [n["label"] for n in nodes]
             self.assertEqual(len(node_ids), len(set(node_ids)), f"{name}: duplicate vertex IDs")
             self.assertEqual(len(node_labels), len(set(node_labels)), f"{name}: duplicate vertex labels")
+            self.assertEqual(
+                len(node_labels),
+                len({lbl.lower() for lbl in node_labels}),
+                f"{name}: case-insensitive duplicate vertex labels",
+            )
 
             xy_by_id = {}
             coords = []
@@ -141,9 +146,14 @@ class VisNotesRevisionDataTests(unittest.TestCase):
             edge_ids = [e["id"] for e in edges]
             self.assertEqual(len(edge_ids), len(set(edge_ids)), f"{name}: duplicate edge IDs")
             if name == "cleaned_masuta.json" or name.startswith("organ_"):
-                # Cleaned masuta markers and organ subgraphs must have unique labels (e.g. PAX5 merged).
+                # Cleaned masuta markers and organ subgraphs must have unique labels (case-insensitive).
                 edge_labels = [e["label"] for e in edges]
                 self.assertEqual(len(edge_labels), len(set(edge_labels)), f"{name}: duplicate edge labels")
+                self.assertEqual(
+                    len(edge_labels),
+                    len({lbl.lower() for lbl in edge_labels}),
+                    f"{name}: case-insensitive duplicate edge labels",
+                )
 
             for edge in edges:
                 self.assertNotIn("layer", edge, f"{name}: layer must not be present in input JSON")
@@ -166,10 +176,10 @@ class VisNotesRevisionDataTests(unittest.TestCase):
 
         stats = self.cleaning_log["summary_stats"]
         self.assertEqual(stats["vertex_count"], 454)
-        self.assertEqual(stats["hyperedge_count"], 377)
+        self.assertEqual(stats["hyperedge_count"], 375)
         self.assertEqual(stats["polygon_count"], 159)
         self.assertEqual(stats["binary_count"], 61)
-        self.assertEqual(stats["unary_count"], 157)
+        self.assertEqual(stats["unary_count"], 155)
         self.assertEqual(stats["max_polygon_hub"], {"label": "Clear cell carcinoma", "degree": 24})
 
         edge_by_label = {e["label"]: e for e in self.cleaned["hyperedges"]}
@@ -179,8 +189,21 @@ class VisNotesRevisionDataTests(unittest.TestCase):
         # Verify specific repairs and merges.
         self.assertIn("OCT-4", edge_by_label)
         self.assertNotIn("4-Oct", edge_by_label)
-        for expected_edge in ("Factor Ⅷ", "Collagen Ⅳ", "FUS/EWSR1::DDIT3", "FOS/FOSB fusion", "SS18::SSX1"):
+        for expected_edge in (
+            "Factor Ⅷ",
+            "Collagen Ⅳ",
+            "FUS/EWSR1::DDIT3",
+            "FOS/FOSB fusion",
+            "SS18::SSX1",
+            "Ki67",
+            "Pancytokeratin",
+            "Neuroendocrine markers",
+        ):
             self.assertIn(expected_edge, edge_by_label)
+        for old_edge in ("ki67", "Pancytokerain", "Neuroendocline markers"):
+            self.assertNotIn(old_edge, edge_by_label)
+        self.assertEqual(len(edge_by_label["Ki67"]["nodes"]), 33)
+        self.assertEqual(len(edge_by_label["Pancytokeratin"]["nodes"]), 7)
         pax5_members = {node_by_id[nid]["label"] for nid in edge_by_label["PAX5"]["nodes"]}
         self.assertEqual(pax5_members, {"Plasmacytoma", "Classical Hodgkin lymphoma"})
         self.assertIn("Clear cell carcinoma", node_by_label)

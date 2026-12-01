@@ -4,8 +4,8 @@
   "organs": {
     "Hematolymphoid": {
       "file": "organ_hematolymphoid.json",
-      "sha256": "1ee16af69259df36bfc0c305b06ad2fbcdd3634abc83f478f172471f2fb07f9d",
-      "problem_signature": "e51f453637ea388a3118d7a02d59735748076c3ec5b4e3fe292ec1d24c765865",
+      "sha256": "ae6c83c43b2f4dfd66658184e61f4e6641342ded9e5e3c7409a0295687378fb9",
+      "problem_signature": "ded2909c6ca39ca6e4c08ab306b804e467946032c94c5fa4ee671c641cf03056",
       "rule": {
         "description": "Lymphomas, leukemias, myeloid sarcoma, plasmacytoma, and benign lymphoid lesions.",
         "include": [
@@ -21,10 +21,10 @@
         ]
       },
       "matched_vertex_count": 22,
-      "all_nonempty_induced_edge_count": 59,
+      "all_nonempty_induced_edge_count": 58,
       "all_nonempty_induced_arity_counts": {
-        "1": 31,
-        "2": 4,
+        "1": 29,
+        "2": 5,
         "3": 8,
         "4": 8,
         "5": 1,
@@ -41,9 +41,9 @@
         "invalid_faces": 0,
         "degenerate_faces": 0,
         "concave_faces": 13,
-        "mean_regularity_ratio": 2.443225521647436,
+        "mean_regularity_ratio": 2.4432255182946836,
         "median_regularity_ratio": 2.1385369159383094,
-        "mean_hull_deficit": 0.09554422552857848,
+        "mean_hull_deficit": 0.09554422532477223,
         "minimum_node_distance": 0.03943032526107469
       },
       "face_area_min": 0.0027208134628396996,
@@ -187,6 +187,7 @@
         "Follicular lymphoma",
         "Extranodal NK/T-cell lymphoma, nasal-type",
         "Burkitt lymphoma",
+        "Extrandal marginal zone lymphoma of mucosa-associated lymphoid tissue (MALT lymphoma)",
         "Lymphomatoid grannulomatosis",
         "Plasmacytoma",
         "Classical Hodgkin lymphoma",
@@ -195,7 +196,6 @@
         "Myeloid sarcoma",
         "Acute myeloid leukaemia",
         "B lymphoblastic leukaemia/lymphoma",
-        "Extrandal marginal zone lymphoma of mucosa-associated lymphoid tissue (MALT lymphoma)",
         "Benign lymphoid polyp",
         "MALT lymphoma",
         "Mantle cell lymphoma",
@@ -210,8 +210,8 @@
     },
     "Urologic": {
       "file": "organ_urologic.json",
-      "sha256": "38b10ed1a7770426b4b9446a0b9061fe0ae6dbc183c14ba916d7981995d5ea20",
-      "problem_signature": "990dc5e61be2311266c0842d76a2aafa136389ba431e8c1018875267c435d78c",
+      "sha256": "3c9e11f20fe2e206fbebc65fda84927edbd88dda048df7b4d252e6f75ff36968",
+      "problem_signature": "83d7ef3401587d18ce2d8a7f8c63133afadcd33e2c627f71d40a2211f76a9677",
       "rule": {
         "description": "Renal, urothelial, bladder, prostatic, urachal, and pediatric kidney neoplasms.",
         "include": [
@@ -239,10 +239,10 @@
         "exclude": []
       },
       "matched_vertex_count": 64,
-      "all_nonempty_induced_edge_count": 108,
+      "all_nonempty_induced_edge_count": 107,
       "all_nonempty_induced_arity_counts": {
-        "1": 54,
-        "2": 23,
+        "1": 52,
+        "2": 24,
         "3": 10,
         "4": 6,
         "5": 3,
@@ -261,13 +261,13 @@
         "invalid_faces": 0,
         "degenerate_faces": 0,
         "concave_faces": 18,
-        "mean_regularity_ratio": 2.5606641980329576,
-        "median_regularity_ratio": 2.1225417024436015,
-        "mean_hull_deficit": 0.08778622624116475,
+        "mean_regularity_ratio": 2.56067066015384,
+        "median_regularity_ratio": 2.1225439538726185,
+        "mean_hull_deficit": 0.0877862232252659,
         "minimum_node_distance": 0.05576290075299428
       },
-      "face_area_min": 0.03678325687391548,
-      "face_area_max": 2.1030378481328236,
+      "face_area_min": 0.036784670554137644,
+      "face_area_max": 2.1030383601757583,
       "face_regularity_max": 5.365669824734829,
       "overlap_bounds": {
         "overlap_count": 165,
@@ -469,8 +469,8 @@
     },
     "Gynecologic": {
       "file": "organ_gynecologic.json",
-      "sha256": "8c972ae27a5b4dfdfa07847fbd7dea3371f6678b01475b07026e2b49d0d0bc19",
-      "problem_signature": "e702280dde077e285cdb203d276ad71c19c2ef20e80550d2b2a7ee26936378b1",
+      "sha256": "0d438ca1a45e28e05161ed4083c2b8a54dac383b937cd610f2a5698b5712a8a5",
+      "problem_signature": "87e5d1600c945ed18159b2ed01fd1e176775b7ceda26822686a6bc808bd0133e",
       "rule": {
         "description": "Endometrial, uterine, cervical/endocervical, ovarian, sex cord-stromal, and gynecologic germ cell tumors.",
         "include": [
@@ -532,13 +532,13 @@
         "invalid_faces": 0,
         "degenerate_faces": 0,
         "concave_faces": 24,
-        "mean_regularity_ratio": 3.0174270586329106,
+        "mean_regularity_ratio": 3.017407717386958,
         "median_regularity_ratio": 2.1689274981003117,
-        "mean_hull_deficit": 0.08777127904350136,
+        "mean_hull_deficit": 0.08777138465248904,
         "minimum_node_distance": 0.027881450376497252
       },
       "face_area_min": 0.004275564013033861,
-      "face_area_max": 2.0167834194561807,
+      "face_area_max": 2.01678303564268,
       "face_regularity_max": 13.58939040226221,
       "overlap_bounds": {
         "overlap_count": 272,
