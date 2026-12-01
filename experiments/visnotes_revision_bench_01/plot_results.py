@@ -45,10 +45,12 @@ from experiments.visnotes_revision_01.render.generate_fig1_teaser import (
     resolve_hub_id,
     select_1hop,
     total_pillar_length,
+    validate_layout_pair,
 )
 
 DEFAULT_SUMMARY = REPO_ROOT / "results/experiments/visnotes_revision_bench_01/summary.json"
 DEFAULT_OUT_DIR = REPO_ROOT / "results/experiments/visnotes_revision_bench_01/figures"
+DEFAULT_PUBLIC_SUMMARY = REPO_ROOT / "experiments/visnotes_revision_01/data/public_benchmarks_summary.json"
 DEFAULT_LEGACY_MARSEILLE = (
     REPO_ROOT / "results/experiments/visnotes_agenda_a_01/measure-01/marseille/full/seed-0/layout.json"
 )
@@ -254,30 +256,32 @@ def _pick(d: dict[str, Any], *keys: str, default: Any = None) -> Any:
     return default
 
 
-def _parse_projections(row: dict[str, Any]) -> dict[int, dict[str, float]]:
+def _parse_projections(row: dict[str, Any], metrics: dict[str, Any] | None = None) -> dict[int, dict[str, float]]:
     out: dict[int, dict[str, float]] = {}
-    raw = _pick(row, "projections", "projection")
-    if isinstance(raw, list):
-        for entry in raw:
-            if not isinstance(entry, dict):
-                continue
-            deg = _pick(entry, "elevation_degrees", "elevation", "angle")
-            if deg is not None:
-                out[int(round(float(deg)))] = _extract_proj_fields(entry)
-    elif isinstance(raw, dict):
-        if "elevation_degrees" in raw:
-            deg = int(round(float(raw["elevation_degrees"])))
-            out[deg] = _extract_proj_fields(raw)
-        else:
-            for k, v in raw.items():
-                if isinstance(v, dict):
-                    digits = "".join(ch for ch in str(k) if ch.isdigit())
-                    if digits:
-                        out[int(digits)] = _extract_proj_fields(v)
-    for deg in (35, 75, 90):
-        for flat_key in (f"projection_{deg}deg", f"projection_{deg}", f"proj_{deg}"):
-            if isinstance(row.get(flat_key), dict):
-                out[deg] = _extract_proj_fields(row[flat_key])
+    sources = [row] + ([metrics] if isinstance(metrics, dict) else [])
+    for src in sources:
+        raw = _pick(src, "projections", "projection")
+        if isinstance(raw, list):
+            for entry in raw:
+                if not isinstance(entry, dict):
+                    continue
+                deg = _pick(entry, "elevation_degrees", "elevation", "angle")
+                if deg is not None:
+                    out[int(round(float(deg)))] = _extract_proj_fields(entry)
+        elif isinstance(raw, dict):
+            if "elevation_degrees" in raw:
+                deg = int(round(float(raw["elevation_degrees"])))
+                out[deg] = _extract_proj_fields(raw)
+            else:
+                for k, v in raw.items():
+                    if isinstance(v, dict):
+                        digits = "".join(ch for ch in str(k) if ch.isdigit())
+                        if digits:
+                            out[int(digits)] = _extract_proj_fields(v)
+        for deg in (35, 75, 90):
+            for flat_key in (f"projection_{deg}deg", f"projection_{deg}", f"proj_{deg}"):
+                if isinstance(src.get(flat_key), dict):
+                    out[deg] = _extract_proj_fields(src[flat_key])
     return out
 
 
@@ -399,7 +403,7 @@ def load_summary(summary_path: Path) -> dict[str, Any]:
             "worst_span": _pick(metrics, "worst_vertex_span", default=row.get("worst_vertex_span")),
             "wall_seconds": max(float(wall), 1e-4) if wall is not None else None,
             "overlap_violations": int(_pick(metrics, "overlap_violation_count", default=row.get("overlap_violation_count", 0))),
-            "projections": _parse_projections(row),
+            "projections": _parse_projections(row, metrics),
             "layout_path": _resolve_layout_path(summary_dir, row, str(raw_input), str(raw_cond), seed),
         })
 
@@ -446,6 +450,35 @@ def best_first_fit_record(grouped: dict[tuple[str, str], list[dict[str, Any]]], 
     return min(cands, key=lambda r: (r["K"], r["B"]))
 
 
+def best_first_fit_with_projection(
+    grouped: dict[tuple[str, str], list[dict[str, Any]]],
+    dataset: str,
+    elevation: int,
+    metric_key: str,
+) -> dict[str, Any] | None:
+    """Select best first-fit record that actually carries the requested elevation metric."""
+    cands = []
+    for cond in ("greedy-input", "greedy-size", "greedy-degree"):
+        for r in grouped.get((dataset, cond), ()):
+            if metric_key in r["projections"].get(elevation, {}):
+                cands.append(r)
+    if not cands:
+        return None
+    return min(cands, key=lambda r: (r["K"], r["B"]))
+
+
+def _safe_count(prof: dict[str, Any], *keys: str) -> int | None:
+    for k in keys:
+        val = prof.get(k)
+        if isinstance(val, bool):
+            continue
+        if isinstance(val, int):
+            return val
+        if isinstance(val, list):
+            return len(val)
+    return None
+
+
 def _stat_summary(rows: list[dict[str, Any]], key: str) -> tuple[float, float, float] | None:
     vals = [float(r[key]) for r in rows if r.get(key) is not None]
     if not vals:
@@ -486,12 +519,12 @@ def render_fig2_benchmark(data: dict[str, Any], out_dir: Path) -> dict[str, Any]
     n_ds = len(datasets)
 
     plt.rcParams.update({"font.family": "DejaVu Sans", "axes.titleweight": "bold"})
-    fig_h = max(7.2, 2.3 + 0.92 * n_ds)
+    fig_h = max(7.4, 2.5 + 0.92 * n_ds)
     fig = plt.figure(figsize=(15.4, fig_h), dpi=300, facecolor=BG_COLOR)
     gs = GridSpec(
         2, 2, figure=fig,
         hspace=0.30, wspace=0.14,
-        left=0.165, right=0.975, top=0.825, bottom=0.075,
+        left=0.165, right=0.975, top=0.805, bottom=0.075,
     )
     ax_k = fig.add_subplot(gs[0, 0])
     ax_b = fig.add_subplot(gs[0, 1])
@@ -508,8 +541,8 @@ def render_fig2_benchmark(data: dict[str, Any], out_dir: Path) -> dict[str, Any]
         ds_row = grouped.get((ds, "dsatur"), [None])[0]
         k_ds_str = f"K_DS={ds_row['K']}" if ds_row else ""
         prof = data["dataset_profiles"].get(ds, {})
-        v_cnt = prof.get("vertex_count") or prof.get("nodes")
-        e_cnt = prof.get("hyperedge_count") or prof.get("hyperedges")
+        v_cnt = _safe_count(prof, "vertex_count", "nodes")
+        e_cnt = _safe_count(prof, "hyperedge_count", "hyperedges")
         sub = f"{v_cnt}V/{e_cnt}E, {k_ds_str}" if (v_cnt and e_cnt and k_ds_str) else k_ds_str
         y_labels.append(f"[{meta['group']}]\n{meta['label']}" + (f"\n({sub})" if sub else ""))
 
@@ -616,22 +649,22 @@ def render_fig2_benchmark(data: dict[str, Any], out_dir: Path) -> dict[str, Any]
     fig.legend(
         handles=handles,
         loc="upper center",
-        bbox_to_anchor=(0.56, 0.905),
-        ncol=7,
+        bbox_to_anchor=(0.55, 0.916),
+        ncol=4,
         frameon=True,
         facecolor="#f8fafc",
         edgecolor="#cbd5e1",
-        fontsize=8.2,
-        columnspacing=1.0,
+        fontsize=8.1,
+        columnspacing=1.2,
         handlelength=1.6,
     )
 
     fig.suptitle(
         "Comprehensive Layer-Assignment Benchmark Across Public, Cleaned Pathology, and Organ Subgraphs",
-        x=0.5, y=0.972, fontsize=12.4, fontweight="bold", color="#0f172a",
+        x=0.5, y=0.976, fontsize=12.4, fontweight="bold", color="#0f172a",
     )
     fig.text(
-        0.5, 0.935,
+        0.5, 0.944,
         "Comparison of First-fit (3 deterministic orders), DSatur, and Proposed SA (γ ∈ {0, 0.25, 1.0}; median and min–max whiskers across seeds).",
         ha="center", va="top", fontsize=9.1, color="#475569",
     )
@@ -668,9 +701,6 @@ def _plot_elevation_panel(
     ax.axhline(0.0, color="#64748b", ls="--", lw=1.0, zorder=1)
     has_data = False
     for ds in proj_datasets:
-        ff_best = best_first_fit_record(grouped, ds)
-        if not ff_best or not ff_best["projections"]:
-            continue
         col, mk, _ = DATASET_PALETTE.get(ds, ("#0072B2", "o", "-"))
         for cond, cond_ls, _ in cond_styles:
             rows = [r for r in grouped.get((ds, cond), []) if r["projections"]]
@@ -678,7 +708,10 @@ def _plot_elevation_panel(
                 continue
             xs, ys = [], []
             for el in elevations:
-                ff_val = ff_best["projections"].get(el, {}).get(metric_key)
+                ff_ref = best_first_fit_with_projection(grouped, ds, el, metric_key)
+                if not ff_ref:
+                    continue
+                ff_val = ff_ref["projections"][el][metric_key]
                 vals = [r["projections"][el][metric_key] for r in rows if el in r["projections"] and metric_key in r["projections"][el]]
                 if vals and ff_val is not None:
                     if relative_pct:
@@ -711,8 +744,8 @@ def render_fig3_pareto_and_projections(data: dict[str, Any], out_dir: Path) -> d
     gamma_markers = {"proposed_gamma0": ("o", "γ = 0"), "proposed_gamma025": ("P", "γ = 0.25"), "proposed_gamma10": ("X", "γ = 1.0")}
 
     plt.rcParams.update({"font.family": "DejaVu Sans", "axes.titleweight": "bold"})
-    fig = plt.figure(figsize=(14.8, 9.8), dpi=300, facecolor=BG_COLOR)
-    gs = GridSpec(2, 2, figure=fig, hspace=0.33, wspace=0.25, left=0.075, right=0.975, top=0.815, bottom=0.08)
+    fig = plt.figure(figsize=(14.8, 10.0), dpi=300, facecolor=BG_COLOR)
+    gs = GridSpec(2, 2, figure=fig, hspace=0.33, wspace=0.25, left=0.075, right=0.975, top=0.790, bottom=0.075)
     ax_traj = fig.add_subplot(gs[0, 0])
     ax_norm = fig.add_subplot(gs[0, 1])
     ax_ov = fig.add_subplot(gs[1, 0])
@@ -768,6 +801,7 @@ def render_fig3_pareto_and_projections(data: dict[str, Any], out_dir: Path) -> d
     ax_norm.axvline(100.0, color="#94a3b8", ls="--", lw=0.95, zorder=1)
     ax_norm.add_patch(Rectangle((0.0, 0.0), 100.0, 100.0, facecolor="#ecfdf5", edgecolor="none", alpha=0.50, zorder=0))
     ax_norm.scatter([100.0], [100.0], marker="*", s=130, color="#475569", edgecolor="#ffffff", zorder=5)
+    norm_xs, norm_ys = [100.0], [100.0]
     for ds in datasets:
         ff_best = best_first_fit_record(grouped, ds)
         if not ff_best or ff_best["B"] <= 0 or ff_best["P_z"] <= 0:
@@ -775,29 +809,27 @@ def render_fig3_pareto_and_projections(data: dict[str, Any], out_dir: Path) -> d
         col, _, _ = DATASET_PALETTE.get(ds, ("#0072B2", "o", "-"))
         ds_row = grouped.get((ds, "dsatur"), [None])[0]
         if ds_row:
-            ax_norm.scatter(
-                [100.0 * ds_row["B"] / ff_best["B"]],
-                [100.0 * ds_row["P_z"] / ff_best["P_z"]],
-                marker="D", s=34, color="#E69F00", edgecolor="#7c2d12", linewidths=0.7, zorder=3,
-            )
+            dx = 100.0 * ds_row["B"] / ff_best["B"]
+            dy = 100.0 * ds_row["P_z"] / ff_best["P_z"]
+            norm_xs.append(dx)
+            norm_ys.append(dy)
+            ax_norm.scatter([dx], [dy], marker="D", s=34, color="#E69F00", edgecolor="#7c2d12", linewidths=0.7, zorder=3)
         for cond in gammas:
             rows = grouped.get((ds, cond), [])
             if not rows:
                 continue
             mk, _ = gamma_markers[cond]
             for r in rows:
-                ax_norm.scatter(
-                    [100.0 * r["B"] / ff_best["B"]],
-                    [100.0 * r["P_z"] / ff_best["P_z"]],
-                    marker=mk, s=18, color=col, alpha=0.28, linewidths=0, zorder=2,
-                )
+                sx = 100.0 * r["B"] / ff_best["B"]
+                sy = 100.0 * r["P_z"] / ff_best["P_z"]
+                norm_xs.append(sx)
+                norm_ys.append(sy)
+                ax_norm.scatter([sx], [sy], marker=mk, s=18, color=col, alpha=0.28, linewidths=0, zorder=2)
             bx = 100.0 * median([r["B"] for r in rows]) / ff_best["B"]
             py = 100.0 * median([r["P_z"] for r in rows]) / ff_best["P_z"]
             ax_norm.scatter([bx], [py], marker=mk, s=56, color=col, edgecolor="#ffffff", linewidths=0.8, zorder=4)
-    norm_xlim = ax_norm.get_xlim()
-    norm_ylim = ax_norm.get_ylim()
-    ax_norm.set_xlim(max(0.0, min(norm_xlim[0], 20.0)), max(108.0, min(norm_xlim[1] * 1.05, 165.0)))
-    ax_norm.set_ylim(max(0.0, min(norm_ylim[0], 20.0)), max(110.0, min(norm_ylim[1] * 1.05, 175.0)))
+    ax_norm.set_xlim(0.0, max(108.0, max(norm_xs) * 1.08))
+    ax_norm.set_ylim(0.0, max(110.0, max(norm_ys) * 1.08))
     b_leg = [
         Line2D([0], [0], marker="*", color="#475569", markersize=8.5, lw=0, label="Best First-fit (100%, 100%)"),
         Line2D([0], [0], marker="D", color="#E69F00", markeredgecolor="#7c2d12", markersize=5.8, lw=0, label="DSatur"),
@@ -852,17 +884,17 @@ def render_fig3_pareto_and_projections(data: dict[str, Any], out_dir: Path) -> d
 
     if ds_handles:
         fig.legend(
-            handles=ds_handles, loc="upper center", bbox_to_anchor=(0.52, 0.895),
-            ncol=len(ds_handles), frameon=True, facecolor="#f8fafc", edgecolor="#cbd5e1",
-            fontsize=8.0, columnspacing=1.1, handlelength=1.6,
+            handles=ds_handles, loc="upper center", bbox_to_anchor=(0.52, 0.912),
+            ncol=min(4, len(ds_handles)), frameon=True, facecolor="#f8fafc", edgecolor="#cbd5e1",
+            fontsize=8.0, columnspacing=1.2, handlelength=1.6,
         )
 
     fig.suptitle(
         "Pillar-Penetration Trade-off (γ Sensitivity) and Orthographic View-Angle Analysis",
-        x=0.5, y=0.968, fontsize=12.4, fontweight="bold", color="#0f172a",
+        x=0.5, y=0.974, fontsize=12.4, fontweight="bold", color="#0f172a",
     )
     fig.text(
-        0.5, 0.930,
+        0.5, 0.942,
         "Top: γ = 0 → 0.25 → 1.0 Pareto curves showing penetration reduction vs pillar length B. Bottom: 35° / 75° / 90° camera projections (90° is Z-invariant).",
         ha="center", va="top", fontsize=9.1, color="#475569",
     )
@@ -960,6 +992,29 @@ def _pick_representative_record(
     return None
 
 
+def _pick_best_first_fit_with_layout(
+    grouped: dict[tuple[str, str], list[dict[str, Any]]],
+    dataset: str,
+) -> dict[str, Any] | None:
+    """Pick best first-fit record (min K, then min B) that actually has an existing layout.json."""
+    cands = []
+    for cond in ("greedy-input", "greedy-size", "greedy-degree"):
+        for r in grouped.get((dataset, cond), ()):
+            lp = r.get("layout_path")
+            if lp is not None and Path(lp).is_file():
+                cands.append(r)
+    if not cands:
+        return None
+    return min(cands, key=lambda r: (r["K"], r["B"]))
+
+
+def _load_marseille_public_meta(public_summary_path: Path) -> dict[str, Any]:
+    if not public_summary_path.is_file():
+        return {}
+    raw = json.loads(public_summary_path.read_text(encoding="utf-8-sig"))
+    return raw.get("datasets", {}).get("marseille_fixed.json", {})
+
+
 def _full_graph_box(nodes_by_id: dict[int, dict]) -> tuple[float, float, float, float]:
     xs = [float(n["x"]) for n in nodes_by_id.values()]
     ys = [float(n["y"]) for n in nodes_by_id.values()]
@@ -977,9 +1032,11 @@ def render_fig4_gallery(
     data: dict[str, Any],
     out_dir: Path,
     legacy_marseille_path: Path = DEFAULT_LEGACY_MARSEILLE,
+    public_summary_path: Path = DEFAULT_PUBLIC_SUMMARY,
 ) -> dict[str, Any]:
     """Fig. 4: Marseille repair (200:1 -> 1.37:1) + Organ subgraphs full & 1-hop 2.5D gallery."""
     grouped = group_by_ds_cond(data["records"])
+    marseille_meta = _load_marseille_public_meta(public_summary_path)
 
     plt.rcParams.update({"font.family": "DejaVu Sans", "axes.titleweight": "bold"})
     fig = plt.figure(figsize=(15.4, 13.6), dpi=300, facecolor=BG_COLOR)
@@ -1003,11 +1060,13 @@ def render_fig4_gallery(
         ys = [float(n["y"]) for n in old_m["nodes"]]
         old_ar = (max(xs) - min(xs)) / max(max(ys) - min(ys), 1e-9)
         _draw_planar_components(ax_m_old, old_m, aspect_mode="auto", show_inset=True)
+        before_ov = marseille_meta.get("projection_35deg_seed0_before_fix", {}).get("overdraw_pixel_count")
+        ov_note = f" · 35° overdraw = {before_ov} px" if before_ov is not None else ""
         ax_m_old.set_title(
-            f"(a) Legacy Marseille (Before Repair)\nAspect = {old_ar:.1f}:1 · 35° overdraw = 0 px (collapsed)",
+            f"(a) Legacy Marseille (Before Repair)\nAspect = {old_ar:.1f}:1{ov_note}",
             fontsize=9.0, color="#991b1b", pad=5,
         )
-        ax_m_old.set_xlabel("12 components stretched along X ∈ [−1, 401]", fontsize=7.8, color="#475569", labelpad=3)
+        ax_m_old.set_xlabel(f"12 components along X ∈ [{min(xs):.0f}, {max(xs):.0f}]", fontsize=7.8, color="#475569", labelpad=3)
     else:
         ax_m_old.text(0.5, 0.5, "Legacy Marseille JSON unavailable", ha="center", va="center", color="#64748b")
         ax_m_old.set_title("(a) Legacy Marseille (Before Repair)", fontsize=9.0)
@@ -1023,8 +1082,10 @@ def render_fig4_gallery(
         ys = [float(n["y"]) for n in m_nodes.values()]
         new_ar = (max(xs) - min(xs)) / max(max(ys) - min(ys), 1e-9)
         _draw_planar_components(ax_m_fix, m_payload, aspect_mode="equal", show_inset=False)
+        drift_val = marseille_meta.get("packing", {}).get("max_intracomponent_pairwise_distance_drift")
+        drift_note = f", drift={drift_val:.1e}" if isinstance(drift_val, (int, float)) else ""
         ax_m_fix.set_title(
-            f"(b) Repaired Marseille 2D Grid Packing\nAspect = {new_ar:.2f}:1 · {len(m_nodes)} V, {len(m_edges)} E, drift < 4.1e-14",
+            f"(b) Repaired Marseille 2D Grid Packing\nAspect = {new_ar:.2f}:1 · {len(m_nodes)} V, {len(m_edges)} E{drift_note}",
             fontsize=9.0, color="#0f172a", pad=5,
         )
         ax_m_fix.set_xlabel("4×3 packed grid preserving exact component shapes", fontsize=7.8, color="#475569", labelpad=3)
@@ -1065,7 +1126,7 @@ def render_fig4_gallery(
         ax_pr1 = fig.add_subplot(sub_gs[0, 1])
 
         prop_rec = _pick_representative_record(grouped, ds_key)
-        ff_rec = best_first_fit_record(grouped, ds_key)
+        ff_rec = _pick_best_first_fit_with_layout(grouped, ds_key) or best_first_fit_record(grouped, ds_key)
         if not prop_rec or not prop_rec["layout_path"]:
             ax_full.text(0.5, 0.5, f"{ds_title} layout unavailable", ha="center", va="center", color="#64748b")
             ax_full.set_title(f"({lbl_full}) {ds_title} — Full 2.5D", fontsize=9.2)
@@ -1078,14 +1139,14 @@ def render_fig4_gallery(
         edges = pr_payload["hyperedges"]
         pr_map = {e["id"]: int(e["layer"]) for e in edges}
 
-        if ff_rec and ff_rec.get("layout_path") and ff_rec["layout_path"].is_file():
-            ff_payload = json.loads(ff_rec["layout_path"].read_text(encoding="utf-8-sig"))
+        ff_map: dict[int, int] | None = None
+        if ff_rec and ff_rec.get("layout_path") and Path(ff_rec["layout_path"]).is_file():
+            ff_payload = json.loads(Path(ff_rec["layout_path"]).read_text(encoding="utf-8-sig"))
+            validate_layout_pair(pr_payload, ff_payload)
             ff_map = {e["id"]: int(e["layer"]) for e in ff_payload["hyperedges"]}
-        else:
-            ff_map = pr_map
 
         hub_id = resolve_hub_id(nodes_by_id, edges, None)
-        hub_label = _truncate_label(str(nodes_by_id[hub_id].get("label", f"V{hub_id}")), 28)
+        hub_label_raw = str(nodes_by_id[hub_id].get("label", f"V{hub_id}"))
         focus_edges, ctx_edges, nbr_verts, focus_colors = select_1hop(nodes_by_id, edges, hub_id)
 
         # Row 2: Full subgraph 2.5D
@@ -1097,13 +1158,23 @@ def render_fig4_gallery(
             ax_full, nodes_by_id, focus_edges, ctx_edges, focus_colors, pr_map, hub_id,
             full_box, pr_max_l, full_zstep, show_span_bracket=False,
         )
-        b_ff = total_pillar_length(edges, ff_map)
         b_pr = total_pillar_length(edges, pr_map)
-        p_ff, _, hub_p_ff = compute_pillar_penetration(nodes_by_id, edges, ff_map, hub_id=hub_id)
         p_pr, _, hub_p_pr = compute_pillar_penetration(nodes_by_id, edges, pr_map, hub_id=hub_id)
+        if ff_map is not None:
+            b_ff = total_pillar_length(edges, ff_map)
+            p_ff, _, hub_p_ff = compute_pillar_penetration(nodes_by_id, edges, ff_map, hub_id=hub_id)
+            b_cmp = f"B: {b_ff} → {b_pr}"
+            p_cmp = f"P(z): {p_ff} → {p_pr}"
+        else:
+            b_ff = int(round(ff_rec["B"])) if ff_rec else None
+            p_ff = int(round(ff_rec["P_z"])) if ff_rec else None
+            hub_p_ff = None
+            b_cmp = f"B: {b_ff} → {b_pr}" if b_ff is not None else f"B: {b_pr}"
+            p_cmp = f"P(z): {p_ff} → {p_pr}" if p_ff is not None else f"P(z): {p_pr}"
+
         ax_full.set_title(
             f"({lbl_full}) {ds_title} Full 2.5D ({len(nodes_by_id)} V, {len(edges)} E, K={len(set(pr_map.values()))})\n"
-            f"B: {b_ff} → {b_pr} · P(z): {p_ff} → {p_pr}",
+            f"{b_cmp} · {p_cmp}",
             fontsize=8.9, color="#0f172a", pad=5,
         )
 
@@ -1113,39 +1184,52 @@ def render_fig4_gallery(
         hop_span = max(max(fxs) - min(fxs), max(fys) - min(fys), 1e-3)
         pad_xy = hop_span * 0.09
         hop_box = (min(fxs) - pad_xy, max(fxs) + pad_xy, min(fys) - pad_xy, max(fys) + pad_xy)
-        both_max_l = max(max(ff_map.values()), max(pr_map.values()))
+        both_max_l = max(max(ff_map.values()), max(pr_map.values())) if ff_map is not None else max(pr_map.values())
         hop_zstep = (hop_span + 2 * pad_xy) * 0.075 * (1.0 if both_max_l <= 12 else 10.0 / both_max_l)
 
-        ff_layers = sorted({ff_map[e["id"]] for e in focus_edges})
         pr_layers = sorted({pr_map[e["id"]] for e in focus_edges})
-        draw_25d_panel(
-            ax_ff1, nodes_by_id, focus_edges, ctx_edges, focus_colors, ff_map, hub_id,
-            hop_box, both_max_l, hop_zstep, show_layer_axis=True, show_span_bracket=True, compact_ticks=True,
-        )
+        if ff_map is not None:
+            ff_layers = sorted({ff_map[e["id"]] for e in focus_edges})
+            ff_span_val = max(ff_layers) - min(ff_layers)
+            draw_25d_panel(
+                ax_ff1, nodes_by_id, focus_edges, ctx_edges, focus_colors, ff_map, hub_id,
+                hop_box, both_max_l, hop_zstep, show_layer_axis=True, show_span_bracket=True, compact_ticks=True,
+            )
+            ax_ff1.set_title(
+                f"({lbl_1hop}1) First-fit 1-hop\nSpan={ff_span_val}, Hub P(z)={hub_p_ff}",
+                fontsize=8.0, color="#334155", pad=4,
+            )
+        else:
+            ff_span_val = None
+            ax_ff1.set_facecolor(STAGE_BG)
+            ax_ff1.text(0.5, 0.5, "First-fit layout\nunavailable", ha="center", va="center", color="#64748b", fontsize=8.0)
+            ax_ff1.set_xticks([])
+            ax_ff1.set_yticks([])
+            for sp in ax_ff1.spines.values():
+                sp.set_edgecolor("#cbd5e1")
+                sp.set_linewidth(0.9)
+            ax_ff1.set_title(f"({lbl_1hop}1) First-fit 1-hop\n(layout missing)", fontsize=8.0, color="#64748b", pad=4)
+
         draw_25d_panel(
             ax_pr1, nodes_by_id, focus_edges, ctx_edges, focus_colors, pr_map, hub_id,
             hop_box, both_max_l, hop_zstep, highlight_band=(min(pr_layers), max(pr_layers)),
             show_layer_axis=True, show_span_bracket=True, compact_ticks=True,
         )
-        ax_ff1.set_title(
-            f"({lbl_1hop}1) First-fit 1-hop\nSpan={max(ff_layers) - min(ff_layers)}, Hub P(z)={hub_p_ff}",
-            fontsize=8.0, color="#334155", pad=4,
-        )
         ax_pr1.set_title(
             f"({lbl_1hop}2) Proposed 1-hop\nSpan={max(pr_layers) - min(pr_layers)}, Hub P(z)={hub_p_pr}",
             fontsize=8.0, color="#0369a1", pad=4,
         )
-        ax_ff1.set_xlabel(f"Hub V{hub_id}: {hub_label}", fontsize=7.5, color="#475569", labelpad=3)
-        ax_pr1.set_xlabel(f"{len(focus_edges)} incident faces", fontsize=7.5, color="#475569", labelpad=3)
+        ax_ff1.set_xlabel(f"Hub V{hub_id}:\n{_truncate_label(hub_label_raw, 18)}", fontsize=7.2, color="#475569", labelpad=3)
+        ax_pr1.set_xlabel(f"{len(focus_edges)} incident\nfaces", fontsize=7.2, color="#475569", labelpad=3)
 
         gallery_stats[ds_key] = {
             "hub_id": hub_id,
-            "hub_label": hub_label,
+            "hub_label": _truncate_label(hub_label_raw, 40),
             "b_ff": b_ff,
             "b_pr": b_pr,
             "p_ff": p_ff,
             "p_pr": p_pr,
-            "hub_span_ff": max(ff_layers) - min(ff_layers),
+            "hub_span_ff": ff_span_val,
             "hub_span_pr": max(pr_layers) - min(pr_layers),
         }
 
@@ -1190,6 +1274,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--summary", type=Path, default=DEFAULT_SUMMARY, help="Path to benchmark summary.json")
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUT_DIR, help="Output directory for figures")
     parser.add_argument("--legacy-marseille", type=Path, default=DEFAULT_LEGACY_MARSEILLE, help="Legacy Marseille layout.json before packing")
+    parser.add_argument("--public-summary", type=Path, default=DEFAULT_PUBLIC_SUMMARY, help="Public benchmarks summary JSON for Marseille drift/overdraw metadata")
     parser.add_argument(
         "--only",
         nargs="+",
@@ -1216,7 +1301,11 @@ def main(argv: list[str] | None = None) -> int:
     if "fig3" in args.only:
         results["figures"]["fig3"] = render_fig3_pareto_and_projections(data, args.output_dir)
     if "fig4" in args.only:
-        results["figures"]["fig4"] = render_fig4_gallery(data, args.output_dir, legacy_marseille_path=args.legacy_marseille)
+        results["figures"]["fig4"] = render_fig4_gallery(
+            data, args.output_dir,
+            legacy_marseille_path=args.legacy_marseille,
+            public_summary_path=args.public_summary,
+        )
 
     manifest_path = args.output_dir / "figures_manifest.json"
     manifest_path.write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

@@ -409,22 +409,27 @@ def draw_planar_2d(
 
 
 def _select_visible_ticks(max_layer: int, occ_set: set[int], compact: bool = False) -> set[int]:
-    if compact:
-        if occ_set:
-            visible = {0, max_layer, min(occ_set), max(occ_set)}
-        else:
-            visible = {0, max_layer}
-        if max_layer >= 6 and all(abs(max_layer // 2 - v) > 1 for v in visible):
-            visible.add(max_layer // 2)
-        return visible
-    if max_layer <= 13:
-        return set(range(max_layer + 1))
-    step = max(2, math.ceil(max_layer / 7))
-    visible = set(occ_set) | {0, max_layer}
+    """Select layer tick indices with guaranteed vertical separation."""
+    if max_layer <= 0:
+        return {0}
+    min_gap = max(2, math.ceil(max_layer / 5.5)) if compact else (1 if max_layer <= 11 else max(2, math.ceil(max_layer / 9.0)))
+    selected: list[int] = []
+
+    def try_add(k: int) -> None:
+        if 0 <= k <= max_layer and all(abs(k - s) >= min_gap for s in selected):
+            selected.append(k)
+
+    if occ_set:
+        try_add(min(occ_set))
+        try_add(max(occ_set))
+    try_add(0)
+    try_add(max_layer)
+    for k in sorted(occ_set):
+        try_add(k)
+    step = max(1, min_gap)
     for k in range(0, max_layer + 1, step):
-        if all(abs(k - occ) > 1 for occ in occ_set):
-            visible.add(k)
-    return visible
+        try_add(k)
+    return set(selected)
 
 
 def draw_25d_panel(
