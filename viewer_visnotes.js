@@ -797,6 +797,19 @@ class View {
         return topToBottom ? clamped : (count - 1) - clamped;
     }
 
+    segmentBackSlot(lowerHeight, upperHeight, topToBottom) {
+        const count = this.sortedHeights.length;
+        if (!count) return 0;
+        const mid = (lowerHeight + upperHeight) / 2;
+        let belowRank = -1;
+        for (let i = 0; i < count; i++) {
+            if (this.sortedHeights[i] < mid) belowRank = i;
+            else break;
+        }
+        const aboveRank = belowRank + 1;
+        return topToBottom ? belowRank : (count - 1) - aboveRank;
+    }
+
     render() {
         if (!this.data || !this.state || !this.stage.clientWidth) return;
         const direction = this.camera.getWorldDirection(new this.THREE.Vector3());
@@ -828,9 +841,7 @@ class View {
             for (const sock of this.socketMeshes) sock.renderOrder = 1e6 + 1;
         } else {
             for (const seg of this.pillarSegments) {
-                const sLow = this.slotForHeight(seg.userData.lowerHeight, topToBottom);
-                const sHigh = this.slotForHeight(seg.userData.upperHeight, topToBottom);
-                const backSlot = Math.min(sLow, sHigh);
+                const backSlot = this.segmentBackSlot(seg.userData.lowerHeight, seg.userData.upperHeight, topToBottom);
                 // Place each segment strictly after the back layer and before the front blocking layer.
                 seg.renderOrder = backSlot * 10 + 6;
             }
@@ -973,8 +984,7 @@ async function launch() {
         for (const view of views) view.rebuild(bounds, themeKey);
         refresh();
     }
-    function projectedSpan(hx, hy, totalZ) {
-        const pad = 0.07;
+    function projectedSpan(hx, hy, totalZ, pad = 0.07) {
         const ax = hx + pad;
         const ay = hy + pad;
         const sinAz = Math.abs(Math.sin(ANGLES.azimuth));
@@ -1045,8 +1055,8 @@ async function launch() {
         for (const view of active) {
             const node = view.data.selectable.get(selectedKey);
             if (!node) continue;
-            const { direct, context } = computeOneHopEdges(node, view.data.edges, view.xy);
-            for (const edge of [...direct, ...context]) {
+            const { direct } = computeOneHopEdges(node, view.data.edges, view.xy);
+            for (const edge of direct) {
                 if (!view.visible(edge.height)) continue;
                 const z = edge.height * step;
                 minZ = Math.min(minZ, z);
@@ -1064,7 +1074,7 @@ async function launch() {
         const cx = (minX + maxX) / 2;
         const cy = (minY + maxY) / 2;
         const cz = (minZ + maxZ) / 2;
-        const { projW, projH } = projectedSpan((maxX - minX) / 2, (maxY - minY) / 2, Math.max(0.02, maxZ - minZ));
+        const { projW, projH } = projectedSpan((maxX - minX) / 2, (maxY - minY) / 2, Math.max(0.02, maxZ - minZ), 0.02);
         const camW = active[0].camera.right - active[0].camera.left;
         const camH = active[0].camera.top - active[0].camera.bottom;
         const zoom = Math.min(18, Math.max(1, Math.min(camW / projW, camH / projH) * 0.92));

@@ -474,6 +474,22 @@ elements.get("cues-toggle").dispatchEvent(new Event("change"));
 assert.equal(view.cues.visible, true, "Cues toggle shows layer cues");
 
 selectVertex(1);
+// Regression test: fractional layer-low=0.5 / layer-high=1.5 preserves layer-1 occlusion ordering
+elements.get("layer-low").value = "0.5";
+elements.get("layer-low").dispatchEvent(new Event("change"));
+elements.get("layer-high").value = "1.5";
+elements.get("layer-high").dispatchEvent(new Event("change"));
+view.render();
+assert.equal(view.pillarSegments.length, 2, "Fractional slice [0.5, 1.5] splits across layer 1");
+assert.ok(view.pillarSegments[0].renderOrder < blocker.objects[0].renderOrder, "Fractional lower segment [0.5, 1] must be behind blocker");
+assert.ok(view.pillarSegments[1].renderOrder > blocker.objects[0].renderOrder, "Fractional upper segment [1, 1.5] must be in front of blocker");
+view.camera.position.set(1, 1, -1);
+view.render();
+assert.ok(view.pillarSegments[1].renderOrder < blocker.objects[0].renderOrder, "Reversed view puts [1, 1.5] behind blocker");
+assert.ok(view.pillarSegments[0].renderOrder > blocker.objects[0].renderOrder, "Reversed view puts [0.5, 1] in front of blocker");
+elements.get("all-layers").dispatchEvent(new Event("click"));
+resetView();
+
 elements.get("focus-zoom").dispatchEvent(new Event("click"));
 assert.ok(view.camera.zoom >= 1, "Focus zoom adjusts camera zoom");
 elements.get("reset-view").dispatchEvent(new Event("click"));
@@ -496,7 +512,7 @@ view.render();
 const visibleInFocus = view.entries.filter((e) => e.objects[0].visible).length;
 assert.ok(visibleInFocus > 12 && visibleInFocus < 429, `1-hop Focus+Context must filter DBLP edges (got ${visibleInFocus}/429)`);
 assert.equal(view.socketMeshes.length, 3, "Hub 103 proposed spans layers {4,5,6} -> 3 contact sockets");
-assert.ok(view.camera.zoom > 1.5, `Focus zoom should magnify Hub 103 neighborhood (zoom=${view.camera.zoom})`);
+assert.ok(view.camera.zoom > 3.0, `Focus zoom based on direct edges should strongly magnify Hub 103 (zoom=${view.camera.zoom})`);
 globalThis.fetch = origFetch;
 await loadURL(view, "/audit_fixture.json");
 

@@ -3,6 +3,7 @@
 //   node --experimental-websocket experiments/visnotes_revision_01/render/capture_viewer_screenshot.mjs <output-png-path>
 import { execFileSync, spawn } from "node:child_process";
 import { once } from "node:events";
+import { existsSync } from "node:fs";
 import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
@@ -21,6 +22,14 @@ const mime = {
     json: "application/json; charset=utf-8",
 };
 
+function resolvePython() {
+    for (const rel of [".venv/Scripts/python.exe", ".venv/bin/python"]) {
+        const candidate = join(root, rel);
+        if (existsSync(candidate)) return candidate;
+    }
+    return "python";
+}
+
 async function buildFirstFitPayload(proposedPayload) {
     const temp = await realpath(tmpdir());
     const dir = await mkdtemp(join(temp, "visnotes-ff-"));
@@ -34,7 +43,7 @@ async function buildFirstFitPayload(proposedPayload) {
         };
         await writeFile(inPath, JSON.stringify(stripped), "utf8");
         execFileSync(
-            "python",
+            resolvePython(),
             ["-B", join(root, "solve_layers_compact.py"), inPath, outPath, "--report", repPath, "--method", "greedy-input"],
             { cwd: root, stdio: "ignore" },
         );

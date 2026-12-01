@@ -195,6 +195,9 @@ async function runAudit() {
                 return { x: Math.ceil(x), y: Math.ceil(y), width: Math.floor(width) - 1, height: Math.floor(height) - 1 };
             },
             pixel(x, y, z) {
+                return this.patch(x, y, z, 0)[0];
+            },
+            patch(x, y, z, radius = 1) {
                 const { view } = this;
                 view.render();
                 const screen = this.project(x, y, z);
@@ -204,18 +207,23 @@ async function runAudit() {
                 const u = Math.floor((screen.x - rect.x) * w / rect.width);
                 const v = h - Math.floor((screen.y - rect.y) * h / rect.height) - 1;
                 if (u < 0 || u >= w || v < 0 || v >= h) throw Error("Sample pixel outside buffer");
+                const x0 = Math.max(0, u - radius), y0 = Math.max(0, v - radius);
+                const x1 = Math.min(w - 1, u + radius), y1 = Math.min(h - 1, v + radius);
+                const pw = x1 - x0 + 1, ph = y1 - y0 + 1;
                 const target = new view.THREE.WebGLRenderTarget(w, h);
                 const previous = view.renderer.getRenderTarget();
-                const out = new Uint8Array(4);
+                const buf = new Uint8Array(pw * ph * 4);
                 try {
                     view.renderer.setRenderTarget(target);
                     view.renderer.render(view.scene, view.camera);
-                    view.renderer.readRenderTargetPixels(target, u, v, 1, 1, out);
+                    view.renderer.readRenderTargetPixels(target, x0, y0, pw, ph, buf);
                 } finally {
                     view.renderer.setRenderTarget(previous);
                     target.dispose();
                 }
-                return [...out];
+                const pixels = [];
+                for (let i = 0; i < buf.length; i += 4) pixels.push([buf[i], buf[i + 1], buf[i + 2], buf[i + 3]]);
+                return pixels;
             },
             selection() {
                 const s = __visnotesAudit.state().selected;
@@ -270,23 +278,25 @@ async function runAudit() {
         const diffRGB = (a, b) => a.some((v, i) => v !== b[i]);
         const reversed = reversal[0].orders[0] < reversal[0].orders[1] && reversal[1].orders[0] > reversal[1].orders[1];
 
+        const diffPatch = (a, b) => a.length === b.length && a.some((px, idx) => px.some((v, c) => v !== b[idx][c]));
+
         const blocker = await evaluate(`(() => {
             audit.choose(35);
             audit.select(1);
             const { view } = audit;
             view.render();
-            // Sample mid-point of lower segment [0, 1] at z=0.005 (strictly behind layer-1 Nonmember blocker)
-            const occludedPixel = audit.pixel(0, 0, 0.005);
+            // Sample 3x3 patch around mid-point of lower segment [0, 1] at z=0.005 (robust against 1px line rasterization)
+            const occludedPatch = audit.patch(0, 0, 0.005, 1);
             const edge = view.entries.find(e => e.edge.label === "Nonmember blocker");
             for (const o of edge.objects) o.visible = false;
-            const unoccludedPixel = audit.pixel(0, 0, 0.005);
+            const unoccludedPatch = audit.patch(0, 0, 0.005, 1);
             for (const o of edge.objects) o.visible = true;
             // Also check X-ray toggle
             const xrayEl = document.querySelector("#xray-toggle");
             xrayEl.checked = true;
             xrayEl.dispatchEvent(new Event("change"));
             view.render();
-            const xrayPixel = audit.pixel(0, 0, 0.005);
+            const xrayPatch = audit.patch(0, 0, 0.005, 1);
             const xrayOrders = view.pillarSegments.map(s => s.renderOrder);
             xrayEl.checked = false;
             xrayEl.dispatchEvent(new Event("change"));
@@ -294,9 +304,9 @@ async function runAudit() {
             const segOrders = view.pillarSegments.map(s => [s.userData.lowerHeight, s.userData.upperHeight, s.renderOrder]);
             const blockerOrder = edge.objects[0].renderOrder;
             return {
-                occludedPixel,
-                unoccludedPixel,
-                xrayPixel,
+                occludedPatch,
+                unoccludedPatch,
+                xrayPatch,
                 xrayOrders,
                 segOrders,
                 blockerOrder,
@@ -313,8 +323,8 @@ async function runAudit() {
             blocker.segmentCount === 2 &&
             seg0Order < blocker.blockerOrder &&
             seg1Order > blocker.blockerOrder &&
-            diffRGB(blocker.occludedPixel, blocker.unoccludedPixel) &&
-            diffRGB(blocker.occludedPixel, blocker.xrayPixel) &&
+            diffPatch(blocker.occludedPatch, blocker.unoccludedPatch) &&
+            diffPatch(blocker.occludedPatch, blocker.xrayPatch) &&
             blocker.xrayOrders.every((o) => o > blocker.blockerOrder);
 
         record(
