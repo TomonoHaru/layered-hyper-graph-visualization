@@ -1,0 +1,23 @@
+{
+  "id": "visnotes_agenda_d_01",
+  "url": "https://vdslab.esa.io/posts/9290",
+  "category": "ゼミ/大学院/dan",
+  "captionsVerified": 2,
+  "expectedCaptions": 2,
+  "renderedImages": [
+    "https://img.esa.io/uploads/production/attachments/8704/2026/11/29/164589/07cef837-dc17-4592-b665-a92546319eec.png"
+  ],
+  "retrievableImages": [
+    "https://img.esa.io/uploads/production/attachments/8704/2026/11/29/164589/07cef837-dc17-4592-b665-a92546319eec.png"
+  ],
+  "attached": {
+    "sharing": {
+      "url": "https://img.esa.io/uploads/production/attachments/8704/2026/11/29/164589/07cef837-dc17-4592-b665-a92546319eec.png",
+      "sha256": "1523f0291d23c340150a0aee6c4b516e3194525b60ac4f9457f62a491fd46aa6"
+    },
+    "tracing": {
+      "status": 429,
+      "sha256": "7f84cd4c083d505f5b870efa0ba2eb20743751559e89a6b64a2e970209f8577d"
+    }
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "experiment": "visnotes_agenda_a_01",
+  "mode": "archive_audit",
+  "metadata_only": false,
+  "archive": "C:\\Users\\shink\\.codex\\worktrees\\0746\\layered-hyper-graph-visualization\\results\\experiments\\visnotes_public_validation_01",
+  "phases": {
+    "public-main": {
+      "count": 180,
+      "manifest_sha256": "b3b529857108956cc620020919e217f9b882b70ca8dc5e2ef796fcd008b00adc",
+      "summary_sha256": "833548e3fc4822071ecdba3e3de388dcde3f6fc0cd9af842fc698d969c7f8a13",
+      "original_provenance": {
+        "git_commit": "146ed8a559de9e2d7ffbf28005408d83ed812526",
+        "relevant_git_status": [],
+        "source_sha256": {
+          "experiments/visnotes_common.py": "3a5953f7b39df0dea3cd1e912b78fe15f9e2e961e3fba44eddb0ce98e7e841b0",
+          "experiments/visnotes_metrics.py": "1a862bd1a82ac2068bcfcf7886bab6402efc8da9fdf2ff4c67090efb7fbbf318",
+          "experiments/visnotes_exact.py": "be441fb58c547baee8adab568de517820e629256ea0614e80aec201c68d57107",
+          "experiments/exp04_solver_benchmark/run_experiment.py": "c8daa3a830b1c58284910c8effc9870506e161e9bd2857a75d6aada7025e7484",
+          "experiments/tree_optimization_comparison_01/review_results.py": "82b6264e19c081a1f4dab48fc9bbac0dcd6ef3847386b68d37f0afabb937ff37",
+          "solve_layers.py": "8909d5eb5b2fe8301f5893b5d960f666ec50f267fa6ca34c2f38482648f1a985",
+          "solve_layers_dsatur_l1.py": "4ff99edf40e396f6039cc4d01d347cfde82e61a81bfb923435ab9a9caad1b5b1",
+          "solve_layers_compact.py": "ea8e2be96692c1284b394d6b515d032fed5a9bb383c308b01720370b10b73cfc",
+          "solve_layers_tree.py": "888705b38cbec77b498b6332578c50215a61cc33f5e9a025a5d8ab493991787c",
+          "solve_layers_dummy.py": "f3f2031637b67c810bee903c4aa534ba420cd7c27dba4eb9326d3e14f12ddd75",
+          "experiments/visnotes_public_validation_01/run_experiment.py": "634e8d5d4f0030b1e5d380e8025b8df82703474a928adec6b4a33defe6e97459",
+          "native/compact_search.py": "c0be065dfd840a7d678c3caf92ec8c09086f43fe83843a5d60983a1dd4c9ae6c",
+          "native/compact_search.cpp": "3e50717b9d7b27a7b41521ea7c91d3660a5b0a0f1bcd35b71aa4ad01c645d505",
+          "native/compact_search.h": "d23c854d45aa2643fb9976d36aa3a1505628c343b4450b130522b20c5277625b",
+          "native/build/compact_search.dll": "8d4d02928d235366a307b66afc95326cafecd47573dddf52d90191c949deeeb9"
+        },
+        "environment": {
+          "python": "C:\\Users\\shink\\evico\\layered-hyper-graph-visualization\\.venv\\Scripts\\python.exe",
+          "python_version": "3.11.5",
+          "numpy": "2.4.6",
+          "scipy": "1.17.1",
+          "shapely": "2.1.2",
+          "geos": "3.13.1",
+          "thread_limits": {
+            "OPENBLAS_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1",
+            "BLIS_NUM_THREADS": "1"
+          }
+        },
+        "command": [
+          "C:\\Users\\shink\\evico\\layered-hyper-graph-visualization\\.venv\\Scripts\\python.exe",
+          "-B",
+          "experiments/visnotes_public_validation_01/run_experiment.py",
+          "--phase",
+          "benchmark",
+          "--input",
+          "dblp",
+          "results/experiments/visnotes_public_validation_01/inputs/dblp.json",
+          "--input",
+          "dblp-medium",
+          "results/experiments/visnotes_public_validation_01/inputs/dblp-medium.json",
+          "--input",
+          "marseille",
+          "results/experiments/visnotes_public_validation_01/inputs/marseille.json",
+          "--input-manifest",
+          "results/experiments/visnotes_public_validation_01/inputs/dblp.manifest.json",
+          "--input-manifest",
+          "results/experiments/visnotes_public_validation_01/inputs/dblp-medium.manifest.json",
+          "--input-manifest",
+          "results/experiments/visnotes_public_validation_01/inputs/marseille.manifest.json",
+          "--condition",
+          "greedy-input",
+          "--condition",
+          "full",
+          "--condition",
+          "greedy-size",
+          "--condition",
+          "greedy-degree",
+          "--condition",
+          "dsatur",
+          "--condition",
+          "dsatur-free",
+          "--condition",
+          "swap",
+          "--condition",
+          "swap-move",
+          "--condition",
+          "swap-move-kempe",
+          "--condition",
+          "pillar",
+          "--condition",
+          "squared",
+          "--condition",
+          "degree-span",
+          "--condition",
+          "hybrid-0.1",
+          "--condition",
+          "hybrid-0.25",
+          "--condition",
+          "hybrid-0.5",
+          "--condition",
+          "hybrid-1",
+          "--output",
+          "results/experiments/visnotes_public_validation_01/public-main",
+          "--case-budget",
+          "35",
+          "--total-budget",
+          "1400"
+        ],
+        "working_directory": "C:\\Users\\shink\\.codex\\worktrees\\0746\\layered-hyper-graph-visualization"
+      }
+    },
+    "public-legacy": {
+      "count": 14,
+      "manifest_sha256": "06e94acc8ab8e270f04c52b1e802a1d25b6fe1f1005a677fd53ef71e8b5deddb",
+      "summary_sha256": "bc1d75f8a3e50ced21d926c093c57c48cc280791bb0fc13309c2193eeb9d2a32",
+      "original_provenance": {
+        "git_commit": "146ed8a559de9e2d7ffbf28005408d83ed812526",
+        "relevant_git_status": [],
+        "source_sha256": {
+          "experiments/visnotes_common.py": "3a5953f7b39df0dea3cd1e912b78fe15f9e2e961e3fba44eddb0ce98e7e841b0",
+          "experiments/visnotes_metrics.py": "1a862bd1a82ac2068bcfcf7886bab6402efc8da9fdf2ff4c67090efb7fbbf318",
+          "experiments/visnotes_exact.py": "be441fb58c547baee8adab568de517820e629256ea0614e80aec201c68d57107",
+          "experiments/exp04_solver_benchmark/run_experiment.py": "c8daa3a830b1c58284910c8effc9870506e161e9bd2857a75d6aada7025e7484",
+          "experiments/tree_optimization_comparison_01/review_results.py": "82b6264e19c081a1f4dab48fc9bbac0dcd6ef3847386b68d37f0afabb937ff37",
+          "solve_layers.py": "8909d5eb5b2fe8301f5893b5d960f666ec50f267fa6ca34c2f38482648f1a985",
+          "solve_layers_dsatur_l1.py": "4ff99edf40e396f6039cc4d01d347cfde82e61a81bfb923435ab9a9caad1b5b1",
+          "solve_layers_tree.py": "888705b38cbec77b498b6332578c50215a61cc33f5e9a025a5d8ab493991787c",
+          "solve_layers_dummy.py": "f3f2031637b67c810bee903c4aa534ba420cd7c27dba4eb9326d3e14f12ddd75",
+          "experiments/visnotes_public_validation_01/run_experiment.py": "634e8d5d4f0030b1e5d380e8025b8df82703474a928adec6b4a33defe6e97459",
+          "native/compact_search.py": "c0be065dfd840a7d678c3caf92ec8c09086f43fe83843a5d60983a1dd4c9ae6c",
+          "native/compact_search.cpp": "3e50717b9d7b27a7b41521ea7c91d3660a5b0a0f1bcd35b71aa4ad01c645d505",
+          "native/compact_search.h": "d23c854d45aa2643fb9976d36aa3a1505628c343b4450b130522b20c5277625b",
+          "native/build/compact_search.dll": "8d4d02928d235366a307b66afc95326cafecd47573dddf52d90191c949deeeb9"
+        },
+        "environment": {
+          "python": "C:\\Users\\shink\\evico\\layered-hyper-graph-visualization\\.venv\\Scripts\\python.exe",
+          "python_version": "3.11.5",
+          "numpy": "2.4.6",
+          "scipy": "1.17.1",
+          "shapely": "2.1.2",
+          "geos": "3.13.1",
+          "thread_limits": {
+            "OPENBLAS_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1",
+            "BLIS_NUM_THREADS": "1"
+          }
+        },
+        "command": [
+          "C:\\Users\\shink\\evico\\layered-hyper-graph-visualization\\.venv\\Scripts\\python.exe",
+          "-B",
+          "experiments/visnotes_public_validation_01/run_experiment.py",
+          "--phase",
+          "benchmark",
+          "--input",
+          "dblp",
+          "results/experiments/visnotes_public_validation_01/inputs/dblp.json",
+          "--input",
+          "marseille",
+          "results/experiments/visnotes_public_validation_01/inputs/marseille.json",
+          "--condition",
+          "qp-l2",
+          "--condition",
+          "lp-l1",
+          "--condition",
+          "tree-sa",
+          "--output",
+          "results/experiments/visnotes_public_validation_01/public-legacy",
+          "--case-budget",
+          "35",
+          "--total-budget",
+          "480"
+        ],
+        "working_directory": "C:\\Users\\shink\\.codex\\worktrees\\0746\\layered-hyper-graph-visualization"
+      }
+    }
+  },
+  "audit_provenance": {
+    "git_commit": "23ec9902f25f1de7ddb2a3dfe46f62c5a1597e00",
+    "relevant_git_status": [
+      "?? experiments/visnotes_agenda_a_01/figures.py",
+      "?? experiments/visnotes_agenda_a_01/run_experiment.py",
+      "?? experiments/visnotes_agenda_a_01/single_thread_lp.py",
+      "?? experiments/visnotes_agenda_a_01/verify.py"
+    ],
+    "source_sha256": {
+      "experiments/visnotes_common.py": "3a5953f7b39df0dea3cd1e912b78fe15f9e2e961e3fba44eddb0ce98e7e841b0",
+      "experiments/visnotes_metrics.py": "1a862bd1a82ac2068bcfcf7886bab6402efc8da9fdf2ff4c67090efb7fbbf318",
+      "experiments/visnotes_exact.py": "be441fb58c547baee8adab568de517820e629256ea0614e80aec201c68d57107",
+      "experiments/exp04_solver_benchmark/run_experiment.py": "c8daa3a830b1c58284910c8effc9870506e161e9bd2857a75d6aada7025e7484",
+      "experiments/tree_optimization_comparison_01/review_results.py": "82b6264e19c081a1f4dab48fc9bbac0dcd6ef3847386b68d37f0afabb937ff37",
+      "solve_layers.py": "8909d5eb5b2fe8301f5893b5d960f666ec50f267fa6ca34c2f38482648f1a985",
+      "solve_layers_dsatur_l1.py": "4ff99edf40e396f6039cc4d01d347cfde82e61a81bfb923435ab9a9caad1b5b1",
+      "solve_layers_compact.py": "ea8e2be96692c1284b394d6b515d032fed5a9bb383c308b01720370b10b73cfc",
+      "solve_layers_tree.py": "25c5fc0317e2cac8d8522118337a69fe656751e0092fafc8f8d14dcd64de3c97",
+      "solve_layers_dummy.py": "f3f2031637b67c810bee903c4aa534ba420cd7c27dba4eb9326d3e14f12ddd75",
+      "experiments/visnotes_agenda_a_01/figures.py": "58885f4db5e5de3c78563a237be8515dc1da37994cafc1ed75e67d559ce52618",
+      "experiments/visnotes_agenda_a_01/run_experiment.py": "32bf9c9c2079ef4c66c6d39c1259869f81899b9f7003ca4e90b4bb20bf007f06",
+      "experiments/visnotes_agenda_a_01/single_thread_lp.py": "faa821d269f6061026a78c7aec2fbfc489854aea3c31c7464ea716f22f01d618",
+      "experiments/visnotes_agenda_a_01/verify.py": "382fa1e70f320adcd232e4053b60ec2883104f756bef0c65497335871a661245",
+      "experiments/visnotes_remaining_01/review_results.py": "818042e8f065f56552d5e08151670d3034b6ac91f5b0fdd700c29353980a2727"
+    },
+    "environment": {
+      "python": "C:\\Users\\shink\\evico\\layered-hyper-graph-visualization\\.venv\\Scripts\\python.exe",
+      "python_version": "3.11.5",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "shapely": "2.1.2",
+      "geos": "3.13.1",
+      "thread_limits": {
+        "OPENBLAS_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "BLIS_NUM_THREADS": "1"
+      },
+      "platform": "Windows-10-10.0.26200-SP0",
+      "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+      "highs_threads": 1,
+      "highs_parallel": false
+    },
+    "command": [
+      "C:\\Users\\shink\\evico\\layered-hyper-graph-visualization\\.venv\\Scripts\\python.exe",
+      "-B",
+      "experiments/visnotes_agenda_a_01/run_experiment.py",
+      "audit",
+      "--archive",
+      "C:/Users/shink/.codex/worktrees/0746/layered-hyper-graph-visualization/results/experiments/visnotes_public_validation_01",
+      "--output",
+      "results/experiments/visnotes_agenda_a_01/audit-01"
+    ],
+    "working_directory": "C:\\Users\\shink\\evico\\layered-hyper-graph-visualization"
+  },
+  "total_budget_seconds": 900,
+  "elapsed_seconds": 29.57799999997951,
+  "inputs": {
+    "dblp": {
+      "path": "C:\\Users\\shink\\.codex\\worktrees\\0746\\layered-hyper-graph-visualization\\results\\experiments\\visnotes_public_validation_01\\inputs\\dblp.json",
+      "input_sha256": "01ae9296276fb8bd103aaa15dde63d0a45b08d087acd9088ef2d4b1942226fcf",
+      "problem_signature": "67a7bc74ba2108ed78dae559d3482ffbce276aea5f099f38a9f6e9669bcb511a",
+      "overlaps_sha256": "4045d4fcef16a93eb7251e100102f45c3cf31061bcdc3743ce5b503a916e78f3"
+    },
+    "dblp-medium": {
+      "path": "C:\\Users\\shink\\.codex\\worktrees\\0746\\layered-hyper-graph-visualization\\results\\experiments\\visnotes_public_validation_01\\inputs\\dblp-medium.json",
+      "input_sha256": "54b13b28b6dd9eb6ff4e343e5d06307d8c0fda36bd0ebf86f2adf85515fd8a11",
+      "problem_signature": "9fd2641c27ce0d3b5c67f20319bd7fb136771de346d07b8071a15da69d13a3c7",
+      "overlaps_sha256": "c73581a745fedafc1b1077e1dc2af6a35fcefaf844cd93899e6e90219744516a"
+    },
+    "marseille": {
+      "path": "C:\\Users\\shink\\.codex\\worktrees\\0746\\layered-hyper-graph-visualization\\results\\experiments\\visnotes_public_validation_01\\inputs\\marseille.json",
+      "input_sha256": "926ea6c76e7ee6dbb774560e46227f5b945c7c4445080234b4ff7a7dc9bf2179",
+      "problem_signature": "d39788e029a696175bfaf5c770ba6e4a8a2d4178599b23dad63267aa8f4ee12d",
+      "overlaps_sha256": "c89f550c399258672129fa45a9b429e424d204a672bf06c3f81b756ba047244d"
+    }
+  }
+}

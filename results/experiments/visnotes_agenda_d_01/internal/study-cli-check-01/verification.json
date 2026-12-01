@@ -1,0 +1,31 @@
+{
+  "inputKind": "synthetic",
+  "itemHash": "17a5c6bb448e9db2467b3cdc3ac713acd401ae4904d2f2bb0b5c8f10235719ed",
+  "checks": [
+    {
+      "label": "frozen-plan",
+      "expected": "evaluated",
+      "exitCode": 0
+    },
+    {
+      "label": "under-target",
+      "expected": "pending",
+      "exitCode": 0
+    },
+    {
+      "label": "late-plan",
+      "expected": "rejected",
+      "exitCode": 1
+    },
+    {
+      "label": "incorrect-item-hash",
+      "expected": "rejected",
+      "exitCode": 1
+    },
+    {
+      "label": "duplicate-participant",
+      "expected": "rejected",
+      "exitCode": 1
+    }
+  ]
+}

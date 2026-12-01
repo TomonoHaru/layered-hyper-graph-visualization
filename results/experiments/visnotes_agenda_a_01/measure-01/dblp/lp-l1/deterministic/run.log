@@ -1,0 +1,3 @@
+HiGHS settings: threads=1 parallel=False
+C:\Users\shink\evico\layered-hyper-graph-visualization\solve_layers_dsatur_l1.py:272: OptimizeWarning: Unrecognized options detected: {'threads': 1, 'parallel': False}. These will be passed to HiGHS verbatim.
+  res = linprog(

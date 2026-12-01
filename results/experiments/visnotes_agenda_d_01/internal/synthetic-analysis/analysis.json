@@ -1,0 +1,243 @@
+{
+  "mode": "pilot",
+  "byDataset": {
+    "dblp": {
+      "sessions": 2,
+      "completeSessions": 2,
+      "groups": {
+        "0": 1,
+        "1": 1,
+        "2": 0,
+        "3": 0
+      },
+      "paired": {
+        "sharing": {
+          "accuracy": {
+            "n": 2,
+            "mean": 0,
+            "median": 0,
+            "interval95": [
+              0,
+              0
+            ]
+          },
+          "falsePositiveRate": {
+            "n": 2,
+            "mean": 0,
+            "median": 0,
+            "interval95": [
+              0,
+              0
+            ]
+          },
+          "correctDecisionMedianMs": {
+            "n": 2,
+            "mean": -2,
+            "median": -2,
+            "interval95": [
+              -8,
+              4
+            ]
+          }
+        },
+        "tracing": {
+          "accuracy": {
+            "n": 2,
+            "mean": 0,
+            "median": 0,
+            "interval95": [
+              -0.25,
+              0.25
+            ]
+          },
+          "correctMedianMs": {
+            "n": 2,
+            "mean": 1.25,
+            "median": 1.25,
+            "interval95": [
+              -9,
+              11.5
+            ]
+          }
+        }
+      },
+      "byTreatment": {
+        "outline": {
+          "sharing": {
+            "presented": 16,
+            "negatives": 8,
+            "correct": 14,
+            "falsePositives": 0,
+            "unknown": 1,
+            "decisionTimeouts": 1,
+            "positionTimeouts": 0,
+            "accuracy": 0.875,
+            "falsePositiveRate": 0,
+            "correctDecisionMedianMs": 8,
+            "correctDecisionTimeN": 14,
+            "positionCorrect": 1,
+            "correctPositionTimeN": 1,
+            "correctPositionMedianMs": 22
+          },
+          "tracing": {
+            "presented": 8,
+            "correct": 7,
+            "unknown": 1,
+            "timeouts": 0,
+            "accuracy": 0.875,
+            "correctTimeN": 7,
+            "correctMedianMs": 8
+          }
+        },
+        "dim": {
+          "sharing": {
+            "presented": 16,
+            "negatives": 8,
+            "correct": 14,
+            "falsePositives": 0,
+            "unknown": 1,
+            "decisionTimeouts": 1,
+            "positionTimeouts": 0,
+            "accuracy": 0.875,
+            "falsePositiveRate": 0,
+            "correctDecisionMedianMs": 8.5,
+            "correctDecisionTimeN": 14,
+            "positionCorrect": 1,
+            "correctPositionTimeN": 1,
+            "correctPositionMedianMs": 2
+          },
+          "tracing": {
+            "presented": 8,
+            "correct": 7,
+            "unknown": 1,
+            "timeouts": 0,
+            "accuracy": 0.875,
+            "correctTimeN": 7,
+            "correctMedianMs": 7
+          }
+        }
+      }
+    },
+    "original": {
+      "sessions": 2,
+      "completeSessions": 2,
+      "groups": {
+        "0": 1,
+        "1": 1,
+        "2": 0,
+        "3": 0
+      },
+      "paired": {
+        "sharing": {
+          "accuracy": {
+            "n": 2,
+            "mean": 0,
+            "median": 0,
+            "interval95": [
+              0,
+              0
+            ]
+          },
+          "falsePositiveRate": {
+            "n": 2,
+            "mean": 0,
+            "median": 0,
+            "interval95": [
+              0,
+              0
+            ]
+          },
+          "correctDecisionMedianMs": {
+            "n": 2,
+            "mean": 4,
+            "median": 4,
+            "interval95": [
+              0,
+              8
+            ]
+          }
+        },
+        "tracing": {
+          "accuracy": {
+            "n": 2,
+            "mean": 0,
+            "median": 0,
+            "interval95": [
+              -0.25,
+              0.25
+            ]
+          },
+          "correctMedianMs": {
+            "n": 2,
+            "mean": -4.25,
+            "median": -4.25,
+            "interval95": [
+              -4.5,
+              -4
+            ]
+          }
+        }
+      },
+      "byTreatment": {
+        "outline": {
+          "sharing": {
+            "presented": 16,
+            "negatives": 8,
+            "correct": 14,
+            "falsePositives": 0,
+            "unknown": 1,
+            "decisionTimeouts": 1,
+            "positionTimeouts": 0,
+            "accuracy": 0.875,
+            "falsePositiveRate": 0,
+            "correctDecisionMedianMs": 6,
+            "correctDecisionTimeN": 14,
+            "positionCorrect": 2,
+            "correctPositionTimeN": 2,
+            "correctPositionMedianMs": 3
+          },
+          "tracing": {
+            "presented": 8,
+            "correct": 7,
+            "unknown": 1,
+            "timeouts": 0,
+            "accuracy": 0.875,
+            "correctTimeN": 7,
+            "correctMedianMs": 11
+          }
+        },
+        "dim": {
+          "sharing": {
+            "presented": 16,
+            "negatives": 8,
+            "correct": 14,
+            "falsePositives": 0,
+            "unknown": 1,
+            "decisionTimeouts": 1,
+            "positionTimeouts": 0,
+            "accuracy": 0.875,
+            "falsePositiveRate": 0,
+            "correctDecisionMedianMs": 6,
+            "correctDecisionTimeN": 14,
+            "positionCorrect": 2,
+            "correctPositionTimeN": 2,
+            "correctPositionMedianMs": 7.5
+          },
+          "tracing": {
+            "presented": 8,
+            "correct": 7,
+            "unknown": 1,
+            "timeouts": 0,
+            "accuracy": 0.875,
+            "correctTimeN": 7,
+            "correctMedianMs": 6
+          }
+        }
+      }
+    }
+  },
+  "itemsSha256": {
+    "dblp": "17a5c6bb448e9db2467b3cdc3ac713acd401ae4904d2f2bb0b5c8f10235719ed",
+    "original": "e164faf658de5ed828ac1323f6268fc2bcb8560c72b2808ade3994efeec29fb2"
+  }
+}

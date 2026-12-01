@@ -1,0 +1,10 @@
+file:///C:/Users/shink/evico/layered-hyper-graph-visualization/experiments/visnotes_agenda_c_01/browser.mjs:34
+            if (child?.exitCode !== null) throw Error(`Chrome exited with code ${child.exitCode}.`);
+                                                ^
+
+Error: Chrome exited with code 4294930433.
+    at wait (file:///C:/Users/shink/evico/layered-hyper-graph-visualization/experiments/visnotes_agenda_c_01/browser.mjs:34:49)
+    at async withBrowser (file:///C:/Users/shink/evico/layered-hyper-graph-visualization/experiments/visnotes_agenda_c_01/browser.mjs:47:23)
+    at async file:///C:/Users/shink/evico/layered-hyper-graph-visualization/experiments/visnotes_agenda_c_01/capture.mjs:13:5
+
+Node.js v20.17.0

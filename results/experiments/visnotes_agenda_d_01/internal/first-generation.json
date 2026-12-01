@@ -1,0 +1,11 @@
+{
+  "python": "3.11.5",
+  "shapely": "2.1.2",
+  "commit": "23ec9902f25f1de7ddb2a3dfe46f62c5a1597e00",
+  "runnerSha256": "e0144b775f9ee4692944d65d0e35e0a69cf29e5ec016424b637739d0c9dcafbc",
+  "seed": 17,
+  "wallSeconds": 0.9344464999740012,
+  "cases": 2,
+  "termination": "completed",
+  "command": "python -B experiments/visnotes_agenda_d_01/run_experiment.py results/experiments/visnotes_agenda_d_01"
+}

@@ -1,0 +1,30 @@
+HiGHS settings: threads=1 parallel=False
+C:\Users\shink\evico\layered-hyper-graph-visualization\solve_layers_dsatur_l1.py:272: OptimizeWarning: Unrecognized options detected: {'threads': 1, 'parallel': False}. These will be passed to HiGHS verbatim.
+  res = linprog(
+Reading hypergraph data from C:\Users\shink\.codex\worktrees\0746\layered-hyper-graph-visualization\results\experiments\visnotes_public_validation_01\inputs\dblp-medium.json...
+Loaded 314 nodes and 126 hyperedges.
+Computing polygons and overlap set C (same as solve_layers.py)...
+Found 16 overlapping pairs (C set).
+Regularization on every off-diagonal pair: 1e-05
+Phase 1: Computing Graph Coloring using DSatur on overlap graph C...
+DSatur completed. Initial colors: 3 (not the final number of heights)
+Objective scale factor for QP comparison: 6.249512e-02
+Phase 2: Building sparse LP for the weighted absolute-value objective...
+Solving LP with 8001 continuous variables and 15766 constraints...
+Optimization converged successfully (1.718 s).
+Optimal objective value (regularized L1): 88.025570
+All overlap constraints and DSatur directions satisfied.
+Anchor coordinate x_0: 0.000000
+Coordinate range: min=-2.0000, max=1.0000
+Metric                                           DSatur L1
+L1 (W + reg)                                     88.025570
+L1 (shared vertices only)                        88.000000
+L2 squared (W + reg)                            102.029250
+L2 squared (shared vertices only)               102.000000
+L2 scaled as solve_layers.py                     12.752660
+Height range                                      3.000000
+Pillar length (before viewer Z scale)            22.000000
+Overlap constraint violations                     0.000000
+DSatur order violations                           0.000000
+Writing output to C:\Users\shink\evico\layered-hyper-graph-visualization\results\experiments\visnotes_agenda_a_01\measure-01\dblp-medium\lp-l1\deterministic\layout.json...
+Layer assignment complete!
