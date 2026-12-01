@@ -290,7 +290,14 @@ def _extract_proj_fields(entry: dict[str, Any]) -> dict[str, float]:
     ov = _pick(entry, "overdraw_pixel_count", "overdraw_pixels", "overdraw")
     if ov is not None:
         res["overdraw_pixel_count"] = float(ov)
-    cr = _pick(entry, "projected_crossings", "projected_overlap_pairs", "crossing_count", "projected_pair_count")
+    cr = _pick(
+        entry,
+        "projected_crossing_pairs",
+        "projected_crossings",
+        "projected_overlap_pairs",
+        "crossing_count",
+        "projected_pair_count",
+    )
     if cr is not None:
         res["projected_crossings"] = float(cr)
     pl = _pick(entry, "projected_pillar_length_px", "projected_pillar_length", "pillar_px")
@@ -300,11 +307,25 @@ def _extract_proj_fields(entry: dict[str, Any]) -> dict[str, float]:
 
 
 def _resolve_layout_path(summary_dir: Path, row: dict[str, Any], raw_input: str, raw_cond: str, seed: int | None) -> Path | None:
+    search_roots = (summary_dir, *summary_dir.parents, REPO_ROOT)
     explicit = _pick(row, "layout_path", "output_path", "layout")
     if isinstance(explicit, str) and explicit:
-        for base in (Path(explicit), summary_dir / explicit, REPO_ROOT / explicit):
-            if base.is_file():
-                return base
+        exp_p = Path(explicit)
+        if exp_p.is_file():
+            return exp_p
+        for root in search_roots:
+            cand = root / exp_p
+            if cand.is_file():
+                return cand
+    case_dir = row.get("case_directory")
+    if isinstance(case_dir, str) and case_dir:
+        cd_p = Path(case_dir)
+        if (cd_p / "layout.json").is_file():
+            return cd_p / "layout.json"
+        for root in search_roots:
+            cand = root / cd_p / "layout.json"
+            if cand.is_file():
+                return cand
     cases_dir = summary_dir / "cases"
     if not cases_dir.is_dir():
         return None
@@ -626,7 +647,12 @@ def render_fig2_benchmark(data: dict[str, Any], out_dir: Path) -> dict[str, Any]
     t_min = min(t_vals, default=1e-3)
     t_max = max(t_vals, default=10.0)
     ax_t.set_xlim(min(5e-4, t_min * 0.6), max(60.0, t_max * 1.4))
-    wall_budget = data["meta"].get("case_budget_seconds") or data["meta"].get("wall_budget")
+    wall_budget = (
+        data["meta"].get("case_budget_seconds")
+        or data["meta"].get("default_case_budget_seconds")
+        or data["meta"].get("wall_budget")
+        or max((float(r["wall_budget_seconds"]) for r in data["meta"].get("cases", []) if isinstance(r, dict) and r.get("wall_budget_seconds")), default=None)
+    )
     if wall_budget:
         ax_t.axvline(float(wall_budget), color="#be123c", ls=":", lw=1.1, zorder=1)
     ax_t.set_xlabel("Wall-clock runtime (s, log10 scale)", fontsize=9.0, fontweight="bold")
