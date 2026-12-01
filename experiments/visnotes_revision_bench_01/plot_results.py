@@ -467,6 +467,18 @@ def style_axes_clean(ax, *, grid_axis: str = "x"):
     ax.tick_params(colors="#334155", labelsize=8.6)
 
 
+def _plot_horizontal_stat(ax, yy: float, stats: tuple[float, float, float] | None, st: dict[str, Any], *, scale: float = 1.0, shift: float = 0.0) -> None:
+    if not stats:
+        return
+    med, lo, hi = stats
+    ax.plot([lo * scale - shift, hi * scale - shift], [yy, yy], color=st["color"], lw=1.4, alpha=0.65, zorder=2)
+    ax.plot(
+        med * scale - shift, yy, marker=st["marker"], markersize=st["ms"],
+        markerfacecolor=st["mfc"], markeredgecolor=st["mec"], markeredgewidth=st["mew"],
+        linestyle="none", zorder=3,
+    )
+
+
 def render_fig2_benchmark(data: dict[str, Any], out_dir: Path) -> dict[str, Any]:
     """Fig. 2: K overhead, B (% of best FF), P(z), and wall runtime across all datasets."""
     datasets = data["datasets"]
@@ -536,51 +548,15 @@ def render_fig2_benchmark(data: dict[str, Any], out_dir: Path) -> dict[str, Any]
             st = CONDITION_STYLES[cond]
             yy = y0 + st["offset"]
 
-            # Panel (a): K - K_dsatur
             k_stats = _stat_summary(rows, "K")
-            if k_stats:
-                med, lo, hi = k_stats
-                ax_k.plot([lo - k_ds, hi - k_ds], [yy, yy], color=st["color"], lw=1.4, alpha=0.65, zorder=2)
-                ax_k.plot(
-                    med - k_ds, yy, marker=st["marker"], markersize=st["ms"],
-                    markerfacecolor=st["mfc"], markeredgecolor=st["mec"], markeredgewidth=st["mew"],
-                    linestyle="none", zorder=3,
-                )
-
-            # Panel (b): B / best_ff_B (%)
             b_stats = _stat_summary(rows, "B")
-            if b_stats:
-                med, lo, hi = b_stats
-                pct_med = 100.0 * med / b_ref
-                pct_lo, pct_hi = 100.0 * lo / b_ref, 100.0 * hi / b_ref
-                ax_b.plot([pct_lo, pct_hi], [yy, yy], color=st["color"], lw=1.4, alpha=0.65, zorder=2)
-                ax_b.plot(
-                    pct_med, yy, marker=st["marker"], markersize=st["ms"],
-                    markerfacecolor=st["mfc"], markeredgecolor=st["mec"], markeredgewidth=st["mew"],
-                    linestyle="none", zorder=3,
-                )
-
-            # Panel (c): P(z)
             p_stats = _stat_summary(rows, "P_z")
-            if p_stats:
-                med, lo, hi = p_stats
-                ax_p.plot([lo, hi], [yy, yy], color=st["color"], lw=1.4, alpha=0.65, zorder=2)
-                ax_p.plot(
-                    med, yy, marker=st["marker"], markersize=st["ms"],
-                    markerfacecolor=st["mfc"], markeredgecolor=st["mec"], markeredgewidth=st["mew"],
-                    linestyle="none", zorder=3,
-                )
-
-            # Panel (d): Wall time (s)
             t_stats = _stat_summary(rows, "wall_seconds")
-            if t_stats:
-                med, lo, hi = t_stats
-                ax_t.plot([lo, hi], [yy, yy], color=st["color"], lw=1.4, alpha=0.65, zorder=2)
-                ax_t.plot(
-                    med, yy, marker=st["marker"], markersize=st["ms"],
-                    markerfacecolor=st["mfc"], markeredgecolor=st["mec"], markeredgewidth=st["mew"],
-                    linestyle="none", zorder=3,
-                )
+
+            _plot_horizontal_stat(ax_k, yy, k_stats, st, shift=float(k_ds))
+            _plot_horizontal_stat(ax_b, yy, b_stats, st, scale=100.0 / b_ref)
+            _plot_horizontal_stat(ax_p, yy, p_stats, st)
+            _plot_horizontal_stat(ax_t, yy, t_stats, st)
 
             ds_summary[cond] = {
                 "K_median": k_stats[0] if k_stats else None,
@@ -673,6 +649,58 @@ def render_fig2_benchmark(data: dict[str, Any], out_dir: Path) -> dict[str, Any]
         "pdf_sha256": sha256_file(pdf_path),
         "datasets": summary_rows,
     }
+
+
+def _plot_elevation_panel(
+    ax,
+    proj_datasets: list[str],
+    grouped: dict[tuple[str, str], list[dict[str, Any]]],
+    metric_key: str,
+    elevations: tuple[int, ...],
+    cond_styles: tuple[tuple[str, str, str], ...],
+    *,
+    relative_pct: bool,
+    ylabel: str,
+    title: str,
+    empty_msg: str,
+    ls_handles: list[Line2D],
+) -> None:
+    ax.axhline(0.0, color="#64748b", ls="--", lw=1.0, zorder=1)
+    has_data = False
+    for ds in proj_datasets:
+        ff_best = best_first_fit_record(grouped, ds)
+        if not ff_best or not ff_best["projections"]:
+            continue
+        col, mk, _ = DATASET_PALETTE.get(ds, ("#0072B2", "o", "-"))
+        for cond, cond_ls, _ in cond_styles:
+            rows = [r for r in grouped.get((ds, cond), []) if r["projections"]]
+            if not rows:
+                continue
+            xs, ys = [], []
+            for el in elevations:
+                ff_val = ff_best["projections"].get(el, {}).get(metric_key)
+                vals = [r["projections"][el][metric_key] for r in rows if el in r["projections"] and metric_key in r["projections"][el]]
+                if vals and ff_val is not None:
+                    if relative_pct:
+                        if ff_val <= 0:
+                            continue
+                        ys.append(100.0 * (median(vals) - ff_val) / ff_val)
+                    else:
+                        ys.append(median(vals) - ff_val)
+                    xs.append(el)
+            if xs:
+                has_data = True
+                ax.plot(xs, ys, marker=mk, ls=cond_ls, color=col, lw=1.6, markersize=5.8, alpha=0.88)
+
+    ax.set_xticks(elevations)
+    ax.set_xticklabels([f"{el}°" if el != 90 else "90° (top-down)" for el in elevations])
+    ax.set_xlabel("Camera elevation angle", fontsize=9.0, fontweight="bold")
+    ax.set_ylabel(ylabel, fontsize=9.0, fontweight="bold")
+    ax.set_title(title, loc="left", fontsize=10.2, color="#0f172a", pad=6)
+    if has_data:
+        ax.legend(handles=ls_handles, loc="lower right", fontsize=8.0, frameon=True, facecolor="#f8fafc", edgecolor="#cbd5e1", title="Line style (γ)", title_fontsize=7.8)
+    else:
+        ax.text(0.5, 0.5, empty_msg, transform=ax.transAxes, ha="center", va="center", color="#64748b", fontsize=9)
 
 
 def render_fig3_pareto_and_projections(data: dict[str, Any], out_dir: Path) -> dict[str, Any]:
@@ -789,97 +817,38 @@ def render_fig3_pareto_and_projections(data: dict[str, Any], out_dir: Path) -> d
     cond_styles_3d = (("proposed_gamma0", "--", "γ = 0"), ("proposed_gamma025", "-", "γ = 0.25"), ("proposed_gamma10", ":", "γ = 1.0"))
     ls_handles = [Line2D([0], [0], color="#334155", ls=cls, lw=1.8, label=clbl) for _, cls, clbl in cond_styles_3d]
 
-    ax_ov.axhline(0.0, color="#64748b", ls="--", lw=1.0, zorder=1)
-    has_ov = False
-    for ds in proj_datasets:
-        ff_best = best_first_fit_record(grouped, ds)
-        if not ff_best or not ff_best["projections"]:
-            continue
-        col, mk, _ = DATASET_PALETTE.get(ds, ("#0072B2", "o", "-"))
-        for cond, cond_ls, _ in cond_styles_3d:
-            rows = [r for r in grouped.get((ds, cond), []) if r["projections"]]
-            if not rows:
-                continue
-            ys, xs = [], []
-            for el in elevations:
-                ff_ov = ff_best["projections"].get(el, {}).get("overdraw_pixel_count")
-                vals = [r["projections"][el]["overdraw_pixel_count"] for r in rows if el in r["projections"] and "overdraw_pixel_count" in r["projections"][el]]
-                if vals and ff_ov is not None and ff_ov > 0:
-                    ys.append(100.0 * (median(vals) - ff_ov) / ff_ov)
-                    xs.append(el)
-            if xs:
-                has_ov = True
-                ax_ov.plot(xs, ys, marker=mk, ls=cond_ls, color=col, lw=1.6, markersize=5.8, alpha=0.88)
-
-    ax_ov.set_xticks(elevations)
-    ax_ov.set_xticklabels(["35°", "75°", "90° (top-down)"])
-    ax_ov.set_xlabel("Camera elevation angle", fontsize=9.0, fontweight="bold")
-    ax_ov.set_ylabel("Overdraw pixel change vs Best FF (%)", fontsize=9.0, fontweight="bold")
-    ax_ov.set_title("(c) Elevation Sensitivity: Overdraw Pixels (35°/75°/90°)", loc="left", fontsize=10.2, color="#0f172a", pad=6)
-    if has_ov:
-        ax_ov.legend(handles=ls_handles, loc="lower right", fontsize=8.0, frameon=True, facecolor="#f8fafc", edgecolor="#cbd5e1", title="Line style (γ)", title_fontsize=7.8)
-    else:
-        ax_ov.text(0.5, 0.5, "No 35°/75°/90° overdraw metrics in summary.json", transform=ax_ov.transAxes, ha="center", va="center", color="#64748b", fontsize=9)
+    _plot_elevation_panel(
+        ax_ov, proj_datasets, grouped, "overdraw_pixel_count", elevations, cond_styles_3d,
+        relative_pct=True,
+        ylabel="Overdraw pixel change vs Best FF (%)",
+        title="(c) Elevation Sensitivity: Overdraw Pixels (35°/75°/90°)",
+        empty_msg="No 35°/75°/90° overdraw metrics in summary.json",
+        ls_handles=ls_handles,
+    )
 
     has_crossings = any(
         "projected_crossings" in proj
         for r in data["records"]
         for proj in r["projections"].values()
     )
-    ax_cr.axhline(0.0, color="#64748b", ls="--", lw=1.0, zorder=1)
-    has_d = False
     if has_crossings:
-        for ds in proj_datasets:
-            ff_best = best_first_fit_record(grouped, ds)
-            if not ff_best or not ff_best["projections"]:
-                continue
-            col, mk, _ = DATASET_PALETTE.get(ds, ("#0072B2", "o", "-"))
-            for cond, cond_ls, _ in cond_styles_3d:
-                rows = [r for r in grouped.get((ds, cond), []) if r["projections"]]
-                if not rows:
-                    continue
-                xs, ys = [], []
-                for el in elevations:
-                    ff_cr = ff_best["projections"].get(el, {}).get("projected_crossings")
-                    vals = [r["projections"][el]["projected_crossings"] for r in rows if el in r["projections"] and "projected_crossings" in r["projections"][el]]
-                    if vals and ff_cr is not None:
-                        ys.append(median(vals) - ff_cr)
-                        xs.append(el)
-                if xs:
-                    has_d = True
-                    ax_cr.plot(xs, ys, marker=mk, ls=cond_ls, color=col, lw=1.6, markersize=5.8, alpha=0.88)
-        ax_cr.set_ylabel("Projected crossings Δ vs Best FF", fontsize=9.0, fontweight="bold")
-        ax_cr.set_title("(d) Elevation Sensitivity: Projected Crossings (35°/75°/90°)", loc="left", fontsize=10.2, color="#0f172a", pad=6)
+        _plot_elevation_panel(
+            ax_cr, proj_datasets, grouped, "projected_crossings", elevations, cond_styles_3d,
+            relative_pct=False,
+            ylabel="Projected crossings Δ vs Best FF",
+            title="(d) Elevation Sensitivity: Projected Crossings (35°/75°/90°)",
+            empty_msg="No 35°/75°/90° projected crossings in summary.json",
+            ls_handles=ls_handles,
+        )
     else:
-        for ds in proj_datasets:
-            ff_best = best_first_fit_record(grouped, ds)
-            if not ff_best or not ff_best["projections"]:
-                continue
-            col, mk, _ = DATASET_PALETTE.get(ds, ("#0072B2", "o", "-"))
-            for cond, cond_ls, _ in cond_styles_3d:
-                rows = [r for r in grouped.get((ds, cond), []) if r["projections"]]
-                if not rows:
-                    continue
-                xs, ys = [], []
-                for el in elevations:
-                    ff_pl = ff_best["projections"].get(el, {}).get("projected_pillar_length_px")
-                    vals = [r["projections"][el]["projected_pillar_length_px"] for r in rows if el in r["projections"] and "projected_pillar_length_px" in r["projections"][el]]
-                    if vals and ff_pl is not None:
-                        ys.append(100.0 * (median(vals) - ff_pl) / ff_pl if ff_pl > 0 else 0.0)
-                        xs.append(el)
-                if xs:
-                    has_d = True
-                    ax_cr.plot(xs, ys, marker=mk, ls=cond_ls, color=col, lw=1.6, markersize=5.8, alpha=0.88)
-        ax_cr.set_ylabel("Projected pillar length Δ vs Best FF (%)", fontsize=9.0, fontweight="bold")
-        ax_cr.set_title("(d) Elevation Sensitivity: Projected Pillar Length (35°/75°/90°)", loc="left", fontsize=10.2, color="#0f172a", pad=6)
-
-    ax_cr.set_xticks(elevations)
-    ax_cr.set_xticklabels(["35°", "75°", "90° (top-down)"])
-    ax_cr.set_xlabel("Camera elevation angle", fontsize=9.0, fontweight="bold")
-    if has_d:
-        ax_cr.legend(handles=ls_handles, loc="lower right", fontsize=8.0, frameon=True, facecolor="#f8fafc", edgecolor="#cbd5e1", title="Line style (γ)", title_fontsize=7.8)
-    else:
-        ax_cr.text(0.5, 0.5, "No 35°/75°/90° projection metrics in summary.json", transform=ax_cr.transAxes, ha="center", va="center", color="#64748b", fontsize=9)
+        _plot_elevation_panel(
+            ax_cr, proj_datasets, grouped, "projected_pillar_length_px", elevations, cond_styles_3d,
+            relative_pct=True,
+            ylabel="Projected pillar length Δ vs Best FF (%)",
+            title="(d) Elevation Sensitivity: Projected Pillar Length (35°/75°/90°)",
+            empty_msg="No 35°/75°/90° projection metrics in summary.json",
+            ls_handles=ls_handles,
+        )
 
     if ds_handles:
         fig.legend(
