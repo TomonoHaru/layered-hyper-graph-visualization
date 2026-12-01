@@ -1,0 +1,339 @@
+{
+  "schema_version": 1,
+  "regularization": 1e-05,
+  "source_inputs_sha256": {
+    "masuta.csv": "224b266a32463dbd5dec9f1d9c691df48b741d905822606ed75369a9d1b25379",
+    "original.txt": "750a4836aef24f7b90a4cc434e7e5b540f99e4f17d9242ac8fa624231ccffe5a",
+    "original.json": "bc21935cccb75e36b17c92e7164032eed8f278606f5767a14efd9d212c82bd7b",
+    "measure-01/provenance-public.json": "1d490ef14dd7109368e3521c3d1142059154484e3d800c0cf009b020f1c80e08"
+  },
+  "datasets": {
+    "cleaned_masuta.json": {
+      "file": "cleaned_masuta.json",
+      "path": "experiments/visnotes_revision_01/data/cleaned_masuta.json",
+      "sha256": "a35cd1bf833c3756efc516f7e6d27fe50eeca2e0a90a151a4a86ab630451b415",
+      "problem_signature": "6cb042cd5185b61a906e3fbea4358ee50712aba053be90f2dc148151ee700c92",
+      "overlaps_sha256": "890a5b0f58b138683947366a137301d0c5374441d24027a97ac503c1adcc4403",
+      "vertex_count": 454,
+      "hyperedge_count": 377,
+      "shape_metrics": {
+        "faces": 159,
+        "invalid_faces": 0,
+        "degenerate_faces": 0,
+        "concave_faces": 110,
+        "mean_regularity_ratio": 5.493729416663322,
+        "median_regularity_ratio": 2.6493055244611443,
+        "mean_hull_deficit": 0.16822991195078663,
+        "minimum_node_distance": 0.0
+      },
+      "overlap_bounds": {
+        "overlap_count": 4301,
+        "clique_lower_bound": 39,
+        "clique_witness_indices": [
+          13,
+          20,
+          21,
+          24,
+          26,
+          28,
+          30,
+          33,
+          34,
+          37,
+          38,
+          42,
+          44,
+          45,
+          48,
+          49,
+          50,
+          51,
+          54,
+          55,
+          60,
+          67,
+          69,
+          74,
+          92,
+          98,
+          101,
+          109,
+          117,
+          118,
+          163,
+          165,
+          167,
+          170,
+          171,
+          225,
+          229,
+          230,
+          321
+        ],
+        "dsatur_upper_bound": 40,
+        "chromatic_number": null
+      }
+    },
+    "organ_hematolymphoid.json": {
+      "file": "organ_hematolymphoid.json",
+      "path": "experiments/visnotes_revision_01/data/organ_hematolymphoid.json",
+      "sha256": "1ee16af69259df36bfc0c305b06ad2fbcdd3634abc83f478f172471f2fb07f9d",
+      "problem_signature": "e51f453637ea388a3118d7a02d59735748076c3ec5b4e3fe292ec1d24c765865",
+      "overlaps_sha256": "dcc0e0f1c2aa7b36b05b0daa0fcde1d9761f6bf1a8110906e32d737c94609a78",
+      "vertex_count": 22,
+      "hyperedge_count": 24,
+      "shape_metrics": {
+        "faces": 24,
+        "invalid_faces": 0,
+        "degenerate_faces": 0,
+        "concave_faces": 13,
+        "mean_regularity_ratio": 2.443225521647436,
+        "median_regularity_ratio": 2.1385369159383094,
+        "mean_hull_deficit": 0.09554422552857848,
+        "minimum_node_distance": 0.03943032526107469
+      },
+      "overlap_bounds": {
+        "overlap_count": 107,
+        "clique_lower_bound": 10,
+        "clique_witness_indices": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          12,
+          17,
+          18,
+          20,
+          21
+        ],
+        "dsatur_upper_bound": 10,
+        "chromatic_number": 10
+      }
+    },
+    "organ_urologic.json": {
+      "file": "organ_urologic.json",
+      "path": "experiments/visnotes_revision_01/data/organ_urologic.json",
+      "sha256": "38b10ed1a7770426b4b9446a0b9061fe0ae6dbc183c14ba916d7981995d5ea20",
+      "problem_signature": "990dc5e61be2311266c0842d76a2aafa136389ba431e8c1018875267c435d78c",
+      "overlaps_sha256": "c3f63b81fe59de73f0ce823bf08ddaf25834a8cdb6adef637833493a48523298",
+      "vertex_count": 57,
+      "hyperedge_count": 31,
+      "shape_metrics": {
+        "faces": 31,
+        "invalid_faces": 0,
+        "degenerate_faces": 0,
+        "concave_faces": 18,
+        "mean_regularity_ratio": 2.5606641980329576,
+        "median_regularity_ratio": 2.1225417024436015,
+        "mean_hull_deficit": 0.08778622624116475,
+        "minimum_node_distance": 0.05576290075299428
+      },
+      "overlap_bounds": {
+        "overlap_count": 165,
+        "clique_lower_bound": 10,
+        "clique_witness_indices": [
+          0,
+          1,
+          2,
+          6,
+          13,
+          14,
+          16,
+          17,
+          21,
+          22
+        ],
+        "dsatur_upper_bound": 10,
+        "chromatic_number": 10
+      }
+    },
+    "organ_gynecologic.json": {
+      "file": "organ_gynecologic.json",
+      "path": "experiments/visnotes_revision_01/data/organ_gynecologic.json",
+      "sha256": "8c972ae27a5b4dfdfa07847fbd7dea3371f6678b01475b07026e2b49d0d0bc19",
+      "problem_signature": "e702280dde077e285cdb203d276ad71c19c2ef20e80550d2b2a7ee26936378b1",
+      "overlaps_sha256": "57c539d37dd668c46920b40af7197ed76414b739ed902a613d293845ec9c9675",
+      "vertex_count": 57,
+      "hyperedge_count": 41,
+      "shape_metrics": {
+        "faces": 41,
+        "invalid_faces": 0,
+        "degenerate_faces": 0,
+        "concave_faces": 24,
+        "mean_regularity_ratio": 3.0174270586329106,
+        "median_regularity_ratio": 2.1689274981003117,
+        "mean_hull_deficit": 0.08777127904350136,
+        "minimum_node_distance": 0.027881450376497252
+      },
+      "overlap_bounds": {
+        "overlap_count": 272,
+        "clique_lower_bound": 14,
+        "clique_witness_indices": [
+          7,
+          11,
+          12,
+          13,
+          14,
+          17,
+          18,
+          20,
+          21,
+          25,
+          29,
+          36,
+          38,
+          39
+        ],
+        "dsatur_upper_bound": 14,
+        "chromatic_number": 14
+      }
+    },
+    "dblp_tvcg.json": {
+      "file": "dblp_tvcg.json",
+      "path": "experiments/visnotes_revision_01/data/dblp_tvcg.json",
+      "sha256": "01ae9296276fb8bd103aaa15dde63d0a45b08d087acd9088ef2d4b1942226fcf",
+      "problem_signature": "67a7bc74ba2108ed78dae559d3482ffbce276aea5f099f38a9f6e9669bcb511a",
+      "overlaps_sha256": "4045d4fcef16a93eb7251e100102f45c3cf31061bcdc3743ce5b503a916e78f3",
+      "vertex_count": 1008,
+      "hyperedge_count": 429,
+      "shape_metrics": {
+        "faces": 361,
+        "invalid_faces": 0,
+        "degenerate_faces": 0,
+        "concave_faces": 172,
+        "mean_regularity_ratio": 3.412599077013726,
+        "median_regularity_ratio": 1.938681179359224,
+        "mean_hull_deficit": 0.09206648573007789,
+        "minimum_node_distance": 0.29042751514860815
+      },
+      "overlap_bounds": {
+        "overlap_count": 973,
+        "clique_lower_bound": 10,
+        "clique_witness_indices": [
+          5,
+          112,
+          171,
+          179,
+          183,
+          235,
+          323,
+          327,
+          350,
+          366
+        ],
+        "dsatur_upper_bound": 10,
+        "chromatic_number": 10
+      }
+    },
+    "dblp_tpami.json": {
+      "file": "dblp_tpami.json",
+      "path": "experiments/visnotes_revision_01/data/dblp_tpami.json",
+      "sha256": "54b13b28b6dd9eb6ff4e343e5d06307d8c0fda36bd0ebf86f2adf85515fd8a11",
+      "problem_signature": "9fd2641c27ce0d3b5c67f20319bd7fb136771de346d07b8071a15da69d13a3c7",
+      "overlaps_sha256": "c73581a745fedafc1b1077e1dc2af6a35fcefaf844cd93899e6e90219744516a",
+      "vertex_count": 314,
+      "hyperedge_count": 126,
+      "shape_metrics": {
+        "faces": 106,
+        "invalid_faces": 0,
+        "degenerate_faces": 0,
+        "concave_faces": 26,
+        "mean_regularity_ratio": 1.8485320631866111,
+        "median_regularity_ratio": 1.382028081160605,
+        "mean_hull_deficit": 0.04567627210251569,
+        "minimum_node_distance": 0.3623059501087947
+      },
+      "overlap_bounds": {
+        "overlap_count": 16,
+        "clique_lower_bound": 3,
+        "clique_witness_indices": [
+          71,
+          72,
+          73
+        ],
+        "dsatur_upper_bound": 3,
+        "chromatic_number": 3
+      }
+    },
+    "marseille_fixed.json": {
+      "file": "marseille_fixed.json",
+      "path": "experiments/visnotes_revision_01/data/marseille_fixed.json",
+      "sha256": "cd241230e59ae91f342b1a46da0944363003e46ee78ec8a39e4860d0ff1f7aa9",
+      "problem_signature": "784b156313c446ebf9bc027edabff95703529e431872b564d157018a28a8918c",
+      "overlaps_sha256": "c89f550c399258672129fa45a9b429e424d204a672bf06c3f81b756ba047244d",
+      "vertex_count": 137,
+      "hyperedge_count": 126,
+      "shape_metrics": {
+        "faces": 126,
+        "invalid_faces": 0,
+        "degenerate_faces": 0,
+        "concave_faces": 0,
+        "mean_regularity_ratio": 3.2509560865178178,
+        "median_regularity_ratio": 1.908777419997202,
+        "mean_hull_deficit": 8.899406784693716e-17,
+        "minimum_node_distance": 0.07390299877750853
+      },
+      "overlap_bounds": {
+        "overlap_count": 2243,
+        "clique_lower_bound": 34,
+        "clique_witness_indices": [
+          7,
+          8,
+          10,
+          16,
+          18,
+          20,
+          21,
+          23,
+          24,
+          25,
+          27,
+          28,
+          29,
+          30,
+          33,
+          34,
+          35,
+          40,
+          44,
+          45,
+          53,
+          54,
+          55,
+          57,
+          60,
+          75,
+          79,
+          83,
+          86,
+          90,
+          96,
+          105,
+          107,
+          123
+        ],
+        "dsatur_upper_bound": 34,
+        "chromatic_number": 34
+      }
+    }
+  },
+  "artifacts": {
+    "masuta_cleaning_log.json": {
+      "path": "experiments/visnotes_revision_01/data/masuta_cleaning_log.json",
+      "sha256": "a264a925ce68309d10382805ac7808206ef795f5a9a9d18fa90534b241feb3cc"
+    },
+    "masuta_meta_rows.json": {
+      "path": "experiments/visnotes_revision_01/data/masuta_meta_rows.json",
+      "sha256": "d3da1be61e1c14b0cbae74089fa986f328b86969246f89907b9e9b31fab5e9a3"
+    },
+    "organ_subgraphs_summary.json": {
+      "path": "experiments/visnotes_revision_01/data/organ_subgraphs_summary.json",
+      "sha256": "9d94083d4fc3797b68942cc6033c2ff8fe0689770005c3bb2ed9a246803d0b68"
+    },
+    "public_benchmarks_summary.json": {
+      "path": "experiments/visnotes_revision_01/data/public_benchmarks_summary.json",
+      "sha256": "e3ba876b3de75af9ebfc1c6153e288465a885982ff1ceaee3ee4de3258b79c9b"
+    }
+  }
+}
