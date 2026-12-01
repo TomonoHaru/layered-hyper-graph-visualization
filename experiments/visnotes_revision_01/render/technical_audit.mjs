@@ -246,9 +246,9 @@ async function runAudit() {
                 zoom: view.camera.zoom,
                 contextAlpha: ctx.getContextAttributes().alpha,
                 clearAlpha: view.renderer.getClearAlpha(),
-                clearColor: view.renderer.getClearColor(new view.THREE.Color()).getHexString(),
+                clearColor: view.renderer.getClearColor(new view.THREE.Color()).getHexString(view.THREE.SRGBColorSpace),
                 clearRGB: (() => {
-                    const c = view.renderer.getClearColor(new view.THREE.Color());
+                    const c = view.renderer.getClearColor(new view.THREE.Color()).convertLinearToSRGB();
                     return [Math.round(c.r * 255), Math.round(c.g * 255), Math.round(c.b * 255)];
                 })(),
                 antialias: ctx.getContextAttributes().antialias,
@@ -544,14 +544,16 @@ async function runAudit() {
             const themeSel = document.querySelector("#theme-mode");
             themeSel.value = "dark";
             themeSel.dispatchEvent(new Event("change"));
-            const darkC = audit.view.renderer.getClearColor(new audit.view.THREE.Color());
+            const darkRaw = audit.view.renderer.getClearColor(new audit.view.THREE.Color());
+            const darkClear = darkRaw.getHexString(audit.view.THREE.SRGBColorSpace);
+            const darkC = darkRaw.clone().convertLinearToSRGB();
             const darkRGB = [Math.round(darkC.r * 255), Math.round(darkC.g * 255), Math.round(darkC.b * 255)];
-            const darkClear = darkC.getHexString();
             themeSel.value = "light";
             themeSel.dispatchEvent(new Event("change"));
-            const lightC = audit.view.renderer.getClearColor(new audit.view.THREE.Color());
+            const lightRaw = audit.view.renderer.getClearColor(new audit.view.THREE.Color());
+            const lightClear = lightRaw.getHexString(audit.view.THREE.SRGBColorSpace);
+            const lightC = lightRaw.clone().convertLinearToSRGB();
             const lightRGB = [Math.round(lightC.r * 255), Math.round(lightC.g * 255), Math.round(lightC.b * 255)];
-            const lightClear = lightC.getHexString();
             return { selectHeights: ${JSON.stringify(initial.selectHeights)}, darkClear, darkRGB, lightClear, lightRGB };
         })()`);
         assert.ok(uiExtras.selectHeights.styleA < 48 && uiExtras.selectHeights.theme < 48, "Dropdown selects must not expand to 6.55rem");

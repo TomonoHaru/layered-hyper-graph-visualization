@@ -35,18 +35,20 @@ for (const id of [
 let triangulateCount = 0;
 
 function makeThreeMock() {
+    const srgbToLinear = (c) => (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+    const linearToSrgb = (c) => (c <= 0.0031308 ? c * 12.92 : 1.055 * Math.pow(c, 1 / 2.4) - 0.055);
     class Color {
         constructor(hex = 0xffffff) { this.set(hex); }
         set(val) {
             if (typeof val === "string") {
                 const clean = val.replace("#", "");
-                this.r = parseInt(clean.slice(0, 2), 16) / 255;
-                this.g = parseInt(clean.slice(2, 4), 16) / 255;
-                this.b = parseInt(clean.slice(4, 6), 16) / 255;
+                this.r = srgbToLinear(parseInt(clean.slice(0, 2), 16) / 255);
+                this.g = srgbToLinear(parseInt(clean.slice(2, 4), 16) / 255);
+                this.b = srgbToLinear(parseInt(clean.slice(4, 6), 16) / 255);
             } else if (typeof val === "number") {
-                this.r = ((val >> 16) & 255) / 255;
-                this.g = ((val >> 8) & 255) / 255;
-                this.b = (val & 255) / 255;
+                this.r = srgbToLinear(((val >> 16) & 255) / 255);
+                this.g = srgbToLinear(((val >> 8) & 255) / 255);
+                this.b = srgbToLinear((val & 255) / 255);
             }
             return this;
         }
@@ -58,8 +60,15 @@ function makeThreeMock() {
             this.b += (c.b - this.b) * alpha;
             return this;
         }
-        getHexString() {
-            const h = (v) => Math.round(Math.max(0, Math.min(1, v)) * 255).toString(16).padStart(2, "0");
+        convertLinearToSRGB() {
+            this.r = linearToSrgb(this.r);
+            this.g = linearToSrgb(this.g);
+            this.b = linearToSrgb(this.b);
+            return this;
+        }
+        getHexString(colorSpace = "srgb") {
+            const conv = colorSpace === "srgb" ? linearToSrgb : (x) => x;
+            const h = (v) => Math.round(Math.max(0, Math.min(1, conv(v))) * 255).toString(16).padStart(2, "0");
             return h(this.r) + h(this.g) + h(this.b);
         }
     }
@@ -199,6 +208,7 @@ function makeThreeMock() {
         LineBasicMaterial, LineDashedMaterial, MeshBasicMaterial, PointsMaterial, SpriteMaterial,
         Group, Scene, Line, LineLoop, Mesh, Points, Sprite, OrthographicCamera, WebGLRenderer, CanvasTexture,
         DoubleSide: 2,
+        SRGBColorSpace: "srgb",
         ShapeUtils: {
             area(pts) {
                 let a = 0;
@@ -464,13 +474,22 @@ assert.ok(view.camera.position.toArray().every((v, i) => Math.abs(v - bootCamPos
 assert.ok(view.controls.target.toArray().every((v, i) => Math.abs(v - bootTarget[i]) < 1e-8), "Reset restores target");
 assert.equal(view.camera.zoom, bootZoom, "Reset restores zoom=1");
 
-// Theme toggle, cues toggle, focus-zoom, spacing change
+// Theme toggle, cues toggle, focus-zoom, spacing change (also verifying Linear->sRGB conversion like Three r180)
+const lightRaw = view.renderer.getClearColor(new THREE.Color());
+assert.equal(Math.round(lightRaw.r * 255), 239, "Linear red channel of #f8fafc is ~239 in Three r180");
+const lightSrgb = lightRaw.clone().convertLinearToSRGB();
+assert.deepEqual([Math.round(lightSrgb.r * 255), Math.round(lightSrgb.g * 255), Math.round(lightSrgb.b * 255)], [248, 250, 252]);
+assert.equal(lightRaw.getHexString(THREE.SRGBColorSpace), "f8fafc");
+
 elements.get("theme-mode").value = "dark";
 elements.get("theme-mode").dispatchEvent(new Event("change"));
-assert.equal(view.renderer.getClearColor(new THREE.Color()).getHexString(), "0b1120", "Dark theme changes clearColor");
+const darkRaw = view.renderer.getClearColor(new THREE.Color());
+assert.equal(darkRaw.getHexString(THREE.SRGBColorSpace), "0b1120", "Dark theme changes clearColor");
+const darkSrgb = darkRaw.clone().convertLinearToSRGB();
+assert.ok([darkSrgb.r, darkSrgb.g, darkSrgb.b].every((v) => Math.round(v * 255) <= 45));
 elements.get("theme-mode").value = "light";
 elements.get("theme-mode").dispatchEvent(new Event("change"));
-assert.equal(view.renderer.getClearColor(new THREE.Color()).getHexString(), "f8fafc", "Light theme restores clearColor");
+assert.equal(view.renderer.getClearColor(new THREE.Color()).getHexString(THREE.SRGBColorSpace), "f8fafc", "Light theme restores clearColor");
 
 elements.get("cues-toggle").checked = false;
 elements.get("cues-toggle").dispatchEvent(new Event("change"));
