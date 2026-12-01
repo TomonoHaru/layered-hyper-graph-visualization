@@ -10,7 +10,13 @@ const root = resolve(here, "../../..");
 
 const htmlText = await readFile(join(root, "viewer_visnotes.html"), "utf8");
 const jsText = await readFile(join(root, "viewer_visnotes.js"), "utf8");
+const auditScriptText = await readFile(join(here, "technical_audit.mjs"), "utf8");
 const fixture = JSON.parse(await readFile(join(here, "audit_fixture.json"), "utf8"));
+
+// Verify technical_audit.mjs seam and { files } option passing
+assert.ok(auditScriptText.includes("}, { files });"), "technical_audit.mjs must pass { files } to withBrowser");
+const auditSeam = "    const params = new URLSearchParams(window.location.search);";
+assert.equal(jsText.split(auditSeam).length, 2, "Audit seam must match viewer_visnotes.js exactly once");
 
 // 1. Verify HTML structure & CSS rule fix (select height scoped strictly to #node-results)
 assert.ok(!/^\s*select\s*\{[^}]*height\s*:/m.test(htmlText), "Global select { height } must not exist");

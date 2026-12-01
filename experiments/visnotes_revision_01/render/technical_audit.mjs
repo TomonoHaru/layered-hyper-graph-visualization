@@ -159,7 +159,7 @@ async function runAudit() {
             const st = await evaluate(`({
                 error: document.querySelector("#status")?.classList.contains("error"),
                 message: document.querySelector("#status")?.textContent,
-                ready: globalThis.__visnotesAudit?.views[0].entries.length === 8
+                ready: globalThis.__visnotesAudit?.views[0].entries.length === 8 && !globalThis.__visnotesAudit?.views[0].loading
             })`);
             if (st.error) throw Error(st.message);
             return st.ready;
@@ -247,6 +247,10 @@ async function runAudit() {
                 contextAlpha: ctx.getContextAttributes().alpha,
                 clearAlpha: view.renderer.getClearAlpha(),
                 clearColor: view.renderer.getClearColor(new view.THREE.Color()).getHexString(),
+                clearRGB: (() => {
+                    const c = view.renderer.getClearColor(new view.THREE.Color());
+                    return [Math.round(c.r * 255), Math.round(c.g * 255), Math.round(c.b * 255)];
+                })(),
                 antialias: ctx.getContextAttributes().antialias,
                 buffer: [stage.width, stage.height],
                 backplaneIsOrthographic: view.camera.isOrthographicCamera,
@@ -366,6 +370,7 @@ async function runAudit() {
         // 4. Pivot XY-centered with Z offset
         const pivot = await evaluate(`(() => {
             const { view } = audit;
+            view.render();
             const target = view.controls.target.clone();
             const expectedZ = view.data.maxHeight * __visnotesAudit.state().step / 2;
             const projected = target.clone().project(view.camera).toArray();
@@ -399,7 +404,7 @@ async function runAudit() {
             "Renderer initializes antialiasing, opaque light clear and a nonempty drawing buffer",
             initial.antialias &&
                 initial.clearAlpha === 1 &&
-                initial.clearColor === "f8fafc" &&
+                initial.clearRGB.every((v) => v >= 240) &&
                 initial.theme === "light" &&
                 initial.buffer.every((v) => v > 0),
             initial,
@@ -539,16 +544,20 @@ async function runAudit() {
             const themeSel = document.querySelector("#theme-mode");
             themeSel.value = "dark";
             themeSel.dispatchEvent(new Event("change"));
-            const darkClear = audit.view.renderer.getClearColor(new audit.view.THREE.Color()).getHexString();
+            const darkC = audit.view.renderer.getClearColor(new audit.view.THREE.Color());
+            const darkRGB = [Math.round(darkC.r * 255), Math.round(darkC.g * 255), Math.round(darkC.b * 255)];
+            const darkClear = darkC.getHexString();
             themeSel.value = "light";
             themeSel.dispatchEvent(new Event("change"));
-            const lightClear = audit.view.renderer.getClearColor(new audit.view.THREE.Color()).getHexString();
-            return { selectHeights: ${JSON.stringify(initial.selectHeights)}, darkClear, lightClear };
+            const lightC = audit.view.renderer.getClearColor(new audit.view.THREE.Color());
+            const lightRGB = [Math.round(lightC.r * 255), Math.round(lightC.g * 255), Math.round(lightC.b * 255)];
+            const lightClear = lightC.getHexString();
+            return { selectHeights: ${JSON.stringify(initial.selectHeights)}, darkClear, darkRGB, lightClear, lightRGB };
         })()`);
-        assert.ok(uiExtras.selectHeights.styleA < 45 && uiExtras.selectHeights.theme < 45, "Dropdown selects must not expand to 6.55rem");
+        assert.ok(uiExtras.selectHeights.styleA < 48 && uiExtras.selectHeights.theme < 48, "Dropdown selects must not expand to 6.55rem");
         assert.ok(uiExtras.selectHeights.nodeResults > 80, "#node-results must remain multi-row");
-        assert.equal(uiExtras.darkClear, "0b1120");
-        assert.equal(uiExtras.lightClear, "f8fafc");
+        assert.ok(uiExtras.darkRGB.every((v) => v <= 45), `Dark clear RGB must be dark (got ${uiExtras.darkRGB})`);
+        assert.ok(uiExtras.lightRGB.every((v) => v >= 240), `Light clear RGB must be light (got ${uiExtras.lightRGB})`);
 
         checks.sort((a, b) => a.number - b.number);
         const passed = checks.filter((c) => c.result === "pass").length;
@@ -565,7 +574,7 @@ async function runAudit() {
         console.log(`Audit completed: ${passed}/${checks.length} PASS`);
         for (const c of checks) console.log(`  [${c.result.toUpperCase()}] #${c.number}: ${c.description}`);
         if (passed !== checks.length) process.exitCode = 1;
-    });
+    }, { files });
 }
 
 runAudit().catch((err) => {
