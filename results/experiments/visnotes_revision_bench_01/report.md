@@ -120,8 +120,10 @@
 - **Fig. 4（Marseille 修復および臓器別サブグラフ 2.5D ギャラリー）**: [fig4_organ_and_marseille_gallery.png](figures/fig4_organ_and_marseille_gallery.png) / [fig4_organ_and_marseille_gallery.pdf](figures/fig4_organ_and_marseille_gallery.pdf)
   - Marseille の `200.5:1 → 1.37:1` パッキング（成分内形状ドリフト `4.1e-14`）により 2.5D 表示崩壊（`35° overdraw = 0 px`）が解消され（`B: 1088→331`、代表例 `seed 0: 317`）、臓器別 3 種でも代表配置（`seed 0`）にて全体 $B$（`108→80`, `218→166`, `360→253`；5-seed 中央値は `80`, `169`, `251`）および $P(z)$（`seed 0`: `4→2`, `28→13`, `38→14`；5-seed 中央値は `2`, `13`, `13`）の大幅低減を視覚的に確認した。
 
-## 6. 参照成果物と未実施事項
+## 6. 参照成果物と投稿記録・残項目
 
-- **実験実行コード**: `experiments/visnotes_revision_bench_01/run_experiment.py`, `experiments/visnotes_revision_01/render/generate_fig1_teaser.py`, `experiments/visnotes_revision_bench_01/plot_results.py`
+- **実験実行コード**: `experiments/visnotes_revision_bench_01/run_experiment.py`, `experiments/visnotes_revision_01/render/generate_fig1_teaser.py`, `experiments/visnotes_revision_bench_01/plot_results.py`, `experiments/visnotes_revision_01/render/capture_viewer_screenshot.mjs`
 - **データ・結果**: `results/experiments/visnotes_revision_bench_01/{manifest.json, summary.json, summary.csv, cases/, figures/, report.md, esa_draft.md}`
-- **未実施事項**: 本実験の定量・図版生成はすべて実データ上で検証完了しているが、`capture_viewer_screenshot.mjs` を用いた Three.js ビューアの実ブラウザ全画面スクリーンショット撮影は、本フェーズの CPU/ブラウザ起動方針により未実行（ユーザー権限下で再現可能）。
+- **Viewer 実レンダリング比較画像**: [viewer_dblp_v103_comparison.png](figures/viewer_dblp_v103_comparison.png)（`dblp_tvcg` 注目頂点 `V103 Min_Chen`, light テーマ・1-hop Focus+Context で `greedy-input` `Span 9` と `proposed_gamma025/seed-4` `Span 2` を実ブラウザ WebGL にて撮影・確認済み）
+- **esa 報告記事**: https://vdslab.esa.io/posts/9315 （チーム `vdslab` / カテゴリ `ゼミ/大学院/dan` / タイトル `実験報告 visnotes_revision_bench_01`、`fig1_teaser_1hop.png`, `viewer_dblp_v103_comparison.png`, `fig2_benchmark_comparison.png`, `fig3_penetration_pareto.png`, `fig4_organ_and_marseille_gallery.png` の計 5 枚を添付・表示確認済み）
+- **残項目**: 外部被験者を用いたユーザースタディアプリ（`experiments/visnotes_revision_01/study/study.html`）の本実験運用、および必要に応じたリモートへの `git push`・PR 作成。

@@ -38,21 +38,24 @@
 
 ## 4. 図版と視覚的確認
 
-<!-- ATTACH_IMAGE: fig1_teaser_1hop.png -->
+![fig1_teaser_1hop.png](https://img.esa.io/uploads/production/attachments/8704/2026/12/02/164589/322d2f69-a983-43ca-a215-7398bdad88da.png)
 **Fig. 1**　DBLP TVCG の注目ハブ `Min Chen (V103)`（12 接続辺＋60 文脈辺）における 1-hop Focus+Context 比較（Planar 2D vs First-fit vs 提案法 $\gamma=0.25$, seed 4）。全体の柱総長 $B$ が `704 → 391 (-44.5%)`、3D 柱貫通数 $P(z)$ が `81 → 19 (-76.5%)`、ハブ `V103` の層スパンが `9 (L0–L9) → 2 (L1–L3, -77.8%)` へ削減された。
 
-<!-- ATTACH_IMAGE: fig2_benchmark_comparison.png -->
+![viewer_dblp_v103_comparison.png](https://img.esa.io/uploads/production/attachments/8704/2026/12/02/164589/384bec8c-8ed7-44cb-aa48-1875223be525.png)
+**Viewer 比較（Three.js 実レンダリング）**　Fig. 1 と同一データ（`dblp_tvcg`, 注目頂点 `V103 Min_Chen`, light テーマ・1-hop Focus+Context）における Three.js ビューアの比較キャプチャ（`greedy-input` `Span 9` vs `proposed_gamma025/seed-4` `Span 2`）。
+
+![fig2_benchmark_comparison.png](https://img.esa.io/uploads/production/attachments/8704/2026/12/02/164589/bf67366e-47d7-4129-b158-857e17e54d19.png)
 **Fig. 2**　公開・クリーン病理・臓器別・旧データ全体における `first-fit` 3 順、`DSatur`、提案法（$\gamma \in \{0, 0.25, 1.0\}$）の層数差 $\Delta K$、総柱長 $B$（最良 first-fit 比）、3D 柱貫通数 $P(z)$、および実行時間の比較。全データで `DSatur` 以下の層数を保ちつつ $B$（最良 first-fit 比 `30.4–87.0%`；`marseille_fixed` 除く 7 入力で `56.6–87.0%`）と $P(z)$ を大幅に削減し、1 ケースあたり実行時間の中央値は全 8 入力で `1.8–7.8s`（7 新入力では `1.8–3.8s`、$\gamma=0.25/1.0$ では `1.9–4.1s`）で完了した。
 
-<!-- ATTACH_IMAGE: fig3_penetration_pareto.png -->
+![fig3_penetration_pareto.png](https://img.esa.io/uploads/production/attachments/8704/2026/12/02/164589/052d03d1-f06e-4eaf-be72-aa0d81c3c37c.png)
 **Fig. 3**　$\gamma \in \{0, 0.25, 1.0\}$ に伴う柱長 $B$ と 3D 貫通数 $P(z)$ のパレート推移、および正射影カメラ仰角 `35° / 75° / 90°` の比較。`90°`（真上）は Z 非依存（交差対数・多重被覆が不変、投影柱長 `0.0 px`）であり、`35°`・`75°` では $\gamma=0.25$ が $B$ 悪化をほぼ招かず（`dblp_tvcg`: `386→386`、`cleaned_masuta`: `5473→5404`）$P(z)$ と投影柱長を大きく抑えている。
 
-<!-- ATTACH_IMAGE: fig4_organ_and_marseille_gallery.png -->
+![fig4_organ_and_marseille_gallery.png](https://img.esa.io/uploads/production/attachments/8704/2026/12/02/164589/f98c952e-4f06-4727-8830-b16620121096.png)
 **Fig. 4**　Marseille 座標崩壊修復（`200.5:1 → 1.37:1`）と臓器別サブグラフ 3 種（Hematolymphoid, Urologic, Gynecologic）の全体・1-hop 2.5D 比較ギャラリー。修復後の Marseille では `B: 1088 → 331`（代表例 `seed 0: 317`）へ大幅に圧縮され、臓器別 3 種でも代表配置（`seed 0`）にて `B`（`108→80`, `218→166`, `360→253`；5-seed 中央値は `80`, `169`, `251`）と `P(z)`（`seed 0`: `4→2`, `28→13`, `38→14`；5-seed 中央値は `2`, `13`, `13`）の低減を確認した。
 
 ## 5. 実行コード・成果物参照
 
 - 実験実行コード: `experiments/visnotes_revision_bench_01/run_experiment.py`
-- 図版生成コード: `experiments/visnotes_revision_01/render/generate_fig1_teaser.py`, `experiments/visnotes_revision_bench_01/plot_results.py`
+- 図版生成・撮影コード: `experiments/visnotes_revision_01/render/generate_fig1_teaser.py`, `experiments/visnotes_revision_bench_01/plot_results.py`, `experiments/visnotes_revision_01/render/capture_viewer_screenshot.mjs`
 - 結果・集計・図版一式: `results/experiments/visnotes_revision_bench_01/{manifest.json, summary.json, summary.csv, cases/, figures/, report.md}`
-- （参考）Three.js ビューアのブラウザ全画面撮影 (`experiments/visnotes_revision_01/render/capture_viewer_screenshot.mjs`) は本フェーズでは未実施。
+- Viewer 実レンダリング比較画像: `results/experiments/visnotes_revision_bench_01/figures/viewer_dblp_v103_comparison.png`（`dblp_tvcg` の `greedy-input` vs `proposed_gamma025/seed-4` で実ブラウザ撮影済み）
