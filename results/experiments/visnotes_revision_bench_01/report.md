@@ -114,11 +114,11 @@
 - **Fig. 1（1-hop Focus+Context 比較）**: [fig1_teaser_1hop.png](figures/fig1_teaser_1hop.png) / [fig1_teaser_1hop.pdf](figures/fig1_teaser_1hop.pdf)
   - `dblp_tvcg` の注目ハブ `Min Chen (V103)`（接続 12 辺＋周辺文脈 60 辺）において、`greedy-input` から `proposed_gamma025 (seed 4)` により全体の総柱長 $B$ が `704 → 391 (-44.5%)`、3D 柱貫通数 $P(z)$ が `81 → 19 (-76.5%)`、影響柱数が `60 → 15` に減少し、ハブ `V103` の層スパンも `9 (L0–L9) → 2 (L1–L3, -77.8%)` へ圧縮された。
 - **Fig. 2（8 入力全体ベンチマーク比較）**: [fig2_benchmark_comparison.png](figures/fig2_benchmark_comparison.png) / [fig2_benchmark_comparison.pdf](figures/fig2_benchmark_comparison.pdf)
-  - 提案法（`γ = 0, 0.25, 1.0`）は全 8 入力で `DSatur` と同等の最小層数 $K$ を維持しつつ（`first-fit` 3 順を上回るか同水準）、柱総長 $B$ を概ね `60–87%` 水準へ短縮し（`marseille_fixed` では `1088 → 331`、`cleaned_masuta` では `8934 → 5404`）、$P(z)$ も大幅に削減した。実行時間は全入力・全 seed で中央値 `1.9–4.1s`（45s 上限内）で、`tree_sa` (`32.28s`, $K=13, B=686$) より大幅に高速かつ高品質であった。
+  - 提案法（`γ = 0, 0.25, 1.0`）は全 8 入力で `DSatur` と同等の最小層数 $K$ を維持しつつ（`first-fit` 3 順を上回るか同水準）、最良 `first-fit` 比で柱総長 $B$ を `30.4–87.0%` 水準へ短縮し（`marseille_fixed` を除く 7 入力では `56.6–87.0%`、`marseille_fixed` は `1088 → 331`、`cleaned_masuta` は `8934 → 5404`）、$P(z)$ も大幅に削減した。実行時間の中央値は全 8 入力・全提案条件で `1.8–7.8s`（7 新入力では `1.8–3.8s`、`γ=0.25/1.0` では全 8 入力で `1.9–4.1s`、45s 上限内で全件完走）であり、`tree_sa` (`32.28s`, $K=13, B=686$) より大幅に高速かつ高品質であった。
 - **Fig. 3（$\gamma$ パレート曲線と 35°/75°/90° 投影分析）**: [fig3_penetration_pareto.png](figures/fig3_penetration_pareto.png) / [fig3_penetration_pareto.pdf](figures/fig3_penetration_pareto.pdf)
   - $\gamma = 0 \to 0.25 \to 1.0$ の変化で、`dblp_tvcg` は $B$ の微小増（`386 → 400`, `+3.6%`）のみで $P(z)$ を `20 → 13 (-35.0%)`、`organ_urologic` は `166 → 170 (+2.4%)` で `15 → 9 (-40.0%)` へ低減した。$\gamma=0.25$ は $B$ を悪化させず（`cleaned_masuta` では `5473 → 5404` と同時改善）$P(z)$ を削減する実用的バランス点となった。
 - **Fig. 4（Marseille 修復および臓器別サブグラフ 2.5D ギャラリー）**: [fig4_organ_and_marseille_gallery.png](figures/fig4_organ_and_marseille_gallery.png) / [fig4_organ_and_marseille_gallery.pdf](figures/fig4_organ_and_marseille_gallery.pdf)
-  - Marseille の `200.5:1 → 1.37:1` パッキング（成分内形状ドリフト `4.1e-14`）により 2.5D 表示崩壊（`35° overdraw = 0 px`）が解消され、臓器別 3 種でも全体 $B$（`108→80`, `218→166`, `360→253`）および $P(z)$（`4→2`, `28→13`, `38→14`）の大幅低減を視覚的に確認した。
+  - Marseille の `200.5:1 → 1.37:1` パッキング（成分内形状ドリフト `4.1e-14`）により 2.5D 表示崩壊（`35° overdraw = 0 px`）が解消され（`B: 1088→331`、代表例 `seed 0: 317`）、臓器別 3 種でも代表配置（`seed 0`）にて全体 $B$（`108→80`, `218→166`, `360→253`；5-seed 中央値は `80`, `169`, `251`）および $P(z)$（`seed 0`: `4→2`, `28→13`, `38→14`；5-seed 中央値は `2`, `13`, `13`）の大幅低減を視覚的に確認した。
 
 ## 6. 参照成果物と未実施事項
 
